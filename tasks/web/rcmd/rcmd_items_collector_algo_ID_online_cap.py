@@ -51,15 +51,18 @@ from buyer_sign_2_65_40 import (
     session_from_headers_and_cookies,
 )
 
-# ====== 本地日志（精确到秒，单次运行独立文件，单文件上限 100MB）======
-SAVE_LOG = os.environ.get("SAVE_LOG", "1") == "1"
+# ====== 日志配置：线上(APP_ENV=prod)默认仅输出到 stdout/journald；本地调试默认写文件 ======
+_default_save_log = "0" if os.environ.get("APP_ENV", "").lower() == "prod" else "1"
+SAVE_LOG = os.environ.get("SAVE_LOG", _default_save_log) == "1"
 if SAVE_LOG:
     LOG_DIR = Path(__file__).resolve().parent / "logs"
     LOG_DIR.mkdir(exist_ok=True)
     logger.add(
         str(LOG_DIR / "ID_online_cap_{time:YYYY-MM-DD_HH-mm-ss}.log"),
-        level="DEBUG",
+        level=os.environ.get("LOG_LEVEL", "DEBUG"),
         rotation="100 MB",
+        retention="3 days",
+        compression="gz",
         encoding="utf-8",
         enqueue=True,
         backtrace=True,
