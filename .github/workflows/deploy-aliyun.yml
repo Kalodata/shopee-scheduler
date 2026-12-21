@@ -1,0 +1,64 @@
+name: Deploy to Aliyun
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  ALIYUN_REGION: ap-southeast-3
+  ASG_ID: asg-8ps2dl6w7059357s1hqe
+  OSS_BUCKET: oss://apihub-cicd-my
+  OSS_PREFIX: shopee-base-releases
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Package release artifact
+        run: |
+          SHA=${GITHUB_SHA}
+          echo "RELEASE_SHA=${SHA}" >> $GITHUB_ENV
+          tar --exclude='.git' --exclude='.github' -czf "${SHA}.tar.gz" .
+          printf '%s' "${SHA}" > latest.txt
+
+      - name: Setup Aliyun CLI & ossutil
+        run: |
+          curl -sSL https://aliyuncli.alicdn.com/aliyun-cli-linux-latest-amd64.tgz -o aliyun-cli.tgz
+          tar -xzf aliyun-cli.tgz
+          sudo mv aliyun /usr/local/bin/
+          curl -sSL https://gosspublic.alicdn.com/ossutil/1.7.19/ossutil-v1.7.19-linux-amd64.zip -o ossutil.zip
+          unzip -q ossutil.zip
+          sudo mv ossutil-v1.7.19-linux-amd64/ossutil /usr/local/bin/ossutil
+          sudo chmod +x /usr/local/bin/ossutil
+
+      - name: Configure Aliyun credentials
+        run: |
+          aliyun configure set \
+            --profile default \
+            --mode AK \
+            --region "${{ env.ALIYUN_REGION }}" \
+            --access-key-id "${{ secrets.ALIYUN_ACCESS_KEY_ID }}" \
+            --access-key-secret "${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}"
+          ossutil config \
+            -e "oss-${{ env.ALIYUN_REGION }}.aliyuncs.com" \
+            -i "${{ secrets.ALIYUN_ACCESS_KEY_ID }}" \
+            -k "${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}"
+
+      - name: Upload package and latest.txt to OSS
+        run: |
+          TARGET_PATH="${{ env.OSS_BUCKET }}/${{ env.OSS_PREFIX }}"
+          echo "Uploading to ${TARGET_PATH}/"
+          ossutil cp "${{ env.RELEASE_SHA }}.tar.gz" "${TARGET_PATH}/${{ env.RELEASE_SHA }}.tar.gz" --force
+          ossutil cp "latest.txt" "${TARGET_PATH}/latest.txt" --force
+
+      - name: Trigger ESS instance refresh (rolling update)
+        run: |
+          aliyun ess StartInstanceRefresh \
+            --RegionId "${{ env.ALIYUN_REGION }}" \
+            --ScalingGroupId "${{ env.ASG_ID }}" \
+            --MinHealthyPercentage 50

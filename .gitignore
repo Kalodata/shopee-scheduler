@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+prod.env
+*.tar.gz
+latest.txt
+.DS_Store
+.idea/
+.vscode/
