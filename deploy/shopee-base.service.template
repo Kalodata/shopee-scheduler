@@ -1,15 +1,21 @@
 [Unit]
-Description=Shopee Base Service (shopee-scheduler)
-After=network.target
+Description=Shopee Scheduler Service (shopee-base)
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/shopee-base
-EnvironmentFile=/opt/shopee-base/prod.env
-ExecStart=/opt/shopee-base/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000 --workers 1
-Restart=always
-RestartSec=3
+WorkingDirectory=/var/app/current
+EnvironmentFile=/var/app/.env
+Environment="PATH=/var/app/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/var/app/current/deploy/app_start.sh /var/app/current
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+StandardOutput=journal
+StandardError=journal
 
 [Install]
 WantedBy=multi-user.target

@@ -1,64 +1,117 @@
-name: Deploy to Aliyun
+name: Deploy shopee-scheduler to Alibaba Cloud (Malaysia Region)
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: shopee-base-production
+  cancel-in-progress: false
+
 env:
-  ALIYUN_REGION: ap-southeast-3
-  ASG_ID: asg-8ps2dl6w7059357s1hqe
-  OSS_BUCKET: oss://apihub-cicd-my
-  OSS_PREFIX: shopee-base-releases
+  OSS_BUCKET: apihub-cicd-my
+  OSS_RELEASE_PREFIX: shopee-base-releases
+  OSS_CONFIG_KEY: shopee-base-config/prod.env
+  SERVICE_NAME: shopee-base
+  OSS_REGION: ap-southeast-3
+  ALIYUN_SCALING_GROUP_ID: asg-8ps2dl6w7059357s1hqe
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Package release artifact
+      - name: Get commit SHA
+        id: vars
         run: |
-          SHA=${GITHUB_SHA}
-          echo "RELEASE_SHA=${SHA}" >> $GITHUB_ENV
-          tar --exclude='.git' --exclude='.github' -czf "${SHA}.tar.gz" .
-          printf '%s' "${SHA}" > latest.txt
+          echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+          echo "sha_full=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+          echo "timestamp=$(date +%Y%m%d-%H%M%S)" >> $GITHUB_OUTPUT
 
-      - name: Setup Aliyun CLI & ossutil
+      - name: Create release artifact
         run: |
-          curl -sSL https://aliyuncli.alicdn.com/aliyun-cli-linux-latest-amd64.tgz -o aliyun-cli.tgz
-          tar -xzf aliyun-cli.tgz
+          find deploy -name "*.sh" -type f -exec chmod +x {} \;
+          printf '%s\n' \
+            '.github' \
+            'test' \
+            'tests' \
+            'docs' \
+            '.env' \
+            '.env.*' \
+            'prod.env' \
+            '.venv' \
+            'venv' \
+            '__pycache__' \
+            '.DS_Store' \
+            > .tarignore
+          tar --exclude-from=.tarignore \
+              --exclude-vcs \
+              -czf /tmp/${{ steps.vars.outputs.sha_full }}.tar.gz \
+              --transform 's,^\./,,' \
+              .
+          rm -f .tarignore
+          ls -lh /tmp/${{ steps.vars.outputs.sha_full }}.tar.gz
+
+      - name: Install ossutil 2.2.0
+        run: |
+          wget -q https://gosspublic.alicdn.com/ossutil/v2/2.2.0/ossutil-2.2.0-linux-amd64.zip
+          unzip -q ossutil-2.2.0-linux-amd64.zip
+          sudo chmod 755 ossutil-2.2.0-linux-amd64/ossutil
+          sudo mv ossutil-2.2.0-linux-amd64/ossutil /usr/local/bin/
+          ossutil version
+
+      - name: Verify configuration exists
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.ALIYUN_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
+        run: |
+          test -n "$OSS_ACCESS_KEY_ID"
+          test -n "$OSS_ACCESS_KEY_SECRET"
+          ossutil stat "oss://${OSS_BUCKET}/${OSS_CONFIG_KEY}"
+
+      - name: Upload artifact and latest.txt to OSS
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.ALIYUN_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
+        run: |
+          ossutil cp /tmp/${{ steps.vars.outputs.sha_full }}.tar.gz oss://${OSS_BUCKET}/${OSS_RELEASE_PREFIX}/${{ steps.vars.outputs.sha_full }}.tar.gz --force
+          printf "%s" "${{ steps.vars.outputs.sha_full }}" > /tmp/latest.txt
+          ossutil cp /tmp/latest.txt oss://${OSS_BUCKET}/${OSS_RELEASE_PREFIX}/latest.txt --force
+          ossutil cat oss://${OSS_BUCKET}/${OSS_RELEASE_PREFIX}/latest.txt
+
+      - name: Install Alibaba Cloud CLI
+        run: |
+          wget -q https://aliyuncli.alicdn.com/aliyun-cli-linux-latest-amd64.tgz
+          tar -xzf aliyun-cli-linux-latest-amd64.tgz
           sudo mv aliyun /usr/local/bin/
-          curl -sSL https://gosspublic.alicdn.com/ossutil/1.7.19/ossutil-v1.7.19-linux-amd64.zip -o ossutil.zip
-          unzip -q ossutil.zip
-          sudo mv ossutil-v1.7.19-linux-amd64/ossutil /usr/local/bin/ossutil
-          sudo chmod +x /usr/local/bin/ossutil
-
-      - name: Configure Aliyun credentials
-        run: |
+          sudo chmod +x /usr/local/bin/aliyun
           aliyun configure set \
             --profile default \
             --mode AK \
-            --region "${{ env.ALIYUN_REGION }}" \
-            --access-key-id "${{ secrets.ALIYUN_ACCESS_KEY_ID }}" \
-            --access-key-secret "${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}"
-          ossutil config \
-            -e "oss-${{ env.ALIYUN_REGION }}.aliyuncs.com" \
-            -i "${{ secrets.ALIYUN_ACCESS_KEY_ID }}" \
-            -k "${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}"
+            --region ${OSS_REGION} \
+            --access-key-id ${{ secrets.ALIYUN_ACCESS_KEY_ID }} \
+            --access-key-secret ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
 
-      - name: Upload package and latest.txt to OSS
+      - name: Trigger OOS rolling update
         run: |
-          TARGET_PATH="${{ env.OSS_BUCKET }}/${{ env.OSS_PREFIX }}"
-          echo "Uploading to ${TARGET_PATH}/"
-          ossutil cp "${{ env.RELEASE_SHA }}.tar.gz" "${TARGET_PATH}/${{ env.RELEASE_SHA }}.tar.gz" --force
-          ossutil cp "latest.txt" "${TARGET_PATH}/latest.txt" --force
-
-      - name: Trigger ESS instance refresh (rolling update)
-        run: |
-          aliyun ess StartInstanceRefresh \
-            --RegionId "${{ env.ALIYUN_REGION }}" \
-            --ScalingGroupId "${{ env.ASG_ID }}" \
-            --MinHealthyPercentage 50
+          chmod +x .github/workflows/update-app.sh
+          .github/workflows/update-app.sh \
+            "${ALIYUN_SCALING_GROUP_ID}" \
+            "${OSS_BUCKET}" \
+            "${OSS_REGION}" \
+            "default" \
+            "2" \
+            "${SERVICE_NAME}" \
+            "${OSS_RELEASE_PREFIX}" \
+            "${OSS_CONFIG_KEY}" \
+            "${{ steps.vars.outputs.sha_full }}"
