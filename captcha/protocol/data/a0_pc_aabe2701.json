@@ -1,0 +1,1611 @@
+{
+  "bundle_sha256": "0645152d62c0547b466609672864b3393824419d50196cc6803bc58d5c9e34d8",
+  "config_type_sha256": "87c0f30376003cad88887fd0e550f252e17fc118e841f58ba8c52fe831c10595",
+  "sdk_version": 10420,
+  "source": "Original aabe2701 SDK emitter calls, exactly concatenated to observed gzip input",
+  "native_a0_sha256": "e17340b571e48d7365bd80f6413f6e27c0a99af5191ecac1407ab30003b8bda0",
+  "suffixes": {
+    "UA": "va",
+    "AppKey": "zl",
+    "Scene": "rv",
+    "TrackingId": "eh",
+    "CaptchaId": "ss",
+    "Platform": "mp",
+    "Browser": "cn",
+    "FirstLang": "ek",
+    "WebGLGpu": "ho"
+  },
+  "captcha_marker": "jv",
+  "mouse_marker": "ku",
+  "signals": [
+    {
+      "name": "CanvasHookBitmap",
+      "tag": 2044,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Picasso",
+      "tag": 2061,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "924da4c35b9520f36c1a39b452a58b58fd6e4e32yl"
+    },
+    {
+      "name": "PicassoData",
+      "tag": 2105,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "\"[[255,20,147,255],[123,104,238,255],[32,178,170,255],[218,165,32,255],[139,69,19,255],[75,0,130,255]]\""
+    },
+    {
+      "name": "PicassoTimeArray",
+      "tag": 2150,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[589]"
+    },
+    {
+      "name": "PicassoHashArray",
+      "tag": 2169,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[\"924da4c35b9520f36c1a39b452a58b58fd6e4e32\"]"
+    },
+    {
+      "name": "Geolocation",
+      "tag": 1110,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "null"
+    },
+    {
+      "name": "NavigatorOwnCount",
+      "tag": 2164,
+      "kind": "a",
+      "width": 2,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "NavigatorOwnKeys",
+      "tag": 1131,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "AutomationSignals",
+      "tag": 2058,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "RuntimeTamperSignals",
+      "tag": 2127,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "IntlInfo",
+      "tag": 1151,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "TimeZone",
+      "tag": 1152,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "240"
+    },
+    {
+      "name": "Dts",
+      "tag": 1153,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "AudioPlayInfo",
+      "tag": 1155,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "ogg:probably;mpeg:probably;xm4a:maybe;aac:probably;mp4a:probably;xMpegUrl:maybe"
+    },
+    {
+      "name": "Font",
+      "tag": 1156,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "name": "WebglFpHash",
+      "tag": 1157,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "40562764ced97d2882f4916283d74f4de09d22b8"
+    },
+    {
+      "name": "BrowserVersionProbe",
+      "tag": 1162,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "wb:c|css:0000|js:1110|win:111|m:-1.4214488|doc:1"
+    },
+    {
+      "name": "ChromeKeys",
+      "tag": 1163,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "csi, loadTimes, app|badRuntime:0;highIdx:0"
+    },
+    {
+      "name": "CounterValue",
+      "tag": 1164,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "27-28"
+    },
+    {
+      "name": "NativeIntegrity",
+      "tag": 1165,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "he:1;prt:0;sp:21"
+    },
+    {
+      "name": "NativeText",
+      "tag": 1166,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "Ftsovdr",
+      "tag": 1167,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "Cyclic __proto__ value"
+    },
+    {
+      "name": "PrototypeLies",
+      "tag": 1168,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "NavConsist",
+      "tag": 1169,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "PrivacyBrowser",
+      "tag": 1172,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "none"
+    },
+    {
+      "name": "IsUaSwitcher",
+      "tag": 2177,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Plugin",
+      "tag": 1174,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "PluginsStatus",
+      "tag": 1175,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "1,1,1,1,1"
+    },
+    {
+      "name": "MediaFeaturePrefs",
+      "tag": 1176,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "dark:0;rm:0;fc:0;ic:0;pc:0;pf:0;hc:0;srgb:1;p3:1"
+    },
+    {
+      "name": "Performance",
+      "tag": 1177,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"status\":\"no_navigation\"}"
+    },
+    {
+      "name": "PermGeolocation",
+      "tag": 2195,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermNotifications",
+      "tag": 2082,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermCamera",
+      "tag": 2076,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermMicrophone",
+      "tag": 2103,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermPush",
+      "tag": 2087,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 3
+    },
+    {
+      "name": "PermPersistentStorage",
+      "tag": 2074,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermAccelerometer",
+      "tag": 2132,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "PermGyroscope",
+      "tag": 2114,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "WorkerStatus",
+      "tag": 1154,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "timeout"
+    },
+    {
+      "name": "WebgpuAdapterFt",
+      "tag": 1158,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "no_adapter"
+    },
+    {
+      "name": "WebgpuAdapterInfo",
+      "tag": 1159,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "no_adapter"
+    },
+    {
+      "name": "UaChBrands",
+      "tag": 1160,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "UserAgentEnhance",
+      "tag": 1161,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IncognitoDetail",
+      "tag": 1170,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IsPrivateMode",
+      "tag": 2094,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "AudioFingerPrinting",
+      "tag": 1140,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Signal07E0",
+      "tag": 2016,
+      "kind": "a",
+      "width": 2,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "Signal07FB",
+      "tag": 2043,
+      "kind": "a",
+      "width": 2,
+      "plain": true,
+      "value": 280
+    },
+    {
+      "name": "Signal046D",
+      "tag": 1133,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Signal084E",
+      "tag": 2126,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": -1
+    },
+    {
+      "name": "Signal082F",
+      "tag": 2095,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": -1
+    },
+    {
+      "name": "Signal0470",
+      "tag": 1136,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Signal0471",
+      "tag": 1137,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Signal0472",
+      "tag": 1138,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "SlideXPixels",
+      "tag": 1015,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "UserAction",
+      "tag": 1018,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "isHasBeenActive",
+      "tag": 2022,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "WebAuthAvailable",
+      "tag": 2184,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "MotionAcceleration",
+      "tag": 2099,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "MotionAccelerationIncludingGravity",
+      "tag": 2133,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "Herf",
+      "tag": 2191,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Screen",
+      "tag": 2029,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IsActiveGetter",
+      "tag": 2075,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "function get isActive() { [native code] }"
+    },
+    {
+      "name": "IsTrustedGetter",
+      "tag": 1147,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "function get isTrusted() { [native code] }"
+    },
+    {
+      "name": "IsTrustedGetterXRealm",
+      "tag": 1148,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "function get isTrusted() { [native code] }"
+    },
+    {
+      "name": "Referrer",
+      "tag": 2035,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "GlobalPrivacyControl",
+      "tag": 2020,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "LanguageLength",
+      "tag": 2069,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "AppVersion",
+      "tag": 2162,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Origin",
+      "tag": 2159,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "WindowKeyLen",
+      "tag": 2066,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "IframeWindowKeyLen",
+      "tag": 2048,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "MaxTouchPoints",
+      "tag": 2192,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "IframeMaxTouchPoints",
+      "tag": 2033,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "CanvasHookBitmap",
+      "tag": 2044,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Picasso",
+      "tag": 2061,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "924da4c35b9520f36c1a39b452a58b58fd6e4e32yl"
+    },
+    {
+      "name": "PicassoData",
+      "tag": 2105,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "\"[[255,20,147,255],[123,104,238,255],[32,178,170,255],[218,165,32,255],[139,69,19,255],[75,0,130,255]]\""
+    },
+    {
+      "name": "UA",
+      "tag": 1005,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "AppKey",
+      "tag": 1011,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Scene",
+      "tag": 1012,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Email",
+      "tag": 1020,
+      "kind": "e",
+      "width": 1,
+      "plain": false,
+      "value": "em"
+    },
+    {
+      "name": "Phone",
+      "tag": 1019,
+      "kind": "e",
+      "width": 1,
+      "plain": false,
+      "value": "mv"
+    },
+    {
+      "name": "Username",
+      "tag": 1021,
+      "kind": "e",
+      "width": 1,
+      "plain": false,
+      "value": "qv"
+    },
+    {
+      "name": "ScriptNumber",
+      "tag": 2117,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 9
+    },
+    {
+      "name": "InnerScriptInsertNumber",
+      "tag": 2013,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 53
+    },
+    {
+      "name": "SrcScriptInsertNumber",
+      "tag": 2185,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 57
+    },
+    {
+      "name": "SrcScriptName",
+      "tag": 2187,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "InnerScriptSource",
+      "tag": 2028,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"info\":\"\",\"index\":0,\"total\":0,\"crc\":0,\"vw\":\"v\"}"
+    },
+    {
+      "name": "PostmessageExtensions",
+      "tag": 2008,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "TrackingId",
+      "tag": 1022,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "CaptchaType",
+      "tag": 1013,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "CaptchaId",
+      "tag": 1014,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "PicassoTimeArray",
+      "tag": 2150,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[589,50]"
+    },
+    {
+      "name": "PicassoHashArray",
+      "tag": 2169,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[\"924da4c35b9520f36c1a39b452a58b58fd6e4e32\",\"924da4c35b9520f36c1a39b452a58b58fd6e4e32\"]"
+    },
+    {
+      "name": "Platform",
+      "tag": 2166,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IframePlatform",
+      "tag": 2161,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Browser",
+      "tag": 2197,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IframeBrowser",
+      "tag": 2139,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "FirstLang",
+      "tag": 2072,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IframeFirstLang",
+      "tag": 2056,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "InframeUseragent",
+      "tag": 2051,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "AncestorOrigins",
+      "tag": 2006,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "DeviceMemory",
+      "tag": 2109,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "ColorDepth",
+      "tag": 2171,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "FirsteWindowParam",
+      "tag": 2078,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "0"
+    },
+    {
+      "name": "IframeFirstWindowParam",
+      "tag": 2190,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "setTimeout"
+    },
+    {
+      "name": "VideoPlayInfo",
+      "tag": 2086,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "oggOpus:probably;mp4:probably;webm:probably"
+    },
+    {
+      "name": "WebGLGpu",
+      "tag": 2153,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "solverParams",
+      "tag": 2045,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{}"
+    },
+    {
+      "name": "BAS",
+      "tag": 2077,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "BatteryInfo",
+      "tag": 2189,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "HardwareConcurrency",
+      "tag": 2021,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 10
+    },
+    {
+      "name": "CheckBrowser",
+      "tag": 2113,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": "Chrome"
+    },
+    {
+      "name": "CheckNodeVersion",
+      "tag": 2104,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Connection",
+      "tag": 2123,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "CookieEnabled",
+      "tag": 2157,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "SupportErrorSource",
+      "tag": 2160,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "CheckIndexDB",
+      "tag": 2155,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "IsSecureContext",
+      "tag": 2128,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "BluetoothAvailability",
+      "tag": 2180,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "CssQuery",
+      "tag": 2026,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "DfpWeb",
+      "tag": 2108,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "\u0004\u0006\u0017/\f\r\u00047\f\b\u0006\rM\u0004\u0006\u00174\u0006\u00017\f\b\u0006\rC\u0013\u0011\f\u0013\u0010C\u0006\u000e\u0013\u0017\u001a"
+    },
+    {
+      "name": "DfpNative",
+      "tag": 2134,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Frate",
+      "tag": 2002,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "DeviceEventData",
+      "tag": 2085,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "MouseX",
+      "tag": 2047,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 17
+    },
+    {
+      "name": "MouseY",
+      "tag": 2049,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 47
+    },
+    {
+      "name": "Signal0403",
+      "tag": 1027,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "MouseData",
+      "tag": 2178,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "TouchX",
+      "tag": 2106,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 34
+    },
+    {
+      "name": "TouchY",
+      "tag": 2145,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 69
+    },
+    {
+      "name": "TouchTime",
+      "tag": 2111,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "TouchData",
+      "tag": 2003,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "OrientationX",
+      "tag": 2097,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 4
+    },
+    {
+      "name": "OrientationY",
+      "tag": 2186,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 73
+    },
+    {
+      "name": "OrientationZ",
+      "tag": 2140,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 90
+    },
+    {
+      "name": "OrientationTime",
+      "tag": 2136,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "OrientationData",
+      "tag": 2024,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "ClickX",
+      "tag": 2031,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 31
+    },
+    {
+      "name": "ClickY",
+      "tag": 2183,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 10
+    },
+    {
+      "name": "ClickTime",
+      "tag": 2000,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "ClickData",
+      "tag": 2084,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "Carea",
+      "tag": 2055,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "Sarea",
+      "tag": 2101,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "Ctiming",
+      "tag": 2062,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "EventTrustedCount",
+      "tag": 2001,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "EventNonTrustedCount",
+      "tag": 2116,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "EventMissingTrustedCount",
+      "tag": 2173,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "VisibilityEvents",
+      "tag": 1146,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "CollectStageBitmap",
+      "tag": 2039,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Dts",
+      "tag": 1153,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "CounterValue",
+      "tag": 1164,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "55-56"
+    },
+    {
+      "name": "Performance",
+      "tag": 1177,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"status\":\"no_navigation\"}"
+    },
+    {
+      "name": "ModernAgentSignals",
+      "tag": 1178,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"cypress\":false,\"playwrightInitScripts\":false,\"playwrightSnapshotStreamer\":false,\"genericInitScripts\":false,\"perplexityAgent\":false,\"claudeAgent\":false,\"codexOverlay\":false,\"operaOperator\":false,\"codexComments\":false}"
+    },
+    {
+      "name": "IframeIntegrity",
+      "tag": 1179,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"ownSrcdocSetter\":false,\"childIsTopWindow\":false,\"defaultViewMismatch\":false,\"srcdocAssignmentThrows\":false,\"unexpectedRootHtml\":false}"
+    },
+    {
+      "name": "NavigatorDescriptor",
+      "tag": 1180,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"ownUserAgentGetter\":false,\"ownPlatformGetter\":false,\"undefinedWebdriverWithDescriptor\":false,\"navigatorPrototypeMismatch\":false,\"ownGetter\":false,\"ownNonFunctionValue\":false,\"prototypeNonFunctionValue\":false}"
+    },
+    {
+      "name": "DocumentDescriptor",
+      "tag": 1181,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"referrerGetterNonNative\":false,\"cookieGetterNonNative\":false,\"ownCookieAccessorNonNative\":false}"
+    },
+    {
+      "name": "CriticalApiHookSignals",
+      "tag": 1182,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"permissionsQueryNonNative\":false,\"getUserMediaBound\":false,\"getBatteryBound\":false,\"timezoneOffsetNonNative\":false,\"dateTimeFormatNonNative\":false,\"windowOpenNonNative\":false,\"boundingClientRectNonNative\":false,\"clientRectsNonNative\":false,\"attachShadowNonNative\":false,\"eventTargetAddEventListenerNonNative\":false,\"elementAddEventListenerNonNative\":false,\"createElementNonNative\":false}"
+    },
+    {
+      "name": "AutomationResidue",
+      "tag": 1183,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"chromeDriverCookie\":false,\"relativeSourceUrl\":false,\"puppeteerMouseStyle\":false,\"iframeRegExpMarker\":false}"
+    },
+    {
+      "name": "MainIframeEnvSummary",
+      "tag": 1184,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "UaReadStability",
+      "tag": 1185,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "HiddenMouseInteractions",
+      "tag": 1186,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"hiddenMouseDown\":0,\"hiddenMouseUp\":0}"
+    },
+    {
+      "name": "WindowGeometrySummary",
+      "tag": 1189,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "InputCapabilityVector",
+      "tag": 1190,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "ChromeRuntimeShape",
+      "tag": 1191,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"chrome\":true,\"app\":true,\"csi\":true,\"runtime\":false,\"loadTimes\":true,\"webstore\":false,\"benchmarking\":false,\"send\":false,\"extension\":false,\"appConstructorSourceLength\":35,\"csiConstructorSourceLength\":37,\"loadTimesConstructorSourceLength\":37,\"runtimeIdPresent\":false,\"sendMessagePrototypeTruthy\":false,\"chromeIdentityMismatch\":false}"
+    },
+    {
+      "name": "ExtensionResourceSignals",
+      "tag": 1192,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"chromeExtensionScript\":false,\"firefoxExtensionScript\":false,\"chromeExtensionLink\":false,\"firefoxExtensionLink\":false,\"chromeExtensionIframe\":false,\"firefoxExtensionIframe\":false}"
+    },
+    {
+      "name": "CaptchaCanvasReadoutSummary",
+      "tag": 1193,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"getImageData\":{\"calls\":0,\"beforeFirstInput\":0,\"duringDrag\":0,\"syncThrows\":0},\"toDataURL\":{\"calls\":0,\"beforeFirstInput\":0,\"duringDrag\":0,\"syncThrows\":0},\"toBlob\":{\"calls\":0,\"beforeFirstInput\":0,\"duringDrag\":0,\"syncThrows\":0}}"
+    },
+    {
+      "name": "NavigatorLitter",
+      "tag": 1194,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"dateTimeString\":false,\"wirelessDeivces\":false,\"mobileNetworkHash\":false,\"rnd\":false,\"v\":false,\"rml\":false,\"ln\":false}"
+    },
+    {
+      "name": "JsEngineShape",
+      "tag": 1195,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"errorStackDescriptor\":\"na\",\"errorKeyOrder\":\"sm/sm\",\"functionKeyOrder\":\"lnpu\",\"propertyKeyToPrimitiveCount\":2,\"relationalToPrimitiveCount\":2,\"regExpLastMatchShape\":\"1010\"}"
+    },
+    {
+      "name": "StorageEstimate",
+      "tag": 1196,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"quotaLog2Bucket\":33,\"usageLog2Bucket\":0,\"persisted\":false}"
+    },
+    {
+      "name": "ActiveTextColor",
+      "tag": 1200,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "ActiveText"
+    },
+    {
+      "name": "WebglDepthRange",
+      "tag": 1201,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[0.25,0.75]"
+    },
+    {
+      "name": "CanvasPixelRoundtrip",
+      "tag": 1202,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "CanvasTextMetrics",
+      "tag": 1203,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"actualBoundingBoxAscentFractional\":false,\"actualBoundingBoxDescentFractional\":false,\"actualBoundingBoxLeftFractional\":false,\"actualBoundingBoxRightFractional\":false,\"fontBoundingBoxAscentFractional\":false,\"fontBoundingBoxDescentFractional\":false}"
+    },
+    {
+      "name": "CaptchaCanvasReadoutLifetimeSummary",
+      "tag": 1204,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"getImageData\":{\"calls\":0,\"beforeFirstInput\":0,\"duringDrag\":0,\"syncThrows\":0},\"toDataURL\":{\"calls\":0,\"beforeFirstInput\":0,\"duringDrag\":0,\"syncThrows\":0},\"toBlob\":{\"calls\":0,\"beforeFirstInput\":0,\"duringDrag\":0,\"syncThrows\":0}}"
+    },
+    {
+      "name": "MouseEvent",
+      "tag": 1006,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "TouchEvent",
+      "tag": 1007,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "OrientationEvent",
+      "tag": 1008,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "Signal03FF",
+      "tag": 1023,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": 46
+    },
+    {
+      "name": "Webrtc",
+      "tag": 2079,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Phantomjs",
+      "tag": 2121,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "Chromedriver",
+      "tag": 2036,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "CDP",
+      "tag": 2019,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "UndetectedChromeDriver",
+      "tag": 2091,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "PlayWright",
+      "tag": 2198,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "Crawlee",
+      "tag": 2071,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 4
+    },
+    {
+      "name": "CefBrowser",
+      "tag": 2158,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Puppteer",
+      "tag": 2073,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Selenium",
+      "tag": 2115,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "DrissionRun",
+      "tag": 2050,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "AnonymousReadyState",
+      "tag": 2194,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "DrissionAutomation",
+      "tag": 2068,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "IsTrustedDetected",
+      "tag": 2096,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "IsActiveDetected",
+      "tag": 2060,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "DrissionAutomationV2",
+      "tag": 2080,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "FieldAbnormal",
+      "tag": 2040,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"2079\":\"timeout\",\"iv\":\"v\"}"
+    },
+    {
+      "name": "Nonce",
+      "tag": 2041,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "NonceHash",
+      "tag": 2025,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": null
+    }
+  ],
+  "window_counts": {
+    "window": 238,
+    "isolated_window": 222
+  },
+  "geometry": "inline_pc"
+}

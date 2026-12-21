@@ -1,0 +1,21 @@
+{
+ "page_url": null,
+ "note": "CDP 真机页 performance resource 实测 URL，2026-10-28；SDK 10420",
+ "assets": {
+  "bundle": {
+   "url": "https://deo.shopeemobile.com/shopee/captcha/jenkins/pc/bundle.5a2382fb.js",
+   "file": "bundle.js",
+   "bytes": 958319
+  },
+  "sap": {
+   "url": "https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__web_enhance_sap/2.48.1214-r.1rd3y79uma.js",
+   "file": "sap.js",
+   "bytes": 428081
+  },
+  "sfu": {
+   "url": "https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/sfu-stable.c3d38f8e0e81e513.2023.js",
+   "file": "sfu.js",
+   "bytes": 571913
+  }
+ }
+}

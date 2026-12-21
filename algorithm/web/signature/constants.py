@@ -1,0 +1,14 @@
+# -*- coding: utf-8 -*-
+"""SAP 2.48.1515 常量；SAP_ALPHABET 与 app 的 Base64 机制相同，只是置换表不同。"""
+from algorithm.ciphers.base64 import SAP_ALPHABET
+
+SAP_VERSION = (2, 48, 1515)
+VERSION_WORD = 20481515
+SDK_SHA256 = "5566719b610c51fdb9a3c019878ec1ceb16b255cc8f284eca8c3fe710feac923"
+SELF_CHECK_SOURCE = 'function sF(i,y){y=y||131;for(var s=0,K=i.length,u=0;u<K;u++)s=s*y+i[u]>>>0;return 0x7fffffff&s}'
+DATE_SUFFIX = "k}<<@z'WbZd2a #\\'"
+DYNAMIC_NUMERIC = {56613, 60531, 62491, 68965, 72856, 72971, 73487, 73611, 74769,
+                   74888, 75135, 78864, 80086, 82047, 82979}
+DYNAMIC_PLAIN = {56049, 56351, 59938, 62912, 71120, 71365, 74101, 77160, 80949, 81922, 83910}
+DEBUG_TIME_MODULUS = 602
+CIPHER_MATERIAL = bytes.fromhex("66c14188ee7aa8e8005170ed47992f80d1ed570030269af52563578c32ea1525")

@@ -1,0 +1,1654 @@
+{
+  "bundle_sha256": "1d74ff71b15999a8d43a0785a7a2da2e9d0131b933dddf5e682f0ce34ca7dcdc",
+  "config_type_sha256": "291ba717d621f490530dcf5a2d3e27ea68e3078f78414b08853a6f630e9aa28d",
+  "sdk_version": 10420,
+  "source": "Fresh original PC69831830 type11 native frame; 201 records, native server error_code=0; exact codec roundtrip verified",
+  "native_a0_sha256": "6b4f0ea4d7eaa9f9cb997a575684e77db7dd8fda2f8d03e4290dc2e6829abef6",
+  "geometry": "centered_pc",
+  "geometry_source": "Drag/drop coordinates use dragdrop_geometry, measured from the fresh original type11 DOM/CSS; legacy slider geometry is not serialized for type11.",
+  "suffixes": {
+    "UA": "mm",
+    "AppKey": "kr",
+    "Scene": "fs",
+    "TrackingId": "fz",
+    "CaptchaId": "hc",
+    "Platform": "ry",
+    "Browser": "lk",
+    "FirstLang": "cs",
+    "WebGLGpu": "vs"
+  },
+  "captcha_marker": "vw",
+  "mouse_marker": "mf",
+  "window_counts": {
+    "window": 238,
+    "isolated_window": 222
+  },
+  "baseline_a0_sha256": "6b4f0ea4d7eaa9f9cb997a575684e77db7dd8fda2f8d03e4290dc2e6829abef6",
+  "baseline_source": "Fresh original PC69831830 type11 native frame; 201 records, native server error_code=0; exact codec roundtrip verified",
+  "captcha_type": 11,
+  "signals": [
+    {
+      "name": "CanvasHookBitmap",
+      "tag": 2089,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Picasso",
+      "tag": 2128,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "ce4773ada65cf16de605e1ad7f95c9d3adcc9f71wi"
+    },
+    {
+      "name": "PicassoData",
+      "tag": 2166,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "\"[[255,20,147,255],[123,104,238,255],[32,178,170,255],[218,165,32,255],[139,69,19,255],[75,0,130,255]]\""
+    },
+    {
+      "name": "PicassoTimeArray",
+      "tag": 2023,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[9]"
+    },
+    {
+      "name": "PicassoHashArray",
+      "tag": 2194,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[\"ce4773ada65cf16de605e1ad7f95c9d3adcc9f71\"]"
+    },
+    {
+      "name": "Geolocation",
+      "tag": 1110,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "null"
+    },
+    {
+      "name": "NavigatorOwnCount",
+      "tag": 2085,
+      "kind": "a",
+      "width": 2,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "NavigatorOwnKeys",
+      "tag": 1131,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "AutomationSignals",
+      "tag": 2189,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "RuntimeTamperSignals",
+      "tag": 2187,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 16
+    },
+    {
+      "name": "IntlInfo",
+      "tag": 1151,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "TimeZone",
+      "tag": 1152,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "240"
+    },
+    {
+      "name": "Dts",
+      "tag": 1153,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "AudioPlayInfo",
+      "tag": 1155,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "ogg:probably;mpeg:probably;wav:probably;xm4a:maybe;aac:probably;mp4a:probably;xMpegUrl:maybe"
+    },
+    {
+      "name": "Font",
+      "tag": 1156,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "111111111111111111111111111111111111111111111111111111111111111111001111111111111111011111111111"
+    },
+    {
+      "name": "WebglFpHash",
+      "tag": 1157,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "9dfd32f941b63910ab38948701a8d4f1d74a1828"
+    },
+    {
+      "name": "BrowserVersionProbe",
+      "tag": 1162,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "wb:c|css:1110|js:1110|win:111|m:-1.4214488|doc:1"
+    },
+    {
+      "name": "ChromeKeys",
+      "tag": 1163,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "loadTimes, csi, app|badRuntime:0;highIdx:0"
+    },
+    {
+      "name": "CounterValue",
+      "tag": 1164,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "724-725"
+    },
+    {
+      "name": "NativeIntegrity",
+      "tag": 1165,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "he:1;prt:0;sp:21"
+    },
+    {
+      "name": "NativeText",
+      "tag": 1166,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[\"XMLHttpRequest.open\",\"XMLHttpRequest.send\",\"fetch\",\"EventTarget.addEventListener\"]"
+    },
+    {
+      "name": "Ftsovdr",
+      "tag": 1167,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "Cyclic __proto__ value"
+    },
+    {
+      "name": "PrototypeLies",
+      "tag": 1168,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[\"fetch:source\"]"
+    },
+    {
+      "name": "NavConsist",
+      "tag": 1169,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "PrivacyBrowser",
+      "tag": 1172,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "none"
+    },
+    {
+      "name": "IsUaSwitcher",
+      "tag": 2181,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Plugin",
+      "tag": 1174,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "PluginsStatus",
+      "tag": 1175,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "1,1,1,1,1"
+    },
+    {
+      "name": "MediaFeaturePrefs",
+      "tag": 1176,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "dark:0;rm:0;fc:0;ic:0;pc:0;pf:1;hc:1;srgb:1;p3:1"
+    },
+    {
+      "name": "Performance",
+      "tag": 1177,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"tcpConnectTime\":\"0.0000\",\"dnsTime\":\"0.0000\",\"rdTime\":\"0.0000\",\"htmlrTime\":\"177.3000\",\"tlsTime\":\"0.7000\",\"ttfTime\":\"178.7000\",\"swtTime\":\"0.2000\",\"rdCount\":0,\"leTime\":\"0.0000\",\"dcleTime\":\"0.0000\",\"di\":\"399.7000\",\"dc\":\"0.0000\",\"dcbs\":0,\"ecbs\":0,\"protocol\":\"\",\"it\":\"script\",\"jhl\":4395630592,\"tjh\":266267358}"
+    },
+    {
+      "name": "AudioFingerPrinting",
+      "tag": 1140,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "5649405c43abf8ad99e42eeef6d1fbed9255c652"
+    },
+    {
+      "name": "Signal0889",
+      "tag": 2185,
+      "kind": "a",
+      "width": 2,
+      "plain": true,
+      "value": 199
+    },
+    {
+      "name": "PermGeolocation",
+      "tag": 2152,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermNotifications",
+      "tag": 2095,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermCamera",
+      "tag": 2144,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermMicrophone",
+      "tag": 2160,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermPush",
+      "tag": 2090,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 3
+    },
+    {
+      "name": "PermPersistentStorage",
+      "tag": 2131,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 2
+    },
+    {
+      "name": "PermAccelerometer",
+      "tag": 2064,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "PermGyroscope",
+      "tag": 2113,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "WorkerStatus",
+      "tag": 1154,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "99.609754663438"
+    },
+    {
+      "name": "WebgpuAdapterFt",
+      "tag": 1158,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "bgra8unorm-storage,clip-distances,core-features-and-limits,depth-clip-control,depth32float-stencil8,dual-source-blending,float32-blendable,float32-filterable,indirect-first-instance,primitive-index,rg11b10ufloat-renderable,shader-f16,subgroup-size-control,subgroups,texture-component-swizzle,texture-compression-astc,texture-compression-astc-sliced-3d,texture-compression-bc,texture-compression-bc-sliced-3d,texture-compression-etc2,texture-compression-unaligned,texture-formats-tier1,texture-formats-tier2,timestamp-query"
+    },
+    {
+      "name": "WebgpuAdapterInfo",
+      "tag": 1159,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"vendor\":\"apple\",\"architecture\":\"metal-3\",\"device\":\"\",\"description\":\"\",\"fallback\":false}"
+    },
+    {
+      "name": "UaChBrands",
+      "tag": 1160,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "UserAgentEnhance",
+      "tag": 1161,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IncognitoDetail",
+      "tag": 1170,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Signal0804",
+      "tag": 2052,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Signal0854",
+      "tag": 2132,
+      "kind": "a",
+      "width": 2,
+      "plain": true,
+      "value": 200
+    },
+    {
+      "name": "Signal046D",
+      "tag": 1133,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "Signal0842",
+      "tag": 2114,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 10
+    },
+    {
+      "name": "Signal0808",
+      "tag": 2056,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 32
+    },
+    {
+      "name": "Signal0470",
+      "tag": 1136,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": "zh-CN"
+    },
+    {
+      "name": "Signal0471",
+      "tag": 1137,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": "MacIntel"
+    },
+    {
+      "name": "Signal0472",
+      "tag": 1138,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": "macOS"
+    },
+    {
+      "name": "PiecePosition",
+      "tag": 1090,
+      "kind": "e",
+      "width": 1,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "SlideXPixels",
+      "tag": 1015,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "UserAction",
+      "tag": 1018,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "isHasBeenActive",
+      "tag": 2186,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "WebAuthAvailable",
+      "tag": 2130,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "MotionAcceleration",
+      "tag": 2149,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]"
+    },
+    {
+      "name": "MotionAccelerationIncludingGravity",
+      "tag": 2038,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]"
+    },
+    {
+      "name": "Herf",
+      "tag": 2120,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Screen",
+      "tag": 2016,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IsActiveGetter",
+      "tag": 2139,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "function get isActive() { [native code] }"
+    },
+    {
+      "name": "IsTrustedGetter",
+      "tag": 1147,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "function get isTrusted() { [native code] }"
+    },
+    {
+      "name": "IsTrustedGetterXRealm",
+      "tag": 1148,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "function get isTrusted() { [native code] }"
+    },
+    {
+      "name": "Referrer",
+      "tag": 2077,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "GlobalPrivacyControl",
+      "tag": 2054,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "LanguageLength",
+      "tag": 2070,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "AppVersion",
+      "tag": 2121,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Origin",
+      "tag": 2063,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "WindowKeyLen",
+      "tag": 2017,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "IframeWindowKeyLen",
+      "tag": 2061,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "MaxTouchPoints",
+      "tag": 2012,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "IframeMaxTouchPoints",
+      "tag": 2094,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "CanvasHookBitmap",
+      "tag": 2089,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Picasso",
+      "tag": 2128,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "ce4773ada65cf16de605e1ad7f95c9d3adcc9f71wi"
+    },
+    {
+      "name": "PicassoData",
+      "tag": 2166,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "\"[[255,20,147,255],[123,104,238,255],[32,178,170,255],[218,165,32,255],[139,69,19,255],[75,0,130,255]]\""
+    },
+    {
+      "name": "UA",
+      "tag": 1005,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "AppKey",
+      "tag": 1011,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Scene",
+      "tag": 1012,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Email",
+      "tag": 1020,
+      "kind": "e",
+      "width": 1,
+      "plain": false,
+      "value": "cn"
+    },
+    {
+      "name": "Phone",
+      "tag": 1019,
+      "kind": "e",
+      "width": 1,
+      "plain": false,
+      "value": "or"
+    },
+    {
+      "name": "Username",
+      "tag": 1021,
+      "kind": "e",
+      "width": 1,
+      "plain": false,
+      "value": "po"
+    },
+    {
+      "name": "ScriptNumber",
+      "tag": 2001,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 25
+    },
+    {
+      "name": "InnerScriptInsertNumber",
+      "tag": 2182,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 81
+    },
+    {
+      "name": "SrcScriptInsertNumber",
+      "tag": 2047,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 36
+    },
+    {
+      "name": "SrcScriptName",
+      "tag": 2022,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[\"https://connect.facebook.net/en_US/fbevents.js\"]"
+    },
+    {
+      "name": "InnerScriptSource",
+      "tag": 2135,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"info\":\"\",\"index\":0,\"total\":0,\"crc\":0,\"es\":\"v\"}"
+    },
+    {
+      "name": "PostmessageExtensions",
+      "tag": 2025,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "TrackingId",
+      "tag": 1022,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "CaptchaType",
+      "tag": 1013,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "CaptchaId",
+      "tag": 1014,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "PicassoTimeArray",
+      "tag": 2023,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[9,13]"
+    },
+    {
+      "name": "PicassoHashArray",
+      "tag": 2194,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[\"ce4773ada65cf16de605e1ad7f95c9d3adcc9f71\",\"ce4773ada65cf16de605e1ad7f95c9d3adcc9f71\"]"
+    },
+    {
+      "name": "Platform",
+      "tag": 2100,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IframePlatform",
+      "tag": 2024,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "Browser",
+      "tag": 2105,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IframeBrowser",
+      "tag": 2150,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "FirstLang",
+      "tag": 2026,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "IframeFirstLang",
+      "tag": 2164,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "InframeUseragent",
+      "tag": 2046,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "AncestorOrigins",
+      "tag": 2184,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "DeviceMemory",
+      "tag": 2124,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "ColorDepth",
+      "tag": 2081,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "FirsteWindowParam",
+      "tag": 2154,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "0"
+    },
+    {
+      "name": "IframeFirstWindowParam",
+      "tag": 2000,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "window"
+    },
+    {
+      "name": "VideoPlayInfo",
+      "tag": 2075,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "oggOpus:probably;mp4:probably;webm:probably"
+    },
+    {
+      "name": "WebGLGpu",
+      "tag": 2193,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "solverParams",
+      "tag": 2071,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{}"
+    },
+    {
+      "name": "BAS",
+      "tag": 2103,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "BatteryInfo",
+      "tag": 2155,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "HardwareConcurrency",
+      "tag": 2106,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 10
+    },
+    {
+      "name": "CheckBrowser",
+      "tag": 2067,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": "Chrome"
+    },
+    {
+      "name": "CheckNodeVersion",
+      "tag": 2020,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Connection",
+      "tag": 2068,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "CookieEnabled",
+      "tag": 2163,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "SupportErrorSource",
+      "tag": 2159,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "CheckIndexDB",
+      "tag": 2096,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "IsSecureContext",
+      "tag": 2117,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "BluetoothAvailability",
+      "tag": 2028,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 1
+    },
+    {
+      "name": "CssQuery",
+      "tag": 2196,
+      "kind": "a",
+      "width": 1,
+      "plain": true,
+      "value": 0
+    },
+    {
+      "name": "DfpWeb",
+      "tag": 2062,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "zHSrqqqqrqqqqyqqqta~^Ih[var~hAc\u0002\u001b]wyAYHxX@CzieWu\u001bwuQbuxrccdg\t{\\UA\u0001V@qga^a}dtG\u0007iSHi\u0001\u0005w\b\bdhI_dHGvWHrUU\\\u0003\u0003vr\b}\u0006\u0002G_`d^T\u0003\u001bHCG_AwI@\u0001u\u0000FTE\u0003qF@`g{za{UEBe\u0005\u0002F}\u001fzeqgYr\u0004[eF\u001bA{sH@EDB\u0004\u001bAeC|rDTwQcJH\u0001JtyjJAQGTgGqqqyeqqqqqqx\bQYgw\u0000g\b\u001bGg\\QIJeSj\u0003v[I\u0003\t[\u0002~\b}^iQQ\u0002xw@trW\u0007ath_Zx\u0004\u001bs{g\u0001|]ez\u0003W\u0007B\u0002]wuRQUGa__\u001b\\Cw\u0000^Txcv{J\u0007I\u0005rQja}h\u001b\u001b\u0005Id@aC_q\u0006YVTT@x`{\u0003vA[\u0004_Q\u0006r\\r\u0001GF\u0005Y\bB\u001br]]jgg\u0002av{jd\u0004hvv\\TRQ\u0001vgHBf\u0003Y\u0004@qCIf`~eqqqJqxZTW\u0002fgU^xt\u0004dD~|[~CcaQ}Qji\be\td`gv\u0001\u0000xguBb^{\u0000AVT`\u0002wtQjVI\u0002|tWhu{\u0002JcVwV\u001fAZh|g\u0000[XJ\u001fAz[_d\u0005hiT~i\bYj{h\bQd}jTQ[cz`}\u0002]\te\u0001R\u0003XrtJ\u0003j\u0005jrbGwYB\u0002IjvbBv\u0003gVZeT{rYxaYy{[ZWQ\t@d_D\u0007\u0000\u0003}SA\u0005vy~_\u0001\u0003EI~eE\u0000fazJs\u0000C\bT\u0001fE\u0007Z\u0005C\u0005dueQer\t_[VqF\u001frU\u0003\u0004[\u001bJw\u0000`\u0002\u0003\u0007|huEbU}RC{\u0001WY@WG\u0000\u001f\\]zc_W`rewui]xF\u0003}Qf\u0001[UFJJ}|\u001fJ\be\u0007\u0006eRQiEUhVs\u0007h}B~axX\t\u0003Q`s_\bIB]F\bR\u0002_c}\u0001\u0003~RuIR[f~{Z~|qGQUdEScuHUBDCR\u001bQsgqIs^}Gi\u0003T\u0003^Afby[vSIdJCw\u0006wGQGbt}brebi~ET\u0003u\u0007\u0007\u001f\u0003Xg}\u0007Gb\u0003t\u0003eS|\u0004\u001b`\u0000AcwH}X\t\u0006EYRAcT\\@SIyTAazJ\\hirwU@~cHIV\b|^\u0000H\u0004\\Fw\u0003\u0000]q\u0007J@\u0007sJE\u0004yTr[\bRi|HdR\u0002\bdE@\u0004bucXDgzb[CCq|T\u0004D[T\u0000\t]s\u001f}[B\u0006e|~thSzEh\tQW_Vu\\\bV\\~BBi\u0001chd\\iy\u0003GJaTv~}v\u0000XvHaWc\u001b\u0004jXHQ{UYgvhcat\u0007}eG\u001f\u0005{cz\u001bJ\b\u0004fhJ|C\u0001gGwGQh\u0004JhVAW\u0005TI\u0000\u0000\u001bQyW[Bd~g\u0005y\b\\}aqu\u0001T}CwJQ\u0004udu\tB\u001fh\u0005h\u0005A\u0007AEFZWcc~\u0002Yw\u0006\u0007QG~jjXAQ]cWwH|RAJR\u0003\u0000_h\u001b~w_AhTCTG\t\u0000\\fcGQBS}}dsXjf\tj}qFB\u001fii^_WzgT`\u001f\u0007IS\u001b\u0005X\\cXghb\u0005\\}S@\t\u0003z\u0002]\beTg`TU}buS}Bibt\u0001Q`v\u0004{|qy\bjBqcG}_\\[HEGHtDfI_\u0001\\XCC\\Ybq\b\u0002cUq}u\\[\t{{JGFHW[ah}DGqgbAyf`Q\u0007A@T\\WQ}VtXWRf`wT]v\tB\u001b\u0002\u0006\u0000`]fiZHegd\u0004]xsU\u0004AIJt}yWI\u001fR_udZrF^\u0005\u0007Y^^a_]q\u0005h]|r{TxT\\byjfv|VAsTCWvzAfuyXAJqHd\bHEw}uG}Eta\u001b{\\tBT]\bX^\u0003CHG\u0007I@yvGGAF\u0001E\u0003vjz\u0006f^Hf\u001b\tD}F\t\u0001\u0005FcS\tu^Vr{qCu_s{hjA\u0007\u0003W\u0006R~^\\zqIeF\u0007^st|\\hvddaA\u0007BirzibTuqq@@\\XAAYZbGc\\\u0002W\u0007\u001b\u0004\u0005b\\w\u0004Uz_\u0004t\u0004_t\u001bHUc\u0004cV\u0002A_\u0002@TT^]b@g\u0005j_tUhz\tUAFsw\u0002|gi}cBeV\bFY\u001fe\u0006bbca\u0006r\u0004jHvx^\u0001\u0000e\u0005W[yH\u0006hejGXIU\u0001\u0001\b\\|\u0004u\u001b`\txG\u0002Yd\\_\\AS|A~b_dXg}F{bUF~awb\u0003bx_\u0002`e\t\b\u001fa\u0007F@rT\u0006rrS\bF`}jeRau\u001f_d\u001frxFiEcvjJY\u0007~Fr{\u0002rY]bwCSA\\d\u0001TxB}\u0006]GXuhhwxH[`_u\u0000cwh\u0006ud@_fTgV\tzJDH[c\u0001\u0004AeH\u0000IW\u0006q^V_z\u0000vfjZ`y}Q|ad\u001bfWjvEdEa\tSTwxDuVHH\ty@{Wviv[@\bYiHDY@rRySV\u0006\u0006X~\u0005Bt_\u0006HW\u0004YT\u0001JrG\u001fFdCFTu\u0003GRj[J@XXHFWD\u0004G\u0002\u0002DDqcI\u001fcgA\u0007u@|Q\\{\u0003v^DHR\u0001bgWD\u0007dHA^T@\u001f]\u0000uRdY\u0000\u0004UBWGVU\u0005TbucB\tRtH\u001bdcA\u001f\u0006[Vc^jJU\bq\td\u0000qbAH\u0006Y\\QFgRZxuSUj\u001f_z]s~@`\u0001EuYsXvXVgJVdVFGiUUVRj\u0001iXJZvBXTD[\u0001cu\u0000\u0000[U\u0006be\u0001|U[DETEZIGIiA\u0005XT\u0005\u0005B}d@gIgGF\u0005TDu\u0004\u0006FSsf\u0006Ga]Bj\u0000sC\u0005DvcQJ\u001fA\u0000^eG\u0004bWC{cz\u0001\u0007EEDD|z\u0003ws\u001f[TxqGtfA_[stcTFUQ\u0000\u0006cW\u0000Rc~uT|gh\\\\BiIrrZ@{\u001faXQh\u001f\u001f[J^[[UXXW]EhE}\u0000\u0004YBUy\tE\u0007b\t\u0004J\u0002|HdrrV_Y\u001b\u001fE\u0000s\\teFJjw\u0001j\u0006F[vcU\u001faA\u001f\u0002r\u0001_\u0002[QAGSg]xAY\u001b\\\\a[U\u0004H\u0005EcHt}g}YRqIV_x\u0002thiVgw\u001bt@`vevy\t\\^U\u0002y]Egiiqi\t\u0006\u0000uwB_CJ\bzyX\u0006BXC\bZQ\\\u0007ECxTYXSEtR\u0001XqUvq~cx\u0007E\u0002\u0004}t\u0003\u001fAz^\u001bYA\u001f\u001f\u0006\u0003ZhGU~XH\t[@z[J\u0000\u001bSs]C\u0001H|S\u0004t@TwE\t]YY\u001f]\u0002~WW\\qjg_Rbyv\u0004E\u0006j\u0004FQVsqEAfJ_D}\u0003dVwU{`\u0003QSe\u0006qraC^Y]\u0001tuf}EfSdj\u001b\t_iU\u0006GR[@X@{CgCbrC\u001bVqdF^TWGjcD@U\u0004Uzc\u0002ex}wXjuw\t\u0004E\u0006D\u001bDT`\\@\u0001qXWBgW\b\u0006\u0001SaWJ\u001fyC~Jx`\u0001XvX}\u0000g}zs\u0006\u0002y\b\u0002\u0007SF\u0005XZ\u0002_\u001fd\t\u0005YgT\u0006\u0007v\u0004RQ\u0003\u0006\u001bG\u001b\\Q\u0007sT\u0001HH~\\[s\u0001vHF@wI\u0002fj}Hf\u0003sX\u0000\u0007~YxH\u0005HUyft^\u0005|i}_\u001b\u0003FgabxJ\u0002F\u0007DEXA\u0001\u0001^qz^\u001b_\\\u0006\\\u0007ruZ\u0007ZI}FvS\u0000R^EzIqSs\u0007BTvjc^Fq\u0004[vbxcG@BQ\u0005IG\u0000a\u001fx\u0000\u0003{hWSZzE\u0007\u0001ZB^\u001ftYV[drG^C\\EzgWS]si^{\t\u0004wBsc|IQ`\bf@W\thuI\\\u0002gfwi{S\u0007\\GrucicJ\u001fIfeb{Hu\u0006AYf\u0002`\u0000Jrwe}`JWuZAbI\u0000HZ\u0002`~yEiw]@S\u0004Iuy\u0000\u001fTxFtdww\u0007T\u0007\u0006Exsjg\\g\u0007FfHh\u0002\ba\u0005ZXTj\b_I[Biu`SefCr_rYq]iG\u0005\t\u0001t`yDV\u0007gf\u001br\t@U@Wy[u}\u0002Rz}r`\u0006acS^~qsRT\u0006ZrWGd\u001b\u0003S]X\u0000At]\u0002{I\u001bY_\u0007}v\u0006CDFcZ_xZ\u0003|hG\u0007qvHz\u0005\u0001h\u0003\u0002jV\\IutudwXZ\\ah^yJQ\u0001Xa@\\RVcx\\sdDWDa{gEYQI^JhF\u0002x{\u0005CBJsjQ}R\u0002t\u0006sh\b\u0000\bY}\b\u001bE|CX|\u0006qfH{\u001b\bq\u0002C\u0000~wJqw\\\b\u001f|\u0004uw{`\u0003d{s\u001f@HXg\u0006aYfA\u0002|\u0000DqvhRc\u001bHQYb|[vx\\_\bC^Y`D\tEA^J^UUd{GjSAzE\u0006jqd\u0003A\u0004fbu\t\u0001wQt[~gQzU\u0006\u001bvX\u0004e]VT\u0000EQ\u0004\u001bgQqy`\u0004hXqftqW`t\u0004Trf}\u0004\u001bj_DtydrX|F\u0003A\u0004\u0004G\b_yJ}\u001bbDt}U\u0006bCF\u0004ByhU\u0006bJ\tIHAeZY\u0005\u0007`I\u0005ReyDyF\u0002\u0000\u0007jGZsRR`F\u0003}i\u0004caSrUftRfb\u001bdae\\\u0005chRgj__d]wwxiz\u0000\u0006^Z\u0003i\u0000a~[\u0006TUaXjT@\b\u001be^z|_@|tHxS}f\u0007]BV_B\b\u0003H}\u0004\u001fFCTQ[B|f\\qTz@]T\u0001|\u0002}X\u001fZiIhqT\u001bb\u0006daiT\u0002v`ui|fhiwDqa\u0007\u0001\\`ha`FZfDzH\u0002h[z~TCBR\u001ba\u0002|b\u0001fVHjDvG\u001bX\u0005\u0001\u0005ZW\u0001YT[C\\\\vvuAUaGj\u0004RcA@TJb^e{}\\Jt\u001fd|\bwxath\bb\bsd\u001bIBcR\u0006ar\u0001QaHg^Z\u001f\u0001\u0003hJFTC\u001b\u0003r]trisBeTi\u001fxDiG\b\b\u0005yuZ`sB`HT\\SFID\bw|WsD\bH\u0004\u0007\\ZUJz\\D\b~\u001b\u0004DBsr\u001f\u001bBVbC\u0000i\u0004\u0005^TI\u0006}\u0006`QF\t\\Q{fD\u0007EdW]A}WA\\XGW`cVVHieJdv`\\BfZF\bfJUS\u0007Jd\u001bi\\@UW\u001f\u0003~W^RzG\t^qCt\t\u0005cy\u0003`b\u0000|x}\u001byq\u0002sdTrbxqZyaV\u001fgJyQ]fFA\u0001\u0002v\u0004[D]Sguw\\\u001fu\u0004gxVgjQ{\u0004q\u0000XX\u001f\u0007TU\u0004F\u0007ytis\u001fu\u0006Ve\u0000E\tEZx}\u001b|}~\b~\u0002v[aUeV^Wh@^qed@RQ\u0000Fb\u0006Aq`}fhIhE\u0005ecX\u0000|sYysIdb\u0001ugB\t\u0003dr|weIcA\u0003WijvFbc@\u001bQaYUx\\aBJ]U[\baAxBe_\u0004e\u0001Ww}\u0005c\u001f\u0007\u001f@\u001fWz\u0006GgZ\u0005Z\u0007qbxS^~gf\u0000WYQs@q\u0006qzt{Acgafyc]gG\b@VGetBj\b`viv\u001f[AcQY]s\u0005DXvI\u0002d@{WiH~\u0001`d{y|X\u0007^]FE\u0007fWSV\b\u0003\u0000^hT\u001b\u0006\\\u0000dEG@{WUFg\\{hUVAU\u0005tW|z\u0007^`UWywRx\tf|f\u0000D\u0006Bs@HQIZ|\u0006\u001b\u0002b\u0000H_qadb_Z|vXghrgC`^VVh[^\u0001Drj\u001b@\u0005Y\u0005J_qtt\u0004\u0007Q`}gV{s\u0002vjq\u0003C\u0004@f\u0006U\u001bSDQ_T\u001bdg\u0002\u0003vFBt\u0006zT\u0004b[}FuG\u0000\\`\u0005gh\\\u0006J}vIJWfcX\u0006H\u0000A[\u0001}H\u0006abJc[}\u0007b}xrq|G{qhb\u001bTQA_\u001fjZ@c\u0001A~W`vsgctQUZQ}F^GC\u0005q}h\u0000CEU{H\u001bYSJ\u0007\u001bX^z\u0003y\u001ba\u001b\u0002gt@y}wu`jq{[j\u0003JEX~ZgR\u001fG\u0006\u0003Iw[\bG\u001fWd\u0007ee\\R|Yct`\u001bABs\u0006wvdZ`AT\u0000STtGW\u0007~@ahBx\bCcgvja}HYE~H\u0001bT\b\u001fb]Zs|\u0002Z[ZJ\u0007ciAH\u0007j\u0000\u0006rGtGyHcU\t\bEE|AAC\u001f}}tq\teFUz]~gaYHSa\u0005rYWQ\t\taC_dZW\u0002ex\u0004AH\u0007}r\u0002[`r\u0003wq\u0000]q`SZ\u0003_FaHXZS}\u0002\u001bH}\tQwCugJyZ]W\u0002jd\u0006cGu\u0000HJVcyA\u001btqic\u001bJ\tgF\tG\u0001I`_z|\u0003v|SX\u0000g\u001fW]\u0002F~\u001fZxyU^g\tt\u0004_yqh_@X^xRJ[\u001f\u0007^Ud\u0006{UZz\tq\u0006\u0005hV{a\u0000gBQW\u0000I\u0004v\u0004x_t}\u0003T{ZqA\u001fu\u0003eEHu|ZR\u0007`{ICJvzREDQ]Ece~vHFiQgIWR_cViUBsQX[\u0007RIyi\u001btQ\u001b|iQ{{VT]SEEH^\u0004^y`\u0005GcrjjwB\u0005WVYUt~yRg\u0000zrHTIZxsEhjFs\u0003d\u0005\\wc[]U\u0001U\u0005Wvx\u001f\tg\t\u0004a\u001f\u0004bSz\u001bfyBHi|I_\u0006h_\u0004ywxDVGCT[\u0006\u0000uH\u0007t\t\u0003s\u0006jrI\u0002Hq\u0007\t\tqvTchi^fhfAWfb\u001fgJjIyT\\yzT\u001b\u0000^\tDt^RYRQs\u0007BrB]h{b^b\u0007\u0002]a[VZ^\\WDzRCy\u0003ux\u0003UASjgCT@tQTsUf{We\u0002zr|u|[\u001fq]DcJ|DvH@s|`\u0005\u0000yU[\u001bDF\tct@C\\S|v\bsRWVUX\u0007X}\u0003yS\u0001\u001bY\u0001}|\u0005\u0004`\u0004aCxxyrzYF]{W\u0000|jgux\u0001\u0003tjJu\u0000\u0000y\u0005BT^X`\u0002\b\u0005t\bsv\u0007id\u0000@HC`DEx]BD\u0005x\u0002`fRC\u0001xttJ\u001bYB\tVDICG\u0000\u0001dC\u0001ybAY\u0004^TurVEA^fEhUIX\u0004GX\u0007\u0005T~sI\u0007\u0004RC\bXVvr\u0007z[\tG[@StVFxt_qHa\u0000qb\u0002\t^D\\\u0005_\bu`DBd\t\u0001ArVTFIX\u0001\u0005{X{\u0000\u0005Xd\u0001W]ssj}i\u0003Jy[C_CaQ`qTWXI\u0003Sx\u0000ev\u0004BwBidU\u001b^\tZ\u0000j\u0006Hi@H_WsYA\u0000St[jvxDfXYq\u0005c[`X\bCC\u0003G\bHZh[\u001fZjv\u001f\u0001`\u0007i`h^\u0002q\b\u001fzGJUZa{\u0003y\u0002\u0003\u001b}\u0002[\u001fzcF[g\b}A[V}\u0006bS^^j\u001byx[\u001feAxxe\u0004\u0003Ew\u0001sFYv{\u0001Izj[DHc^\u0006tF\u0007UF}Wh[\b]F\u0001BDr\u001bvzV}\u001b\u0003\b_YscgV@rWt||Y[Xa\u0004D\u0001]`fushq\u0003}hc\u0002\u0002|BF|q^\u001f\u0004hrcBa\u001bUDDZh\u0003\\IQQ|EV\u0005GuaZj@\u001bYUz\u0000\\HU^\\]Sc\u001f~^zD\\CXVgIye{\u0003S\tQgxvC|dQ}xq|Tf\t}bY]Tjtb}|\u001b\u0000\u0003htc\u001bj\b~hFt\u001f@r]Q^\u001bYaFV\u001b\u0007_jb\tz{^uxG\u001f\u0006J\b\tSXeZa\u001b\u001fd@T}\u0000AeItWdbU}\u0000~S\u0004D\u0002vuZSA`]zJ\buC\u0006\u001buVs^Q\u0004E|VYRbbuw\u0000\u001b^Ted\u0003|yZryTurCHCVVU\u0007q\u0006eR\t`dj\u0005@ybD\u001b_zit\u0006hhIsH}\u0001e|xhR`AssHX\u001b\u0005W\u0003[ETwyg^|fjxtU\u001f\u0000SV|Vj^zTJvxd_bQR\u0003\u0005\u001b\u001bzVQXzz`R@\u0005cyis\u001beZ\bx^yj\u0004y\bv\u001b~_^_xDuu_Hh\u0001r\\Q\u0007i{i\u0004H\u0004vVjYa\u0004a\tu\u0003ss\u0007rTifg\\\u0003Q\\fhFhFyUBA\u0004Xuqw\u001fvu{I~vqFDvsJ^TtEWqSV\b~@\t`xajJ\u0002qHUTcwI\u0000[UYb\u0005\u001bxgxEbuSC{gw\u0001Ci}\\wxbX]R\u0004\u001bG\u0000z^\u0004ZRHJEXu\u0000r\\\u001f\u001ft\tsX^{Q\u0005bhce\b@`\\Hu~C\u0002x~\u0005T[WiTuGuDdSZG]ge\u0007e\u0003HSHu]W\u0007\u0005r\\\u0003d^VHwd\u001fZ\u0003u\u0005QxfqttdbgV[r~[vEX]RGGQuwa{ZaVGgJ}eR\u0001yx|e\\v]id~D^T_v_\u0002^\u0006s`Ej\u0001\b\u0000D^\u0000\u0005JZgvruw\u0005[{{\u0005]\u0001RC\byQWhGUSH|{eRus\u0004Zhj\u001bBX|\t\u0001|e_i^C_\u0001zhyUI{V@\u0007Uu\teg{^@zT\u0001U\u001fJ\u001fS^y\u0001i\u001baRC\u001b\u0002szU[@qHe\u001b\bBu\u0005A^UyCT\u0002\u0006t\bE@rG\u0003vzV@}Gq`|GyeJ\u001fjUEXR{Fb]_\u0005`YAZ_\u0003QS\\@\u0000X\u0003GeSHb\u0002ITv@WBsAfRS\u0006seTI\u001fg\tED\u001fw\u0001\u0006HT\b_\u0005R\u001f_z\u0006rH\u0000bHcXx\bR~y^afU\\]V\u0000\u0007RAs\u0006jA^Ti\u0006qR~js|VQViJW\u0001Q\u0005`{BtG`G\u001bgRg\u0007\tR}DEY\\\u0001\u001b[\tbAh`I\u0002\u0003\u0005ZRdv@\\\u0002q`}@E\\izxf\\g~[Gy\u0006UZSGiuS\bat\u001f\\\u0005a\u0006\\grUC_~\u001f\u0003v\u0001sSaX\\\u0004^I\u0000}yyj~\u0004YVw]CYtA\u0000_dHf^RXy`\\\b\u0007\u001bbwG\u0006wT@VQaH}dg@B\u0004Wf@_X}t\t`~eUWgG]\tTCU}\u0001\u0005W\\\u0002Y\u0002d~\u0007VDSaZetZ\tr\u0002uiy}IV\u001f\\qC\tH}h\u001b}@sDwU\u0007\u0004]i\tij@I\u0003~cW|\u0002gAxts\u0000\u0000\u0001uQ[qb\u0007\u0002\u001f\u001bVAiUJ\u001feVVXI`z]@VQXw\u0004`iWyDR\u0001xwBZrq{{yG`Yb]uHQIqDiYi}XBxW@`\tZwT\u0002\t\u0007\u0004C\b\bWgei|zjqCh\u0005Fe\u0000Ffw\u001faDzbxrRQS[j\u001fz_T\u0006\\\u0002bJS|uH\t`\u0007\u0002{y[qtEFu{^]\u001bHihQ\u0005\u001frXyf\u0000\u0004@zuYzTIHj[FywujAJeF[w}GJDt~Ard\u0003\bcXCz\u0002C\u0000yBAXrF\\qy_~YUuE\u0006\u0003iC^\u0000f\t^[yqc\u0002Sj\u001f\u0006W~cQrB\\yut\u0006|SG[\u001fUX\u001bBRB\u0004\u0003XBViUXdyjEj\u0000XYwr{j\b^GD\u0001g\u0007\u001fA\u0005st}\u0007FRttGZBSuXIZ\u0007\u0001\\c\u0000E\u0003dU|\u0000xB\u0003\bEa\u001b`hXx[\u001bZ\u001bQ~\b\u0003\\[\u0005_`_{@]\tSS\\i\twey\u0002u\u0000fgyF{G\u001bB]H|QvzC@zI]DbSeh\u0006yu\\\u0002bDw}YIZeH\tr\u0006\u001bbxg\u0007\u001b\b\tdE\t\bdbY\u0004x^RRhAEHI@aSbQRBHrZyZ\u0005~f\u0004BwE\u0006@V^\\x\u0001\u0000\u0007\u0003Qv\u0007i\u0006RXQgUH@HrzWAtsCie]Srf\bEeqH~[`rIBWYrW\u0006\u0005iCFu\u0007\u0007Y^\bBQdIt[}v_uye^T\u001bDx\u001fve\u0001A\u0006ayVFwyB|c\bSVBG~\u0000H\u0004q\u001f`[w\u0000zW~itAeX\u001bUEb\u001fXSd@\\\\@}\u0005W\u001fE`\u001fAIa_a}wa\u0006\u001b\u0003[g\u0003dubGvSyWC_qW\u0005^}GcfcXU\u0007qZU\u0005QD\u0005~\u0001i^{Eb}{G_TDrJ\tZ|wU`I@s\u0002few|\u0003\t\u0004U\u0006\u001bdeb^CQE~`DJwAXA~W{\u001fQAIr\u0001v\u0004\bXzqUtF\\x|\tfIh\u0000FFVw\u0005{]i\u0002\u001becy\u0007^R\u0006\u001bChafUC\u0000S~\u0006GWV\u0004VzH]}W_d\u001f^cj\u001fw[YU\u0007jd|H\b}A^_g\u0001\\\tzd\u001ba\u0002WVF_sUZTe\\hdHs{{XgCE\u0001f\u0000Vj\u0005zFcixuB}SDbGwes\u001bif\\]\u0001dHwIGcTD\br\bQS`zTH\u0005\u001b|R\u0006t\u0004s\u0005YQSErjw\u001fWE}_ezy\tWwWX[W\u0000Uu~V\u0003C\t\br\u001br\\xvF`{W\\\u0004jTbUb\u0002yD\u0007Hh^dX}wf\u0004\u0002Fe\b\te~[d\t\u0003AJ\u0006h^{y\u0002\u0002V{`AiatGqI@AV\u0000[\bjZ\u001be{EF]DxZ\u0004YB\u0005H\u0002uC\u001fzg[uu}}\\{\u0000At\\\u0005^y\u0002iE\bFfE\u001bq\u0002\u001f~V{gHITQJ\u001bgqeEdCj\u0002\\gwiWu\u0003Tzg^dqx~GhfGF\u0007ItbV\u0001\u0002^DFgavXyY[Qz\u001b\u001fq\u0007AwrvsY\u001bf_\u0003y\b}\u001fAuW\b\bsbFA\t`ysV\u001bG]~^XA\u0004g\u0002IqFu\u001b\u001bVRtFDfU^hRvxee\u0000wZ\u001f_]e\u001fiA\u0001\u0003U@\btuyxg\ts\u001f\u0005\u0004\b~T|`wYUTw\tDJ\u0002Zu|ZGar\\|X\\y\u0007zWQSFC\u0005wxqd\u0007Q\u0002A]gCHd\u0002tb[\b]\u0001\\\\qB\u0003f{|\u0005xBF@Q]EVZwjUIH\u0000_iczyXXU@_\u0003xg]\u0002tSb|`HUzHEx^zf\u0005Z\tciUUg}frriycW\\aVr[VFAqGFSxicE\\\u0006|b{d\u0000\u0000\u0005G\u0003FysFFH]V`t\b\u0005~DRj__|vhQi\u001bTf\u0004wi||HXdH@\u0002R\u0007\u0003@Z\u0000iFqesDAa\u0003yF|_sxBzF\u0007IB\u0005j\tRHV\u0003C^AQg\u0002\u001b{\u0006\u0007DuWZ\u0001f_G_Dq\u0007y~|@\u0000`F\u0004B|Sw\\x`\\bu\u0005bVQi}cutT}S@FVj|\u0006IUVqxTD\u001bFTDTCd\u0007Q^ec\\jVDw\u0000C\u0006w}u]gEU\u0006`bQSF`z|UW\u0005CbZrC@A~\t~jV\u0003@fB\u0005Y|UJaat\u0006bTf\u0007YAf\b\u0007\u0005\u001bUu\u0005\u0002aFDX@ss~W|Hs\u0007gzVyQaR]WV}\b}TdZC\tTws\u0004J`Rd\u001f\u0006EBRsI\t\u0006]\u0005\u001fER_V\u0003TU\u001bGDfSfrt\u0004GtZjfI\u0002Fg`|TXet\u0004JvF\u0000Ifi\u0007W\u0005HRB}fDVVR\u0004yQIArdFrt\\FWb_ZC{[_gBv\u001freYx\u0005Wd\b`EFTQ`wW^JBbiCar[wIqe\\|eE\tteD@awrxSw_X|\u001fdWdEd\u0003\bH|sEHAw\u0000\u0003axaI\bH\bA\b\u0003I\u0005@I\u0006Y\\yU`\u0006EwziryWiF@HBD|X\u001b}\bi[hWaT\u0002uEDV\\Fz~Jw\bD\u001buS\u0007yGT\u0002\u0000{\u0000cut\u0004uEv~II{RiY|sWX\u0003X\u0006rC`_U`A[\u0007x\t|[gz\u0005Ji^zWiJs~D\u0004vydydx@\u0003\u0002|{QIab|}\u0003eebH\u0007TI{\u0000]djX\u0005uV[jQ\u0005V|CU}c[\u0002jRdeCJ\u0006fuY\\WEq\u0003GJfRd\u0004BqDQXwH\u001f@~\u0001W\u0007H~A]V]q\u0001A|\u0005xx\u001bqv@s{trzQzySiQ\u0000]bz\bs\u0003WQ\u0005Te|jC\t\u001bZY\u001b~\u0002s\u0003WVduB|a\tsh\u0007\\iX{@RUAYB}D\u0007^|W\\BC\u001b`jZ\u0001\u0005SWWQf\u0005_\u0004H\u0004zAcHYJ^dGqX^{Qj\u001fwS\u0000baQv\u0001{\\H\u0001dvJ[b\u001bVI~\u0007\u0002I\u0000Zcs\u0006xtIF[dBfgvWvSZ]UvBdgsy\u0007YW@\u0006[dB~}iX`w\u0004\u0002\\{ceQ\bRQI~[b\u001bdY\u0003QcVt]TQQ\brgVrUW\\sjIZ]q\u0006\u0005w\u001fFid]web\u0005\u0004yeAwQ_X\u0005`sfaSQYt}c\u0005B\u0006vtu{\u0003is\u0004hZY\u0004H\u0001Ae[Wh^\u0002CBz\u0000jE\u0005FEecj_\bYIbA\t\u0002c\u0005\u0000\u001b{{Se\u0007^\u0006BIiQ\u0002\\bA\u0006h\\bhXgJwF}V\u001fS\u0003gYGgJw\u0004BzDewj\u0004Cw\u0005W\u001f`x}Z\u0003[ERZ\u001f|\\\u0003f^HU{`S\u0006\u0007\u0001\u0000_\u0007d]we\u0005\tbDvg`T}\u0007\u0002\tsf_^jUX]^_[EVBd{{{i@Ie\u0004fR\u0006\tag{afUC}\u0006\u0005\u0002t\u0006W\b\u0003\bED\u001fWR|V\u0007\u0001q\u001f\u0001\u0005qAV\u0000_~GBehjG_V_Z]`V]\u0007sc{X\u0005Hbvur\t\u0000`_gy~[U}\t\u0003w\bHUcrsr]\tD\u001f\u0005z\u0001xuS\u001b[b\u0002VDWQ\bzy\u001f{\u0004\u0004uYsic@rS\u0001f\u0006@VxuGSqzETT|\u0001|g_ja\u0007V\u0004da\u0007\u0005E\bJC\\\u001btCjdh_@sfQe{^\u0000\u0003`\tdg\u001fZ\u0005HH\u0007\u001bFRy\u001bB{ugW_SHQqeXS~@Hwr\u0003adH\u0001xq\\R^Egq\u0002TJdUWb\b\u001f~iRr`}DrgbYVy|VayhdSr\u0004{s}_Z_~\tA\u0002]{erejQ\u001fa\byjbZW\u0005B\u0005cR{jhgbDGW\u001bi\u0003h\u0006|s_~\u0005VVWjsc\u0002\u0002r`ZY|UyZEtGdf]u{\u0000{zAjZxG\u0001\u001fbuDbCrv^Xvz]fbjXTr\u0001\u0000c|b\u0002~h\tWdIDj^\u0002q\u0001I]^`WyxtFawxf\u0003UD\u0004B\u0004qiC\u0003\u0004Z\u0006fGGq\u0002~|xG\u001bvT[BtSf\u0004z\u0001aaE\u0006D[Dh\t\u0005{CRQd\u0007s`HxBJGSyUvf~\u0005YVz_A\u0005C\\{\u0000\u0006\u0000fu\u0002hb\ts\u001fydgT}x\u0001`]jF\u0000j~EZEfz\u0003gyTV_`_WwZ\u0003`_~tIZZf\\\tQj\tZUIcgg{\u001bsQg\u001fIg\u0002Q\u0005A\u0000fbvGA\u0005b^b\u0003c\u001bs\u0005~b]\bqQS^u\u0005tEEVtH\u001b\twi\bVg\u001f@\b\u001bE\u0000\u0001\u0001E\u0002CtiUetHGt\tu\u0004IsZv\u0003z|\tb_EsZv|Caw\u0007fqTR\u0005\u0004\u001b[Ff\u0002JA\u001fszryAcVR\u0003j\u0002xf\u001b\u0005D\u0006j}ZYY]\\EfV\u0005qQ\b\\I\u001fSXj\u0004EziTce~BfuxtarhSfgU`u\u0000Wd@\u0002\u0006[~\u0006\u0001@Wz|EQ\u0007IFt_dGvDB_wczAfEY]Y\u0002}JC\u0004\\{hQ\tUYWSq|{yFzq\u0001\u0007D`RUEUAu\u0002c\u001fzF\u0002urwc]W\u0000fX\\ux\u001f_Dbzs[{\u0003\u0001\u0002\u001fi\\w`\u0003y\u001bZYy\u0000^\u0002H^\u001fEyQFrGY\u0004\\v~\u001b\u0001hEYI\u001fiVYYhfYGSJ\u0004q\tBIu\u0004sz\u0000\\SRTe~evQ]vV\u0002\u0003UcB_rI\u0001CG|{Y\u0007|dS}\u0000\u0004d{h@\u0007jVr_|[GQC{X`ZJi\u0004R``IF\u0006t\u0005`DA`X]VW][cF\\WUfu\u001fIwC\u0001tCFA\u0006WDs\u0006w@\u0002\u001b|bgqE[fft\u0001fqHwXY\tyyAEXaq`QYQ`B\\TG\u0002F\u0000V`IJ~r\u0007H~rix\u0004d\u001bXv\u0000aYg\u0001\u0002Q\u0000w\u0004i\u001bAv_\u0004\u001b\u0006Gf}\u0006{@uyBErU\u001fVRSfUghSzgQ@\u0005WI]i@V\tY\u0005|FQ~}i\u0000UWTgG\u0006gGw~A|@S_\u0000\u0007q@CZ`\u0005`\b@sSbgf{|EEzW\u0005{U`I\\Qg{\u0001x@XeV_H^UrXgt\tSyycxiys@\u0006\u001bEf\tz\u0003vyFBG~\t_\bZxS\u001fXi]\u0007gtw\u0006\u0001@\u001fQI\ts\u001f\u0004IZe\\z@TwUiwdT\u0005s|\\[\u0005\t\u001bURE\\\u0001vX\u0006[]r\u0002[t_hJXbjHQt`qR_H\u0005{c}TE}Xtv\bJhuij\u0004UsqR\u0006v\u0001u^\u0001gZzA\u001b\u0003cFHA}g\u0003ZB~\tq\u0007`D\u0003\u0004z^F_dX_ef[\u0007\u0006AJXI\tu\u0006s\u0006\u0007^fJqrA\u0000cVFYd}^dWT\u0006dU\u0002E\bD{\\\u0005et{qC\u0005DEA`RadQ\u001f\\eVCBhxciXSy_~CVZ{TsT\u0002w\u0004dH\u0003^e\u0001\u001bA_tTD~Fx\u0006^HqTSraq@\tT\u0000rzxt|iTg}\u0004W@dE\u0004i\u001f@RW{]~\u001bTiv\u0003bbI_|Z\u0000\u0007shbdR\u001fEQG}\u001bb]\bc^vS`z\u0004\u001f\u001fth\b~guCJ{zQfs\u0000E\u0000wYGYuh@iX\u0006y\\i\u0002xezI\u001fGdeE\u001fAW\u0000DX{T_|a@yIsVh@J[\\f^\tuSWffcr\u0003fRzhH@\u001b\u001bC\u0007vfDW{x{\u0007fyX\u001bqFq@Z`\u0001\u0004Y\u0006X\u0002~D~qTeT^|\t\u0003\u0005D\\jRtbU\u001bs\baJ_Zjvj\u0000ZbqAiaU\u0003DF|\t\u0005\u0006cj\tSvR\u001f\u0007Jcsf|ssc}gazAC\u0006B\u0000\u001frZyvED\u0004BCyF}DX\u0005J^u\u0002Yu\u0004\u0004[\u0003\u0007\u001b|_DB\\\u001f]\u0001vcqZ|Ih\u0000]}XT]\tf\bcUiBWyQ\u0003{t{FQD\b_Yjae{\u001b\u0003BiCBT~fTs|CUR\u0007T|}SZz}\u0003cH}~~T@V~W\tSFTF[\u0003afy\bQwzv[\u0006{uxdjhC^a\u0004gwe_va\u0005sXf{RWqHW^tJaX[\u0005\\X[x{q@`Ztw|z{i\u0000\\SSb\\hWc_iR\u0003\u0003vyScyTAjfWS\u0001F|\t\u0002GE`\\iz]cgYRR]\u0002g\\T`he\u0000\u0007D\u0007DB\u0003BtZ\u0005\tf\\vT\u0002ReugRJ\u0007Js|c\u0000wjHEWE`xqHQb\u0000\u0000Jw{JYu]aXqA\u001bh}]Hrw|\bQ[deGbB{Gi\ter~G\u0004vXSq\u001bZGCy@XwTE\t\u0004\u0006ETWiDgzcG\u0005d{\u0006f\u0002jI[GWV{{cb\\FI{T\td\u0002@d\\\u001f\\\u0003E~YC\u0004dX]|RBq}]]\u001b\u0001sFvQAg\u001bCTt\b^\t\u0001|r\u0007][qB]\baRrgzzE\u0005\u0005[\u001bC\u0002\u0000\u0003qW[yyT\u0002]UsIuhJB|aS\u0003b\u0005`ci\u0005s{|yd|\buWAvsGuDwcjIEX\u001ftTs\u0005\u0002ZX\u0007aGia|\ta\\|de[gSR\\ixWB\u0007A{\u0001\u0004AFvXR\u0006F\u001f`G\u0007`\u0002cV\u001b\twGuH\tVr]gD\\|qAzw]u\u0000w\u0000UwxGxQa\u001b\u0003BhR\u0000{V}^W~Is\u0001{\u0004uJ^\u0007|T\u0007tbdh\u001fj@h\u0006\\tW\u001b}a{u|Y_WzheUXza\u0003\u0007fq\u001b_\t\u0000U`RDdir\u0005vC\\Sf}\u001ftiw\u0006\u0004s\beXV\u0004\u0002e`C\t\u0003\u001bqtc\u0001FWAhx\u0003~\u0004reVt\u0004ca}XsUrxDdg\u001fARtF~\u001bCdjX_vd[\u0007\u0000qyZT\u0002|}g@SdxeGb@U\u0000dEcGzS@UZF}b\\z@gXG\u0003_\u001fgWzR{d_\bi[DE\u0003WrSeBeQ\tEz[\u001fAdvgz\u0006dvx\bwDeX@\u0001Cw\u0005\b]D\u001bH\\f\u0006|\u0004j^t\u0004[\u0001twu\u001b^rdfg\bF\u0004\u0003GaH\u001fAu\u0001ECtf\u001bRQb\\D_V}\bV\t\bHrt\u001fzic[qF]`zWR}z\bE[ZwsW]ezqS\u0003\u0000g{AC}Qtt[R\u0001\u0004~a[\u0002ucjr}WI\u001fJwZW@\u0000\u0000e\u0001bYa\u001f~y@A~Fu\u001f}W\tUq~z\u0001\t@iBduXHwjsVDE\u0007Qvc`GCjVCBUUh\u0001Ij\u0005\u0000]]h\u0003Awf\u001fi\u001f^Ca\\\u0006ziuBIY\u0003[FJFgcI}ust\u0001te}geXTEjQ\u0002tCz\u0006\\t]dU\u0007Htq\u001f\u0005\u0007[r~\u0005SJIXZbt\b\\YgWTVzqHY][y}qc\u001bwR\u001bVEFSGjqCWt\u0006HWIZ\tU\u0006a\bs\u0002~eeDrZbzVT\u0007I}X\u0002\u0001ez~i\b\u0007Y\u0007tqQg\u0005_\u0003g\u001f`]\u0002z\u0003CDzBy_\u0005T{Q\u001f\u0001guJWt\tTQcXFhT^V[jQB\u001fzU|\u0004aHGtjsRwa\u0007wgStawR\u0001\u0000\u0005|R\u0006W\\B\u0006\u0002Z\u0007\u0007Q\u0003ARv~UWt}`\u0003\bw\tVd@_Ey\\EvC\u0003Y\u001bR\u0002UWVzF_x_bz\u001fSu{~c\u0007t\u0001b\u0007][fv\u0001eweJX\u0001U\t]ay]j\u0005Z_\u0006zeZIR_\u0004\u0001Ycq\u0007r}UIuswV\u0000iGJzAaxTSv]^J|\u0004wVg@\u001bz]\u0004Y\u0005_[y{jeb\u001bcW\u0003TaIXJjDf]Y_\u001fR[\u0004^AES|CJ_sc}y\u0006BVu\u0002c\u0004u\u001f`W`Ct{E\u0007fW_\u0004T[a\u0005cb{J_}\\hhh@GCt\bVvwadJ\u0001GZ\u0000\bhR|cyRyJBgEI\u001bUe\u0002U]\bD\u0001R^\b@yV\\\u0001RuxH\u0006}XASQs`@\u0003HFu\u0000H[`\bwQHrjrx^u`r[\u001fWfJ~\\FTxiW\bxqJrt}s\u001bdGeS[tCef_s\tWCq\u0003D\u0005a_CHqf\u001fXXTuBb\\\u0001e\u0003@\u0002hu[~h\u0005\u001bj\u0006zhj\u0007\t\u0001TaeZF}tjh\u0000[rx\u0002x@\ts\u0004qjX\u0004\u0001EVA\u0001B\u0002\u0007\t~jVcTE[wqg\u0003cXrDZ\\wBeA\u0001v\bC@bx_|TXujFS\u0000}BcdAX_djWSG~XW\\\u001b\u0006UbgVEVx^ZH\u001buYGd_^`\u001fQ\u001b\u001fXb|Zd\u001b\u0001F\u0006}sH\u001figt~Qdd}Y\\rc\u0001xJbEc^\u0002\u0003GEGEGfVW`QI\u0007vas\tbuwq\u0003yHb\u0002Rux|v|aQ}_d\t\u0002\u0006gCbD@TxAZ\u0003|\u0003J}xx{zXh_\b\t_s\u0000\u0002j\\E\u0004}\\QhEa`f_t\u0004_r\u001b\u0002\u0005\u0007\u001f{\\w\bG\u0006GD\u001fwa|AB\u001b\u001bG\\TDJT\u001fB^@thH\u0004E\\B~vsBSE}ZDS\u001f\u0004}JJX\u001bYia{\u0000WVyJfY\u0002ZdIv\u0003S\u001bgu\u0007Htu|\u0000HZ{YuUv`_rC\u0003|DED\u001fgbW\u0006JU`\u0007HT~\t]\u0000\u001faRQg\u0004euc\u001b_Q^\u0003\t\u0000~J\u0004t{\u0000rJZh\u001ft~A@z`@Ry]tWE\u0005@C{g|siu[DBt\u001fyZ{tiJE\u0007\u001f|Eev~Yz\u0007S\u0002\u0006ZGv~Xs\u0004t~vyVjgTS]\u0005w[D\u0000\u0001\u0004F`AWrST^[I~rXaY\u0002R{V\u0007gWGq\trf\u0004\u0000a@xw\u0002\u001ba\u0003ZWyh\u0007\\qV|`bujVrR\\ZFu]UX~_suth\u0001cuXX\u0007IbW\u0004e|Zr\u0004giizgjgSFACFX]@FH\u0007FI\b\tgXA\u0004\u001ftqh\u0004\u0007\u0006^IrrvGjr_Evw\u0003{}R@c\u001fUJyS\u0002@^^I\u001bA\u0003cAUzGyIU_AUAeRJ\u0006\u0003\u0001g\u0006u\u0002B{\u0005\u0001\b^\u0004hs\u0006^\u0007B\u0001YZRDj|s`a\bG\ba@\u001fare{H^_qgV[\u0004\u001f\u001bWJyYj\u0005IY\u0006Jdf`dibWQ\bI\b\u0005j\u0006\u0002E\u0007g\u0000\u0007jIb\u0002\u0006`}GvF\u001f\u0000|J\u0007I\u0000^ua{ceUZj\bwAEuZ\u0003VGtu^EzXsURE@]sT`bQ}\u0001jBAsjWIEI\u0007G\tQgc@Uiw\tUR\u0000\u0004BsC^BJUR\tsw~EhVzabFIC\u0004`y\btatz\u0007[YBg\u0005H^\u0004Ug\u0003j\tDYFDb\b{VVsICW\u0005`XQWIHEXg\u001bFIY\u0001e\\I\u001fbd\tIrgB\u0005XG\u0000z]\u0000|]^`aes{{VSxRw\u0006rHTC\u0000zt[\t\t@vxUA\bb\u001f[sWhuVw@C\u0006C\u001f|avj[bDjJTHegxrW@zHA\u0006rs}aFyjd_CJdcSg\u0003\u001bch@cX]h\u0007yc\u0004FZc\u0001cAQ\u0000[\bWGT\br\t{^b\u0001hEEQZc\u0001Gs}`VZ\u0003duXYgayCtjH{TivX\\QB@zwi\bu|sDfYICtC\\YI`Ab\\ZAC\u001fghawzwiEf\u0005e\u001b\u0006b`v\u0000\u0002^W\u0007JY`CHjZgD\u001f\u0003T`I\u0004[\u0003Z~@j|V\u0002`qA}}]]Y\u0003eFTi\u0002I\bIFI\\`\u001fx}\u001bs`|V\b_GG@J|eHCA|a_gtQ\u0002tv~{{aX\u0007|qVE\u0002IS\b\u0007iaZRVi\u0004cs\tiDiD~Y\u0003u\u0005@BI]GSZ^qFeu{fU]wCTyIdc\u0005ucBEARH\t\u0005BJU}za\u0004^tay]Vzzu]WZ\u0004tURx^UQ\\[\u0004AhsEcuC[c`\u001f]\u0003eT_yt@rw\u0004Tt\u0005\u0007||TFJcY_{\u0002H`r\u0005gh\u001bIZ@]HBW}\u0006jQ\u001fvB\u0006]W\u0001D]]\\\u0004\u0000y\tUAXq\\BG{t]iiE_hxR\u0001\u0005JI`vRhhHW\u0002FHc{^G\bdVq\u001b\u001bs\u0007\u0005[dVwZtwDCQH\\R\t^_gHrjE_`Q\u0004{@rVy\u0003U^[Q\u0003XbaX^JzFj\u0001zj\u0004]uY\u0002\b_HzjT\b\ts\u001b\u0006\u0007\u0007Qc[Y\u0007T\u0000\b\u0001[@\u0006\u0006S_S[\u0006ASDS{XdA\bxR}@atd\u0000\bxJ\u001fUiY\twgCz\u001b\u0002^\u001fua_wyFhq\u0002Ww\u0006hTr~d[txd^@z[\u0003yvWUY}Ij\u0006iHJY\u0000\u001b\u0001f[y[Y\u0003aSD\u0003Sefv~|uT`SG{V\u0004fT\bWta~\\\t`wYAUEIJ`\u0007E{WR[cRz\bcHw\u0006U[]if]xc~agajHX\u0004s\\jrs\u0007UE\u0004UqVqdzCuqa@W\u0003\u0003\u0007yRxQs^|\b[\tARIW[\u0006[\u0007\\eQ~\u001f\u001bGfyAg]b\u001bFW\\\u0001|\u001butDTu~\u0004\u0001~sciaW\bz\\d\u0004f\u0000\\b\u0003\u001fj]JujgA\u0001\\\t]szqhb\u0003\u0006z^WdXB``aDxGi\u0006X\u0001EE@[F}hV\u0003EW]|[\\`\u001b{F}\u0002]\u0006hEZ^y\u0007hu\\`DVC_uAtB\\\u001bqqU\tC\t[\tH\u0002]\u0005R\u0002|r`@w\u001fF]gdfFI@JYIR^vR^\b\u0001bgIwvU\u001fjy\bC}H\u0002CbY@\u001fR\\rR\u001baT\u0003GXRfRYWIUgsy{}\u0006[\u0004\u0002q[WsS\u001bbu`uR\u0004\u0006\u0000\t^QH_\u0006\u0003_Bf^jzDCAa]Z\u0001^RVX\u0005\u0007X|E^uxI_C^hH\u0000si\bTF\u001bIX~@\u0002\\hTzH\u0003wv\bW\u0003}@VC\u0007~\u0002\u0004b\u0007\u0007}ea~G{a\t}d^\u0004E^yJ\u0002_G\u0005w\tt\\\u001fs\\Z\u0002~\u0004FZ\bXH\\\\~t@t\u0004Y\u0004\u0003}\u0003r|atu{\u001f{\t\bhF~iYw\u0003@D\bciuzY\u0007ber^s}~\u0005Q\u0004\u0007f\u0005y\u0000\u001bzFJhHZX\u0000JHbh\u0001r\u0000Dg[t\t_e@dEFtS\u0003|dGBbyXsA\u0006VzHTS\u0003ZevZRxs\u0003\u0000XfRUGJ\\XbFV]h\u0005\\tbZI\u0003fXa\u0001uR\u001b]aCtsZ\u001bVaIT\u001fCF\tzD~\bY\u0007\\Qbj\b]SZ\u0006H@\u0007hb\u001bq^iAUscG{UWIru^Ywge[jUE}VgEtb\\x\u001b\u0002{\\~vjuDYtG\u0006Ahg]U\u0007Htbd\\hugEiR\u001fS~dv\u0006xh\u0007^vwJW\\FeCRgh\t\\wF{gUdJ}A\\`\u0004fB\bia\u0005\u0005W_`^[\u0004E@F\u0004qr\u0000h\u0000FTx\u0005gX\\h{b\u0007\b\u0002tzzsvURUqS\u0004\t{u\u0003|ybw|vEuwX_BRzXebxf{GY]\u0006\u0005BR\bw\u001biXFS\u0000vjyjh`q\u0000s\\\u0004D\u0007D}ZBJT[ZST_sy\u0002Aq|h]|_e_cayY\\GIr\u0000uT\\u~SbT\b\u0002\u0001u\u0006@\u0004bGV|z`yaq\t_hb\u001fZ_Vu\\E^J`aDr\u001b\u001f\u0006gxCA\u001fWdUTRD^ItS\u0000SJ^~``F}HhwRgiF\b\u0005\u0005{d\u0003}I\u001bb\b\u001f\u001fJSAfgZvCyIuh@qwRJ}WX\b`\b|H\u0005|haCJzWUcVqVcEQ^u[sT}`W\u0005ed~\u001f\\`@Q}gveJqQbe]bU\\\u0006_Hf\u001bVUD^H\u0002tTwI\u0005FVHb\u0002D`\u0005f^Qx\u001f\u0003\u0005bI\u0003\u0005e_Gv\u001f\u0000\u0005Uf~Sqg\u001frJ\u0005ZqdfZt\u0001CI\u0002^\u0005\u0002Qrv\u0005\t\u0005_\u0003vw|{r}EgQ\u001bvdGurJFS\\hjg\u0007\b{IbAt\u0005_Fr\u0006r\u0007Ww\u001fIJJfIgdF]T}ICXS`~\u0007Jv\b\bYxy|IfTv|\t\u0001]\\bS\u0004\u0006chJGayfzhbS~]fjW\bWw_\\ZY\u0005[\u001f\bEXI`@[|evj{qiRJ\u001bQ^\u0005`cVeVr\\{Z\u0004\u001b\u0003u\u001f\u0005fXHWAG\u0002\u0004SGxurHy\u0007{~\u0002\u001bBg]i\u001fB\u001fv[\u0006|\u001fSXJrxsj\u0006ruGfFtRhI|CQWzvU{x[Brb\u0004V\u0007@svzygw\u001fu\u0004DUHCq\u0004xGVDJzHgje\u0007}z\u0003WdcXR\u0005\u0006c\u0007|\\|HThzW\u0002b\u001b}j\u0007Y_Hv}C\u0003teUJ\u0005\u0006vJRadXX\u001fg\u0003xY\u0006_cy\u0003AIuiAvD\u0000\bitYB{Af^VH\bjH\tfh]X|`\u001bTJheV[gJU~\b\bEzJesF\\@HyrDb\u0004|WwI\u0007IABU\t\u0004}Ws{b\tfUd@`rvua\u0007GJR[\u0006Z|~aI\u0003EUjrtuVYDxWx`f\u0001UDIJhD\u001fqj\u0002sIRsF|J\u0002CQuz\u0006RTiYY~Dx[fvYY\buE\u0002ZJd^IHVgUrBSrDv\u0002\u001f\u0002[I]|~wBH@c\u0007\\axE]FAFbxZr_T\b}\u0000|\u0003Z_Sw^\u001fjGjiqc[_xG\u0007qA\u0004\u0005}W\u0006u|agujri\u0002]^[HtE\u001bw}\u0007sCA\u0000TehXQ\u0007RHaaTc\u0007uUX[D\tQ\bseWch@uXt|\tWbs}eb\\\bc{H^\u0004\u001fsS^ieJ^\\c~Av@GB\u0005\\_tS\u001bgy^Y@~\u0000CsUXCsAw`y^\u0003Uj}j\u0002{bS\u0001A\u001f\te{{cta\\Bjx`IGEAUG\u0006`d[|dU\b\u001fxvv^j\u0000}~\u0005@\u0007QUqeuZF\u0000b\u0007t\u0003\u001f\b\u001f\u0000HjI\u0003\u001br\bgx]]r\u0001vU^zV\u0006uy@Y\u0001y\u0003q[}zr\u0005QIT\t`xYv|Qa\u0000X~DjIGY\u0007B^\t_DHt\tEI\u0005D\ts@f^\u0006H`\\\\Hd\u0003\u0004dsf{T\bU_DRd\u001ffx}\u001b]@\u001b\u0000\u0000Dxuj\u0000uig\u0004TA|aW\u0006j\u0000wSu@\u0004}\u0002}J~{{\u001bCYzt\u0000}_bJX{Q\u001bQ{EDSx\u0001zD\t\u0005[D_\\\btCAi\u0003q@G@s\u0006w`uI\u0001\u0006\u0007I`B\u0003\u0001\u0000uv\u0007]|y^ez\bj\b\u001b{qDdZIYEJYDg@UBJBHxq{YUFt\\rU\u0005\tQxx\u001bQfGXc\u0001hG^baQ`X\tFJh\u0004b\u0000c@\u0007YFi\\i\bsc[\u0004IiEaA]srFa\\QQEb\t{B[v~]A\u0005\u0001~\u001bwYeF[viABw\u0000gQxwTyfChQYz\u001b\u0007YeJybIGerijsV~Sv_^\u0003\bgV{\u001bh\u001b\u001f\u001f}aEjrR\u0003y\u001fF@x\\RSqSTzg^[\u001f\u001fbuJsiQydBY\u0002RC@cBg\u0004y^j\u0003w\ttbqgj\u0003GJXx}qRib\u0007jh}@}\u0004[aUgYF{gg\bS\t`C|Q\b\u0005g\u0001Whyt\u0000Rc]jjJ\u0000S\u001fDXVUVWT\bzxBJy{dQX_\t\\~jDIC\u0002g{v\u0001\u001bEf\u001bZT\u001f\u0001Bqd{Fzr\u0000Y\u0003|{{\u001fGCQr{ahafxt{sS\\\tZ`SjYV[W\u0000`@WV\u0007e\u0005JCHCX^\br\u0000Hw\b}acBzwJutv]\u0003sV~u\u0007X\u0000\u0006\u001f\u0001Z[\u001f]\u0005sJ\u0001XgG{`gS^uA\u0003\u001ff}\tAsfx`\u0002\u0005Z_Zt\u0002xDX\b\u0001s|Qg\u0004V\u0002jRTES\\y{jtE[D\u0003\u0004Z\u0005{JYT[t]RV|\u0001Y\u0001Y\u0001Xi{]D\u0002\u0005h{UeVe_SYTybzxYax|\u0003DbU|A\u0001dSZsVQQUEFbdw]t[YcB}XIs@q\u0004z\u0000Zj\u0005Gz\u0004eHG\u001f\u0007\\~D|I~E\u0006\tU[\u0003s_u\u0000^ZZEU~YgAqzW\u0005|f@iW\u0001WTF\u0005@scZ\u0002\tgf{grhd\u0005hu\u0006\tC\u0007\tzRUu[zaxzy\u001by\u0003jQSf[`W^\u0000HgEV[\u0005JV}\u0006|]\u0005fbuwWG\u0001UTdaTjBsGs\u0004h]hc}|Cx[CrwyrR\u0003Vzwb@cvzgiHZ\u001fccyE}\u0003sW\u0006sA\u0001t^\u001fv\u0004\be_\\h\u0006\u0000\u001fEje{~I_\t@buTYWt[wFd\u0000E\u0005\u0000_^\u001bTIachy[Z[jbe@\u001fqt\u0004Es]Vq\u0005yH\u0006v_}B}B\u0002\u0004\u0007\u0006qqccU}\u0002iUu\u0003Hwthqw\\VX^\u0003\u001fEu\u0006q}}WqVSItb\t@AvI^\bjXCttz`IC[RJY\u0004H\b\u0004T`\u0002`rQu\\RC\u001b\u0001VAc\u0004xh}UvXd\u001b|jYB^tIUvReB\u0001gabtIe\u0006\b\u0004sZA\u0002yfh|\bw[VfeE\u001f]zWvb\u0007a\bZg\u0000_g`~\u0005@VEZ\u0002\t}ZaEB@BdSScdcje[D~G\u001bEUfFJAQ\u0006C\u0000qwq^\u001fx@W\u0006\u0007GAd~\u001b\\Azg}h\b\u001b\u0006Eh\u0005TfrDegBz\u0002uI~DU}^\tzw_g\b\u0002UE\u001b\u001bRJ@}G\\tfjQ\twRYexSV^A\u0002dhd]jIX\u0006AzFe|\u0006_@\u0004CZsaCy_EW\u0003vi}\u001fH]\u0007Ib\u001ff}hsH]~WCtu[yd\u0006Q\bxR\u0003y_RH@ER{CiRA\u001bt~yeaRbY[CS\u0005]`y]IBYiu\u0003bBG\u0004]_R\u0004@V\u0000rxa\u0003]\u001bz}eJ{W\u0002{cuq\u0007]@qbrZ\t\u0007TZv\u0007C\u001fj@B`~|@ixIQ\u001bGF\bg\u0005wwZCBHCBz{r}}sCUR|{buhgxBeh\u001b\tJ\\dw}{JJDbg|_\u0001YxT@vG\u0002\b\u0007\u0005~qzRGcS\u0005tiu\u0007|\u0006y@GWe\u0005\tA^\bTGf\u001fX~jId\u0002C\u0004qD\b@X\u0005|EiBj\u0001[\u0007VhFxIEhZ{`\u0004\u0003H`\\\u0006@C\u0003G\bJ`rCz@f`Ba[tZbyD\u0003v_dwC[^WCYx\u0004q~ca\u001bZz\u0003\u001f\\des}s\u0004u`ub\u0005rjB\u0003xQf@JYJ|Xh\u0007fuse|C\b\u0002\u001fSfwy\bU{jSYWCaGEWvy^hyd\u001ffiRAVqYEbxTxdIF\bDWhqGy\\HQb|_Dr\u0005|deC}XdUX\u0003S`I@wg\\B\\iyGZ{biX\bi@z\u0003u\u001f\u001b~_~su`R\u0007\u0001BZZYeABF}w[H\u0000VRgVqZ^\u0004iAzgQR\\sFz\u0006X|yZXYsC\u001bwQV\u0005T{gyzaGCayev\bTVuI[\u0002\u001bTZEfDJzIhUZTw]jX}\u0002YX[]B\u0003tY\u0004\u0004Drt\u0006^\u0003q\u0000[\u0004tAvqwx@j\u001bJ_\u0006`\u001fEf\u0006gYsIV\u0007c\bUjEauazwc\u0000u\u0002V\\d\\dY\u0007C\u0006CE}\u0000\b\bve{[gV\u0003t^`_\b\u0003zs\u0004G@f\u0003J~V~\u0004{}t}~Y^TecEAXz\u0001hqYq\u0007\u0005|\u0005Q\u0003zdD\u0003[FC`Jr\u0007W\bwcVzTX[~\u0007_b\tVWBgfVf\u0003AE\u001fJ\u0004\u0002\u0000esxsTdf\u0002t\u0003\u001fFsVEJ\u0001]atRU\u0004B`^bAj\u0003GW\u001fciGy\tV[ziW}B\u0006f\u0003SIb[|\u0004@\u0004EUFF}\u0000\u0002^`t\\T[IqbHwW}~Bqy]D\u0001CR~{Z`cFtc~\b]JZ\u0003fc\u0006\u001b\u001bX\u0004hDFBH\u0003~~\u001b^WIzx\u0004\u0004JyBzBffUcTJYt\u001f\u001bJ\u0005\u0007_{t}D{\u001bIRWgT[jT]q\u0002\\wf\u001f\u0003\thg_Ch\b\u0001E\\VX_VJhu]thg{t\u0006A\u0006]BRxCrHe\u001fFDGBGj|\b\u0002uC\bt_^\u0005IR}xt|Y[\u001bB\\idBux~~}C[FAzy\u0007GSqS_\u0007IHdDws\t]wi\u0002CQdq@z\u0004zW\u0003\u0005CcE\brsZ\u0004{gdh\u0004G\t\u0006hrZWEE\u0006_Jc}\u0007J\u0000F\u0003^H\u0007Z\u0000QVU@fvy\u0005aAft\u0006BDr\u0001iBC`_X\u0005rj~a\u001bg\u0000\byY@R^Rcz]AEdJBQqIcuFyzBqJIuG\u001f\u0000F\tgaAQ\u0007ss{EBSTWQ\u0001\u0005Rya_SUr\u0001A\u0006\u0002bd_WrW@\u0000v\u001b@RfrSC@Jccy\u001fDgdaX\u0007\u001bZwwT\u0003uUZHaYhAswhvAvT\u0005j\u0002~Hvue}qea_e\u0000\u0007wdQ\u0000t@c\u0002^xZ\u0002ASQF\u0001\u001b[d@x`h~hr|[XebRQ\u0007g\u0001Z\bQdZ{g[Y\u0001QeygV\u0000\u0003H\u0003REix^w_aF\u001bE\u0004GdJfxf~~}xG@\u0001ryf\tS|D[C`Wf\u0005yvwe\u001brJFEcz[V\u0003}QhDV\u0002cWh\u0004\bS[F\u0006q_|~ZYW\u001fXb\u001bCs\u0007AFt|hj\u0001\u0003hhQS]\t]EJSdijqU[_BW[i\u0007eDaf\u0001xdg\u0001]GF]Q]qHybIIXQwdDstfshfwiQY}geYIz\u0004H^Y\u0007j\u0001\u0003XStj\\D|wTBEW[tC\u0002\u0004E\bSW`GT[}@\u0004\u0000EGE\u0002fr]@\u0007Bd\u0004RDX\u001f{VzE\u0000\u0007CAXF\u0007\u001b\u0003]\u0003iQVZ|sQUT]d\u0002^~\u001fy\u001b\u001b\u0002BSTxW@W\\^\u0006AWIYVQ@W\u0003gv[\\qHeS\u0007h^`tI\u001fGEqG\u0004US{aIwC\u001f|JGXxjy\u0006\u0007xCxhj_i|g~\u0005tZ_JFhZx\u0002feYe\\V[\u0002AYBZ]}\u001f[c\tRh\t\u0003\u001b\bu\u001bB\u0002I`\u0004\\CagzYw`\u001b\u0003C}Df\u0006xIFz\u001bWHQxd\u0003fbwHj}U\brt[]qACfVHJ@Ru\t}H@f\u0001e{j|\u0001R^d]\u0003yr^\u001bc\bbcFs\u001bbERF\u0002\u0003\u001fcCy\tIyhF[cU\bAAwIv{adcDtC_\u0001W{JCv\u0007geJCa\b\u0004]b\u0007jR\u001b_Biw\tJ\u0002rdVGJ\u001bUi~\\sSsy\u0000i_iWtwXy\u0005R\bCJCdD`cFg\u0007Tb\\W\r\r"
+    },
+    {
+      "name": "DfpNative",
+      "tag": 2142,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "Frate",
+      "tag": 2040,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "DeviceEventData",
+      "tag": 2123,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "MouseX",
+      "tag": 2021,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 760
+    },
+    {
+      "name": "MouseY",
+      "tag": 2014,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 286
+    },
+    {
+      "name": "Signal0403",
+      "tag": 1027,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 1796636069755
+    },
+    {
+      "name": "MouseData",
+      "tag": 2173,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[[0,0,34,-14,-7,1],[0,0,87,18,1,0],[0,-2,71,76,0,82],[0,0,87,21,0,108],[1,2,133,-7,-2,139],[0,0,87,18,0,108],[-9,-20,68,48,-26,178],[-7,4,84,20,1,140],[-8,-16,83,84,33,104],[-13,8,82,21,1,170],[-19,12,80,23,1,200],[-25,16,78,24,1,230],[-31,20,76,26,1,261],[-37,25,74,28,1,293],[-43,29,71,29,1,321],[-49,33,69,31,1,357],[-55,37,67,32,1,382],[-61,41,65,34,1,411],[-67,45,63,35,1,440],[-73,49,61,37,1,474],[-80,53,58,38,1,500],[-86,58,56,40,1,531],[-92,62,54,41,1,560],[-98,66,52,43,1,591],[-104,70,50,44,1,621],[-110,74,48,46,1,652],[-116,78,45,47,1,682],[-122,82,43,49,1,711],[-128,86,41,50,1,740],[-134,91,39,52,1,770],[-140,95,37,54,1,802],[-146,99,35,55,1,834],[-146,99,35,55,2,916],[-146,99,35,55,2,916],[5,201,89,94,1,1250],[5,201,89,89,0,1255],[5,201,89,94,0,1255],[5,201,89,89,2,1333],[5,201,89,89,2,1337],[5,201,89,94,2,1333]]"
+    },
+    {
+      "name": "TouchX",
+      "tag": 2053,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 13
+    },
+    {
+      "name": "TouchY",
+      "tag": 2032,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 57
+    },
+    {
+      "name": "TouchTime",
+      "tag": 2050,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "TouchData",
+      "tag": 2073,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "OrientationX",
+      "tag": 2102,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 19
+    },
+    {
+      "name": "OrientationY",
+      "tag": 2176,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 55
+    },
+    {
+      "name": "OrientationZ",
+      "tag": 2172,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 85
+    },
+    {
+      "name": "OrientationTime",
+      "tag": 2003,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 1796636038514
+    },
+    {
+      "name": "OrientationData",
+      "tag": 2192,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[[1,-1,2,2],[0,0,0,0],[-2,0,-2,183],[0,0,0,176],[-1,2,-1,324],[0,0,0,278],[1,-2,0,4337],[0,0,0,4364],[-2,2,-2,4491],[0,0,0,4466],[0,0,0,31263],[0,0,0,31267],[0,0,0,31365]]"
+    },
+    {
+      "name": "ClickX",
+      "tag": 2093,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 517
+    },
+    {
+      "name": "ClickY",
+      "tag": 2118,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": 335
+    },
+    {
+      "name": "ClickTime",
+      "tag": 2092,
+      "kind": "a",
+      "width": 8,
+      "plain": false,
+      "value": 1796636070675
+    },
+    {
+      "name": "ClickData",
+      "tag": 2190,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[[-1,-2,37,26,-14,-2],[0,0,35,55,3,0],[-2,2,61,53,-72,-5],[0,0,35,55,3,1],[180,130,53,132,-15,391],[151,102,89,89,3,416],[212,12,119,52,45,420],[212,12,119,52,45,424],[151,102,89,94,3,416]]"
+    },
+    {
+      "name": "Carea",
+      "tag": 2072,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[4,4,4,4,4,4,3,4,8,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,10,10,10,10,10,10,16,16,16,16,16]"
+    },
+    {
+      "name": "Sarea",
+      "tag": 2049,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,2,2,2,2,2,5,5,5,5,37,5]"
+    },
+    {
+      "name": "Ctiming",
+      "tag": 2079,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "EventTrustedCount",
+      "tag": 2060,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "EventNonTrustedCount",
+      "tag": 2148,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "EventMissingTrustedCount",
+      "tag": 2168,
+      "kind": "a",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "VisibilityEvents",
+      "tag": 1146,
+      "kind": "e",
+      "width": 2,
+      "plain": false,
+      "value": "[[1,1796636040000],[3,1796636042826],[3,1796636042854],[3,1796636043684],[2,1796636044279],[1,1796636045317],[3,1796636069726],[3,1796636069747],[2,1796636069935],[3,1796636069955],[2,1796636071011],[3,1796636071011],[2,1796636071147]]"
+    },
+    {
+      "name": "CollectStageBitmap",
+      "tag": 2011,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Dts",
+      "tag": 1153,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "CounterValue",
+      "tag": 1164,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "810-811"
+    },
+    {
+      "name": "Performance",
+      "tag": 1177,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"tcpConnectTime\":\"0.0000\",\"dnsTime\":\"0.0000\",\"rdTime\":\"0.0000\",\"htmlrTime\":\"177.3000\",\"tlsTime\":\"0.7000\",\"ttfTime\":\"178.7000\",\"swtTime\":\"0.2000\",\"rdCount\":0,\"leTime\":\"0.7000\",\"dcleTime\":\"0.0000\",\"di\":\"399.7000\",\"dc\":\"11432.8000\",\"dcbs\":0,\"ecbs\":0,\"protocol\":\"\",\"it\":\"script\",\"jhl\":4395630592,\"tjh\":137946193}"
+    },
+    {
+      "name": "ModernAgentSignals",
+      "tag": 1178,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"cypress\":false,\"playwrightInitScripts\":false,\"playwrightSnapshotStreamer\":false,\"genericInitScripts\":false,\"perplexityAgent\":false,\"claudeAgent\":false,\"codexOverlay\":false,\"operaOperator\":false,\"codexComments\":false}"
+    },
+    {
+      "name": "IframeIntegrity",
+      "tag": 1179,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"ownSrcdocSetter\":false,\"childIsTopWindow\":false,\"defaultViewMismatch\":false,\"srcdocAssignmentThrows\":false,\"unexpectedRootHtml\":false}"
+    },
+    {
+      "name": "NavigatorDescriptor",
+      "tag": 1180,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"ownUserAgentGetter\":false,\"ownPlatformGetter\":false,\"undefinedWebdriverWithDescriptor\":false,\"navigatorPrototypeMismatch\":false,\"ownGetter\":false,\"ownNonFunctionValue\":false,\"prototypeNonFunctionValue\":false}"
+    },
+    {
+      "name": "DocumentDescriptor",
+      "tag": 1181,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"referrerGetterNonNative\":false,\"cookieGetterNonNative\":false,\"ownCookieAccessorNonNative\":false}"
+    },
+    {
+      "name": "CriticalApiHookSignals",
+      "tag": 1182,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"permissionsQueryNonNative\":false,\"getUserMediaBound\":false,\"getBatteryBound\":false,\"timezoneOffsetNonNative\":false,\"dateTimeFormatNonNative\":false,\"windowOpenNonNative\":false,\"boundingClientRectNonNative\":false,\"clientRectsNonNative\":false,\"attachShadowNonNative\":false,\"eventTargetAddEventListenerNonNative\":true,\"elementAddEventListenerNonNative\":true,\"createElementNonNative\":false}"
+    },
+    {
+      "name": "AutomationResidue",
+      "tag": 1183,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"chromeDriverCookie\":false,\"relativeSourceUrl\":false,\"puppeteerMouseStyle\":false,\"iframeRegExpMarker\":false}"
+    },
+    {
+      "name": "MainIframeEnvSummary",
+      "tag": 1184,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "UaReadStability",
+      "tag": 1185,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "HiddenMouseInteractions",
+      "tag": 1186,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"hiddenMouseDown\":0,\"hiddenMouseUp\":0}"
+    },
+    {
+      "name": "PointerDownTiming",
+      "tag": 1187,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "WindowGeometrySummary",
+      "tag": 1189,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "InputCapabilityVector",
+      "tag": 1190,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "ChromeRuntimeShape",
+      "tag": 1191,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"chrome\":true,\"app\":true,\"csi\":true,\"runtime\":false,\"loadTimes\":true,\"webstore\":false,\"benchmarking\":false,\"send\":false,\"extension\":false,\"appConstructorSourceLength\":35,\"csiConstructorSourceLength\":37,\"loadTimesConstructorSourceLength\":37,\"runtimeIdPresent\":false,\"sendMessagePrototypeTruthy\":false,\"chromeIdentityMismatch\":false}"
+    },
+    {
+      "name": "ExtensionResourceSignals",
+      "tag": 1192,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"chromeExtensionScript\":false,\"firefoxExtensionScript\":false,\"chromeExtensionLink\":false,\"firefoxExtensionLink\":false,\"chromeExtensionIframe\":false,\"firefoxExtensionIframe\":false}"
+    },
+    {
+      "name": "NavigatorLitter",
+      "tag": 1194,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"dateTimeString\":false,\"wirelessDeivces\":false,\"mobileNetworkHash\":false,\"rnd\":false,\"v\":false,\"rml\":false,\"ln\":false}"
+    },
+    {
+      "name": "JsEngineShape",
+      "tag": 1195,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"errorStackDescriptor\":\"na\",\"errorKeyOrder\":\"sm/sm\",\"functionKeyOrder\":\"lnpu\",\"propertyKeyToPrimitiveCount\":2,\"relationalToPrimitiveCount\":2,\"regExpLastMatchShape\":\"1010\"}"
+    },
+    {
+      "name": "StorageEstimate",
+      "tag": 1196,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"quotaLog2Bucket\":33,\"usageLog2Bucket\":17,\"persisted\":false}"
+    },
+    {
+      "name": "WebAuthnCapabilities",
+      "tag": 1197,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"conditionalCreate\":true,\"conditionalGet\":true,\"hybridTransport\":true,\"passkeyPlatformAuthenticator\":true,\"userVerifyingPlatformAuthenticator\":true,\"relatedOrigins\":true,\"signalAllAcceptedCredentials\":true,\"signalCurrentUserDetails\":true,\"signalUnknownCredential\":true}"
+    },
+    {
+      "name": "WebAuthnJsonParsing",
+      "tag": 1198,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"validChallenge\":{\"returned\":true,\"challengeIsArrayBuffer\":true,\"userIdIsArrayBuffer\":true},\"invalidBase64UrlChallenge\":{\"returned\":false}}"
+    },
+    {
+      "name": "ObservedProbeFlag",
+      "tag": 1199,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "ActiveTextColor",
+      "tag": 1200,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "rgb(255, 0, 0)"
+    },
+    {
+      "name": "WebglDepthRange",
+      "tag": 1201,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[0.25,0.75]"
+    },
+    {
+      "name": "CanvasPixelRoundtrip",
+      "tag": 1202,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": ""
+    },
+    {
+      "name": "CanvasTextMetrics",
+      "tag": 1203,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"actualBoundingBoxAscentFractional\":false,\"actualBoundingBoxDescentFractional\":false,\"actualBoundingBoxLeftFractional\":false,\"actualBoundingBoxRightFractional\":false,\"fontBoundingBoxAscentFractional\":false,\"fontBoundingBoxDescentFractional\":false}"
+    },
+    {
+      "name": "MouseEvent",
+      "tag": 1006,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": null
+    },
+    {
+      "name": "TouchEvent",
+      "tag": 1007,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "OrientationEvent",
+      "tag": 1008,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[]"
+    },
+    {
+      "name": "Signal03FF",
+      "tag": 1023,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": 39
+    },
+    {
+      "name": "Webrtc",
+      "tag": 2199,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "203.67.107.196"
+    },
+    {
+      "name": "Phantomjs",
+      "tag": 2111,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "Chromedriver",
+      "tag": 2126,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "CDP",
+      "tag": 2007,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "UndetectedChromeDriver",
+      "tag": 2180,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "PlayWright",
+      "tag": 2112,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Crawlee",
+      "tag": 2002,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "CefBrowser",
+      "tag": 2044,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Puppteer",
+      "tag": 2178,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "Selenium",
+      "tag": 2010,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "DrissionRun",
+      "tag": 2116,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "AnonymousReadyState",
+      "tag": 2188,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "DrissionAutomation",
+      "tag": 2042,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "IsTrustedDetected",
+      "tag": 2107,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 0
+    },
+    {
+      "name": "IsActiveDetected",
+      "tag": 2076,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "[1,1]"
+    },
+    {
+      "name": "DrissionAutomationV2",
+      "tag": 2059,
+      "kind": "a",
+      "width": 1,
+      "plain": false,
+      "value": 1
+    },
+    {
+      "name": "FieldAbnormal",
+      "tag": 2086,
+      "kind": "e",
+      "width": 4,
+      "plain": false,
+      "value": "{\"2086\":\"runtime_tamper_source:[[\\\"fetch\\\",\\\"\\\"]]\",\"ym\":\"v\"}"
+    },
+    {
+      "name": "Nonce",
+      "tag": 2129,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": null
+    },
+    {
+      "name": "NonceHash",
+      "tag": 2029,
+      "kind": "a",
+      "width": 4,
+      "plain": true,
+      "value": null
+    }
+  ],
+  "dragdrop_geometry": {
+    "viewport_width": 1200,
+    "viewport_height": 867,
+    "background_x": 460,
+    "background_y": 277.796875,
+    "background_width": 280,
+    "background_height": 150,
+    "piece_above_background": 54,
+    "verify_center_x_offset": 248,
+    "verify_center_y_offset": 182,
+    "source": "Fresh incognito Chrome158 DOM and original CSS: fixed overlay flex center; IMG top14, canvas top68"
+  },
+  "format_notes": [
+    "0x04b2 zero-valued a4 and empty e4 are wire-equivalent; this template follows the previously observed e4 decoder table and does not infer probe semantics from four zero bytes."
+  ]
+}

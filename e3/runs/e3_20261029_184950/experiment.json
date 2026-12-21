@@ -1,0 +1,51 @@
+{
+  "mode": "builder",
+  "generated_nonce": 4200501640,
+  "generated_time_hash": 59353,
+  "overlaid_tags": [],
+  "generated_pair_retained": true,
+  "source_key": 54,
+  "builder_key": 54,
+  "key_matches_timestamp": true,
+  "slider_answer": 71,
+  "slider_answer_matches_framework": true,
+  "trusted_mouse_events": 73,
+  "trusted_count_matches_framework": true,
+  "environment_counts": {
+    "window": 168,
+    "isolated_window": 146
+  },
+  "date_samples_source": "original Date getter trace, not TLV values",
+  "fps_samples_source": "raw RAF sampler input to a1, before protocol insertion",
+  "raw_fps_samples": [
+    51,
+    50,
+    50,
+    60,
+    50,
+    54,
+    59,
+    52,
+    53,
+    50
+  ],
+  "fps_encoding_matches_framework": true,
+  "environment_counts_match_framework": true,
+  "page_host": "id.xiapibuy.com",
+  "unique_trace_candidate": true,
+  "captcha_id_matches_generate": true,
+  "remaining_different_fields": [
+    "03f0[0]",
+    "03fa[0]",
+    "047a[0]",
+    "048c[0]",
+    "048c[1]",
+    "07dc[0]",
+    "0812[0]",
+    "082a[0]",
+    "082a[1]",
+    "0831[0]",
+    "0890[0]"
+  ],
+  "record_shape_equal": true
+}

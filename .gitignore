@@ -11,3 +11,9 @@ latest.txt
 .DS_Store
 .idea/
 .vscode/
+/captcha/models/
+*.log
+cookies.txt
+a0_last.hex
+out_capture.txt
+temp/

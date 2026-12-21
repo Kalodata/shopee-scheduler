@@ -1,0 +1,317 @@
+{
+ "observed_mouse_events": [
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mousemove",
+   "isTrusted": true
+  },
+  {
+   "type": "mouseup",
+   "isTrusted": true
+  }
+ ],
+ "environment_counts": {
+  "window": 168,
+  "isolated_window": 146
+ },
+ "time_origin": 1793271011445.3,
+ "collection_timestamps": [
+  1793271018000,
+  1793271029000
+ ],
+ "fps_samples": [
+  51,
+  50,
+  50,
+  60,
+  50,
+  54,
+  59,
+  52,
+  53,
+  50
+ ]
+}
