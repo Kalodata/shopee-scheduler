@@ -391,9 +391,6 @@ def _has_valid_web_cookies(acc: dict) -> tuple[bool, list[str]]:
         missing.append("SPC_ST")
     if not str(cookies.get("csrftoken") or "").strip():
         missing.append("csrftoken")
-    sz_ccd = str(cookies.get("shopee_webUnique_ccd") or cookies.get("af-ac-enc-sz-token") or "").strip()
-    if not sz_ccd:
-        missing.append("shopee_webUnique_ccd")
     return len(missing) == 0, missing
 
 
