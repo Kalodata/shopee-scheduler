@@ -11,7 +11,8 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from feishu_report import send_10m_report
+from account_pool_app import rds
+from feishu_report import send_10m_report, send_item_list_10m_report
 
 ROOT_DIR = Path(__file__).resolve().parent
 TASK_SCRIPTS = {
@@ -19,6 +20,7 @@ TASK_SCRIPTS = {
     "rcmd_th": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_TH.py",
     "rcmd_vn": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_VN.py",
     "rcmd_id_direct": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_ID_online_cap.py",
+    "mail_s3": ROOT_DIR / "tasks" / "mail_s3_sync.py",
 }
 
 scheduler = BackgroundScheduler(timezone="Asia/Kuala_Lumpur")
@@ -112,6 +114,23 @@ def scheduled_feishu_10m():
         print(f"[scheduler] feishu_10m error -> {exc}")
 
 
+def scheduled_feishu_item_list_10m():
+    try:
+        res = send_item_list_10m_report(use_cluster_lock=True)
+        print(f"[scheduler] feishu_item_list_10m -> {res}")
+    except Exception as exc:
+        print(f"[scheduler] feishu_item_list_10m error -> {exc}")
+
+
+def scheduled_mail_s3():
+    # Redis 分布式锁（50分钟 TTL），确保每小时整点全集群只有 1 台机器执行
+    if not rds.set("shopee:lock:mail_s3_hourly", "1", nx=True, ex=3000):
+        print("[scheduler] mail_s3 -> skipped_by_cluster_lock")
+        return
+    res = start_task_process("mail_s3")
+    print(f"[scheduler] mail_s3 trigger -> {res}")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # 定时执行示例：每天 02:00（吉隆坡时间）自动跑一次 rcmd_id；如需关闭可设置 ENABLE_RCMD_CRON=0
@@ -130,6 +149,22 @@ async def lifespan(app: FastAPI):
             "interval",
             minutes=int(os.getenv("FEISHU_STATS_MINUTES", "10")),
             id="feishu_rcmd_stats_10m",
+            replace_existing=True,
+        )
+    if os.getenv("ENABLE_ITEM_LIST_FEISHU_STATS", "1") == "1":
+        scheduler.add_job(
+            scheduled_feishu_item_list_10m,
+            "interval",
+            minutes=int(os.getenv("FEISHU_STATS_MINUTES", "10")),
+            id="feishu_item_list_stats_10m",
+            replace_existing=True,
+        )
+    if os.getenv("ENABLE_MAIL_S3_CRON", "1") == "1":
+        scheduler.add_job(
+            scheduled_mail_s3,
+            "cron",
+            minute=0,
+            id="mail_s3_hourly",
             replace_existing=True,
         )
     scheduler.start()
@@ -186,3 +221,8 @@ def tasks_status():
 @app.post("/stats/feishu/send")
 def trigger_feishu_stats():
     return send_10m_report(use_cluster_lock=False)
+
+
+@app.post("/stats/feishu/item-list/send")
+def trigger_feishu_item_list_stats():
+    return send_item_list_10m_report(use_cluster_lock=False)

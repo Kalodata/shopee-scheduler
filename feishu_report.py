@@ -12,6 +12,15 @@ COUNTRIES = ("ID", "TH", "VN")
 ACCOUNT_LIMIT = 5000
 LOCK_KEY = "shopee:lock:feishu_rcmd_stats_10m"
 PREV_DONE_PREFIX = "shopee:stats:rcmd_prev_done:"
+
+ITEM_LIST_CONFIG = (
+    ("ID", "shopee:shop_queue", "shopee:shop_processing_api", "shopee:shop_processing_id_direct", "shopee:cookies:ID_APP_ITEM_LIST", 500, "shopee:cookies:ID_DIRECT_ITEM_LIST", 600),
+    ("TH", "shopee:shop_queue_th", "shopee:shop_processing_th_api", "shopee:shop_processing_th_direct", "shopee:cookies:TH_APP_ITEM_LIST", 500, "shopee:cookies:TH_DIRECT_ITEM_LIST", 600),
+    ("VN", "shopee:shop_queue_vn", "shopee:shop_processing_vn_api", "shopee:shop_processing_vn_direct", "shopee:cookies:VN_APP_ITEM_LIST", 500, "shopee:cookies:VN_DIRECT_ITEM_LIST", 600),
+    ("BR", "shopee:shop_queue_br", "shopee:shop_processing_br_api", "shopee:shop_processing_br_direct", "shopee:cookies:BR_APP_ITEM_LIST", 800, "shopee:cookies:BR_DIRECT_ITEM_LIST", 600),
+)
+IL_LOCK_KEY = "shopee:lock:feishu_il_stats_10m"
+IL_PREV_QUEUE_PREFIX = "shopee:stats:il_prev_queue:"
 TZ_MY = timezone(timedelta(hours=8))
 
 
@@ -19,8 +28,7 @@ def _decode(val) -> str:
     return val.decode("utf-8", "ignore") if isinstance(val, bytes) else str(val)
 
 
-def _get_account_counts(cc: str) -> tuple[int, int]:
-    pool_key = f"shopee:rcmd_cookie:{cc}"
+def _get_pool_counts(pool_key: str, lock_prefix: str, sleep_prefix: str, cnt_prefix: str, limit: int) -> tuple[int, int]:
     phones = [_decode(p) for p in rds.hkeys(pool_key)]
     total = len(phones)
     if total == 0:
@@ -29,18 +37,28 @@ def _get_account_counts(cc: str) -> tuple[int, int]:
     pipe = rds.pipeline(transaction=False)
     for p in phones:
         pipe.sismember(BANNED_KEY, p)
-        pipe.exists(f"shopee:rcmd_lock:{cc}:{p}")
-        pipe.exists(f"shopee:rcmd_sleep:{cc}:{p}")
-        pipe.get(f"shopee:rcmd_count:{cc}:{p}")
+        pipe.exists(f"{lock_prefix}{p}")
+        pipe.exists(f"{sleep_prefix}{p}")
+        pipe.get(f"{cnt_prefix}{p}")
     res = pipe.execute()
 
     avail = 0
     for i in range(total):
         banned, locked, sleeping, cnt_raw = res[i * 4 : (i + 1) * 4]
         cnt = int(cnt_raw or 0)
-        if not banned and not locked and not sleeping and cnt < ACCOUNT_LIMIT:
+        if not banned and not locked and not sleeping and cnt < limit:
             avail += 1
     return avail, total
+
+
+def _get_account_counts(cc: str) -> tuple[int, int]:
+    return _get_pool_counts(
+        f"shopee:rcmd_cookie:{cc}",
+        f"shopee:rcmd_lock:{cc}:",
+        f"shopee:rcmd_sleep:{cc}:",
+        f"shopee:rcmd_count:{cc}:",
+        ACCOUNT_LIMIT,
+    )
 
 
 def collect_10m_stats(update_baseline: bool = True) -> list[dict]:
@@ -140,6 +158,120 @@ def send_10m_report(use_cluster_lock: bool = True) -> dict:
 
     rows = collect_10m_stats(update_baseline=True)
     payload = build_feishu_card(rows, window_minutes=10)
+    resp = requests.post(FEISHU_STATS_WEBHOOK, json=payload, timeout=10)
+    resp.raise_for_status()
+    return {"sent": True, "rows": rows, "feishu_resp": resp.json()}
+
+
+def collect_item_list_10m_stats(update_baseline: bool = True) -> list[dict]:
+    rows = []
+    for cc, queue_key, proc_api_key, proc_direct_key, app_pool_key, app_limit, direct_pool_key, direct_limit in ITEM_LIST_CONFIG:
+        queue_now = int(rds.llen(queue_key) or 0)
+        processing = int(rds.llen(proc_api_key) or 0) + int(rds.llen(proc_direct_key) or 0)
+        app_avail, app_total = _get_pool_counts(
+            app_pool_key,
+            f"shopee:lock:{cc}:",
+            f"shopee:sleep:{cc}:",
+            f"shopee:count:{cc}:",
+            app_limit,
+        )
+        direct_avail, direct_total = _get_pool_counts(
+            direct_pool_key,
+            f"shopee:lock:{cc}_DIRECT:",
+            f"shopee:sleep:{cc}_DIRECT:",
+            f"shopee:count:{cc}_DIRECT:",
+            direct_limit,
+        )
+
+        prev_key = f"{IL_PREV_QUEUE_PREFIX}{cc}"
+        prev_raw = rds.get(prev_key)
+        if prev_raw is None:
+            consumed_10m = 0
+        else:
+            prev_val = int(prev_raw)
+            consumed_10m = max(0, prev_val - queue_now)
+
+        if update_baseline:
+            rds.set(prev_key, str(queue_now))
+
+        rows.append(
+            {
+                "country": cc,
+                "consumed_10m": consumed_10m,
+                "app_accounts": f"{app_avail}/{app_total}",
+                "direct_accounts": f"{direct_avail}/{direct_total}",
+                "processing": processing,
+                "pending": queue_now,
+            }
+        )
+    return rows
+
+
+def build_item_list_feishu_card(rows: list[dict], window_minutes: int = 10) -> dict:
+    now_str = datetime.now(TZ_MY).strftime("%Y-%m-%d %H:%M:%S")
+    table_rows = [
+        {
+            "country": r["country"],
+            "consumed_10m": str(r["consumed_10m"]),
+            "app_accounts": r["app_accounts"],
+            "direct_accounts": r["direct_accounts"],
+            "processing": str(r["processing"]),
+            "pending": f"{r['pending']:,}",
+        }
+        for r in rows
+    ]
+    return {
+        "msg_type": "interactive",
+        "card": {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True},
+            "header": {
+                "template": "turquoise",
+                "title": {
+                    "tag": "plain_text",
+                    "content": f"SHOPEE任务统计报告 --- ITEMS/LIST采集（近{window_minutes}分钟）",
+                },
+            },
+            "body": {
+                "elements": [
+                    {
+                        "tag": "table",
+                        "page_size": 10,
+                        "row_height": "low",
+                        "header_style": {
+                            "text_align": "left",
+                            "text_size": "normal",
+                            "background_style": "grey",
+                            "bold": True,
+                        },
+                        "columns": [
+                            {"name": "country", "display_name": "Country", "width": "auto", "data_type": "text"},
+                            {"name": "consumed_10m", "display_name": "10分钟消耗", "width": "auto", "data_type": "text"},
+                            {"name": "app_accounts", "display_name": "绑IP账号", "width": "auto", "data_type": "text"},
+                            {"name": "direct_accounts", "display_name": "直连账号", "width": "auto", "data_type": "text"},
+                            {"name": "processing", "display_name": "处理中", "width": "auto", "data_type": "text"},
+                            {"name": "pending", "display_name": "待采队列", "width": "auto", "data_type": "text"},
+                        ],
+                        "rows": table_rows,
+                    },
+                    {
+                        "tag": "markdown",
+                        "content": f"统计时间：{now_str} (UTC+8)",
+                    },
+                ]
+            },
+        },
+    }
+
+
+def send_item_list_10m_report(use_cluster_lock: bool = True) -> dict:
+    if use_cluster_lock:
+        acquired = rds.set(IL_LOCK_KEY, "1", nx=True, ex=540)
+        if not acquired:
+            return {"sent": False, "reason": "skipped_by_cluster_lock"}
+
+    rows = collect_item_list_10m_stats(update_baseline=True)
+    payload = build_item_list_feishu_card(rows, window_minutes=10)
     resp = requests.post(FEISHU_STATS_WEBHOOK, json=payload, timeout=10)
     resp.raise_for_status()
     return {"sent": True, "rows": rows, "feishu_resp": resp.json()}
