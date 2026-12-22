@@ -15,9 +15,9 @@ PREV_DONE_PREFIX = "shopee:stats:rcmd_prev_done:"
 
 ITEM_LIST_CONFIG = (
     ("ID", "shopee:shop_queue", "shopee:shop_processing_api", "shopee:shop_processing_id_direct", "shopee:cookies:ID_APP_ITEM_LIST", 500, "shopee:cookies:ID_DIRECT_ITEM_LIST", 600),
-    ("TH", "shopee:shop_queue_th", "shopee:shop_processing_th_api", "shopee:shop_processing_th_direct", "shopee:cookies:TH_APP_ITEM_LIST", 500, "shopee:cookies:TH_DIRECT_ITEM_LIST", 600),
-    ("VN", "shopee:shop_queue_vn", "shopee:shop_processing_vn_api", "shopee:shop_processing_vn_direct", "shopee:cookies:VN_APP_ITEM_LIST", 500, "shopee:cookies:VN_DIRECT_ITEM_LIST", 600),
-    ("BR", "shopee:shop_queue_br", "shopee:shop_processing_br_api", "shopee:shop_processing_br_direct", "shopee:cookies:BR_APP_ITEM_LIST", 800, "shopee:cookies:BR_DIRECT_ITEM_LIST", 600),
+    ("TH", "shopee:shop_queue_th", "shopee:shop_processing_th_api", "shopee:shop_processing_th_direct", "shopee:cookies:TH_APP_ITEM_LIST", 500, "shopee:cookies:TH_DIRECT_ITEM_LIST", 500),
+    ("VN", "shopee:shop_queue_vn", "shopee:shop_processing_vn_api", "shopee:shop_processing_vn_direct", "shopee:cookies:VN_APP_ITEM_LIST", 500, "shopee:cookies:VN_DIRECT_ITEM_LIST", 650),
+    ("BR", "shopee:shop_queue_br", "shopee:shop_processing_br_api", "shopee:shop_processing_br_direct", "shopee:cookies:BR_APP_ITEM_LIST", 800, "shopee:cookies:BR_DIRECT_ITEM_LIST", 400),
 )
 IL_LOCK_KEY = "shopee:lock:feishu_il_stats_10m"
 IL_PREV_QUEUE_PREFIX = "shopee:stats:il_prev_queue:"
@@ -28,25 +28,26 @@ def _decode(val) -> str:
     return val.decode("utf-8", "ignore") if isinstance(val, bytes) else str(val)
 
 
-def _get_pool_counts(pool_key: str, lock_prefix: str, sleep_prefix: str, cnt_prefix: str, limit: int) -> tuple[int, int]:
+def _get_pool_counts(pool_key: str, lock_key: str, sleep_prefix: str, cnt_prefix: str, limit: int) -> tuple[int, int]:
     phones = [_decode(p) for p in rds.hkeys(pool_key)]
     total = len(phones)
     if total == 0:
         return 0, 0
 
+    locked_set = {_decode(x) for x in rds.smembers(lock_key)}
+    banned_set = {_decode(x) for x in rds.smembers(BANNED_KEY)}
+
     pipe = rds.pipeline(transaction=False)
     for p in phones:
-        pipe.sismember(BANNED_KEY, p)
-        pipe.exists(f"{lock_prefix}{p}")
         pipe.exists(f"{sleep_prefix}{p}")
         pipe.get(f"{cnt_prefix}{p}")
     res = pipe.execute()
 
     avail = 0
-    for i in range(total):
-        banned, locked, sleeping, cnt_raw = res[i * 4 : (i + 1) * 4]
+    for i, p in enumerate(phones):
+        sleeping, cnt_raw = res[i * 2 : (i + 1) * 2]
         cnt = int(cnt_raw or 0)
-        if not banned and not locked and not sleeping and cnt < limit:
+        if p not in banned_set and p not in locked_set and not sleeping and cnt < limit:
             avail += 1
     return avail, total
 
@@ -54,7 +55,7 @@ def _get_pool_counts(pool_key: str, lock_prefix: str, sleep_prefix: str, cnt_pre
 def _get_account_counts(cc: str) -> tuple[int, int]:
     return _get_pool_counts(
         f"shopee:rcmd_cookie:{cc}",
-        f"shopee:rcmd_lock:{cc}:",
+        f"shopee:rcmd_lock:{cc}",
         f"shopee:rcmd_sleep:{cc}:",
         f"shopee:rcmd_count:{cc}:",
         ACCOUNT_LIMIT,
@@ -170,14 +171,14 @@ def collect_item_list_10m_stats(update_baseline: bool = True) -> list[dict]:
         processing = int(rds.llen(proc_api_key) or 0) + int(rds.llen(proc_direct_key) or 0)
         app_avail, app_total = _get_pool_counts(
             app_pool_key,
-            f"shopee:lock:{cc}:",
+            f"shopee:lock:{cc}",
             f"shopee:sleep:{cc}:",
             f"shopee:count:{cc}:",
             app_limit,
         )
         direct_avail, direct_total = _get_pool_counts(
             direct_pool_key,
-            f"shopee:lock:{cc}_DIRECT:",
+            f"shopee:lock:{cc}_DIRECT",
             f"shopee:sleep:{cc}_DIRECT:",
             f"shopee:count:{cc}_DIRECT:",
             direct_limit,
