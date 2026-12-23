@@ -1,5 +1,6 @@
 import base64
 import json
+import os
 import random
 import signal
 import sys
@@ -78,7 +79,11 @@ def timeout_key(cc): return f"shopee:shop_queue_daily_{cc}:timeout"
 
 
 # ====== 飞书 ======
-FEISHU_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/6dc9f41a-6d36-4c35-b87f-0b14db07a875"
+FEISHU_WEBHOOK = os.getenv(
+    "DAILY_ITEMS_FEISHU_WEBHOOK",
+    "https://open.feishu.cn/open-apis/bot/v2/hook/0984713d-e296-40c6-96c4-2c90bb4d202f",
+)
+EXIT_ON_EMPTY = os.getenv("DAILY_EXIT_ON_EMPTY", "1") == "1"
 
 
 def notify_feishu(msg: str):
@@ -680,6 +685,9 @@ class ItemListRunner:
                         self._was_busy = False
                         if self._done_callback:
                             self._done_callback(cc)
+                    if EXIT_ON_EMPTY:
+                        logger.info(f"[{cc}] 队列与处理中均为空，本地区采集结束并退出")
+                        break
                     logger.info(f"[{cc}] 队列为空，60秒后重新检查...")
                     time.sleep(60)
 
@@ -758,7 +766,8 @@ def _graceful_shutdown(signum, frame):
     for runner in _all_runners:
         runner._stop_event.set()
         return_all_processing(runner.countryCode)
-    server_redis.delete(ACCOUNT_LOCK_KEY)
+    if os.getenv("CLEAR_LOCKS", "0") == "1":
+        server_redis.delete(ACCOUNT_LOCK_KEY)
     logger.info("安全退出完成")
 
 
@@ -767,7 +776,10 @@ if __name__ == '__main__':
 
     signal.signal(signal.SIGINT, _graceful_shutdown)
     signal.signal(signal.SIGTERM, _graceful_shutdown)
-    atexit.register(lambda: server_redis.delete(ACCOUNT_LOCK_KEY))
+    if os.getenv("CLEAR_LOCKS", "0") == "1":
+        atexit.register(lambda: server_redis.delete(ACCOUNT_LOCK_KEY))
+
+    _conc = int(os.getenv("DAILY_CONCURRENT", "1"))
 
     _done_countries = set()
     _done_lock = threading.Lock()
@@ -776,13 +788,53 @@ if __name__ == '__main__':
         with _done_lock:
             _done_countries.add(cc)
             if _done_countries >= set(COUNTRIES):
-                summary = "\n".join(f"  {r.countryCode}: {r.times} 个店铺" for r in _all_runners)
-                notify_feishu(f"[日更店铺] 所有国家采集完成\n{summary}")
+                table_rows = [
+                    {
+                        "country": r.countryCode,
+                        "done": str(r.times),
+                        "pending": str(server_redis.llen(queue_key(r.countryCode))),
+                    }
+                    for r in _all_runners
+                ]
+                try:
+                    httpx.post(
+                        FEISHU_WEBHOOK,
+                        json={
+                            "msg_type": "interactive",
+                            "card": {
+                                "schema": "2.0",
+                                "config": {"wide_screen_mode": True},
+                                "header": {
+                                    "template": "turquoise",
+                                    "title": {"tag": "plain_text", "content": "SHOPEE任务统计报告 --- 日更店铺采集完成"},
+                                },
+                                "body": {
+                                    "elements": [
+                                        {
+                                            "tag": "table",
+                                            "page_size": 10,
+                                            "row_height": "low",
+                                            "header_style": {"text_align": "left", "text_size": "normal", "background_style": "grey", "bold": True},
+                                            "columns": [
+                                                {"name": "country", "display_name": "Country", "width": "auto", "data_type": "text"},
+                                                {"name": "done", "display_name": "本次完成", "width": "auto", "data_type": "text"},
+                                                {"name": "pending", "display_name": "队列剩余", "width": "auto", "data_type": "text"},
+                                            ],
+                                            "rows": table_rows,
+                                        }
+                                    ]
+                                },
+                            },
+                        },
+                        timeout=10,
+                    )
+                except Exception as exc:
+                    logger.error(f"飞书汇总卡片发送失败: {exc}")
                 _done_countries.clear()
 
     threads = []
     for cc in COUNTRIES:
-        runner = ItemListRunner(countryCode=cc, concurrent=1, done_callback=_on_country_done)
+        runner = ItemListRunner(countryCode=cc, concurrent=_conc, done_callback=_on_country_done)
         _all_runners.append(runner)
         t = threading.Thread(target=runner.run, name=f"Country-{cc}", daemon=True)
         t.start()

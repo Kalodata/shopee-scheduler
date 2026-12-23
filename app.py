@@ -1,4 +1,6 @@
+import json
 import os
+import signal
 import subprocess
 import sys
 import threading
@@ -15,6 +17,7 @@ from account_pool_app import rds
 from feishu_report import send_10m_report, send_item_list_10m_report
 
 ROOT_DIR = Path(__file__).resolve().parent
+STATE_FILE = Path(os.getenv("TASK_STATE_FILE", "/var/app/running_tasks.json" if os.name != "nt" else str(ROOT_DIR / ".running_tasks.json")))
 TASK_SCRIPTS = {
     "rcmd_id": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_ID.py",
     "rcmd_th": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_TH.py",
@@ -24,12 +27,52 @@ TASK_SCRIPTS = {
     "item_list_th": ROOT_DIR / "tasks" / "web" / "item_list" / "item_list_collector_algo_TH.py",
     "item_list_vn": ROOT_DIR / "tasks" / "web" / "item_list" / "item_list_collector_algo_VN.py",
     "item_list_br": ROOT_DIR / "tasks" / "web" / "item_list" / "item_list_collector_algo_BR.py",
+    "daily_push_shops": ROOT_DIR / "tasks" / "daily_push_shops.py",
+    "daily_items_list": ROOT_DIR / "tasks" / "日更items_list.py",
     "mail_s3": ROOT_DIR / "tasks" / "mail_s3_sync.py",
 }
 
 scheduler = BackgroundScheduler(timezone="Asia/Kuala_Lumpur")
 _proc_lock = threading.Lock()
 _running_procs: dict[str, dict] = {}
+
+
+def _pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    if os.name != "nt":
+        return Path(f"/proc/{pid}").exists()
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _save_state():
+    try:
+        data = {}
+        for name, info in _running_procs.items():
+            proc = info.get("proc")
+            pid = proc.pid if proc is not None else info.get("pid")
+            data[name] = {"pid": pid, "started_at": info.get("started_at")}
+        STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        STATE_FILE.write_text(json.dumps(data), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _load_state():
+    if not STATE_FILE.is_file():
+        return
+    try:
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        for name, info in data.items():
+            pid = int(info.get("pid") or 0)
+            if _pid_alive(pid):
+                _running_procs[name] = {"proc": None, "pid": pid, "started_at": info.get("started_at")}
+    except Exception:
+        pass
 
 
 def start_task_process(task_name: str, extra_env: Optional[dict[str, str]] = None) -> dict:
@@ -39,14 +82,18 @@ def start_task_process(task_name: str, extra_env: Optional[dict[str, str]] = Non
 
     with _proc_lock:
         current = _running_procs.get(task_name)
-        if current and current["proc"].poll() is None:
-            return {
-                "started": False,
-                "reason": "already_running",
-                "task": task_name,
-                "pid": current["proc"].pid,
-                "started_at": current["started_at"],
-            }
+        if current:
+            proc = current.get("proc")
+            alive = (proc.poll() is None) if proc is not None else _pid_alive(current.get("pid", 0))
+            if alive:
+                pid = proc.pid if proc is not None else current["pid"]
+                return {
+                    "started": False,
+                    "reason": "already_running",
+                    "task": task_name,
+                    "pid": pid,
+                    "started_at": current["started_at"],
+                }
 
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
@@ -56,16 +103,20 @@ def start_task_process(task_name: str, extra_env: Optional[dict[str, str]] = Non
         if extra_env:
             env.update(extra_env)
 
+        popen_kw = {"start_new_session": True} if os.name != "nt" else {}
         proc = subprocess.Popen(
             [sys.executable, str(script)],
             cwd=str(ROOT_DIR),
             env=env,
+            **popen_kw,
         )
         info = {
             "proc": proc,
+            "pid": proc.pid,
             "started_at": datetime.now(timezone.utc).isoformat(),
         }
         _running_procs[task_name] = info
+        _save_state()
         return {
             "started": True,
             "task": task_name,
@@ -79,11 +130,17 @@ def stop_task_process(task_name: str) -> dict:
         current = _running_procs.get(task_name)
         if not current:
             return {"stopped": False, "reason": "not_found", "task": task_name}
-        proc = current["proc"]
-        if proc.poll() is not None:
-            return {"stopped": False, "reason": "already_exited", "returncode": proc.returncode}
-        proc.terminate()
-        return {"stopped": True, "task": task_name, "pid": proc.pid}
+        proc = current.get("proc")
+        if proc is not None:
+            if proc.poll() is not None:
+                return {"stopped": False, "reason": "already_exited", "returncode": proc.returncode}
+            proc.terminate()
+            return {"stopped": True, "task": task_name, "pid": proc.pid}
+        pid = int(current.get("pid") or 0)
+        if not _pid_alive(pid):
+            return {"stopped": False, "reason": "already_exited", "returncode": None}
+        os.kill(pid, signal.SIGTERM)
+        return {"stopped": True, "task": task_name, "pid": pid}
 
 
 def get_task_status(task_name: Optional[str] = None) -> dict:
@@ -95,13 +152,24 @@ def get_task_status(task_name: Optional[str] = None) -> dict:
             if not current:
                 result[name] = {"status": "idle"}
                 continue
-            code = current["proc"].poll()
-            result[name] = {
-                "status": "running" if code is None else "exited",
-                "pid": current["proc"].pid,
-                "started_at": current["started_at"],
-                "returncode": code,
-            }
+            proc = current.get("proc")
+            if proc is not None:
+                code = proc.poll()
+                result[name] = {
+                    "status": "running" if code is None else "exited",
+                    "pid": proc.pid,
+                    "started_at": current["started_at"],
+                    "returncode": code,
+                }
+            else:
+                pid = int(current.get("pid") or 0)
+                alive = _pid_alive(pid)
+                result[name] = {
+                    "status": "running" if alive else "exited",
+                    "pid": pid,
+                    "started_at": current["started_at"],
+                    "returncode": None,
+                }
         return result
 
 
@@ -135,8 +203,18 @@ def scheduled_mail_s3():
     print(f"[scheduler] mail_s3 trigger -> {res}")
 
 
+def scheduled_daily_push_shops():
+    # Redis 分布式锁（60分钟 TTL），确保每天 22:00 全集群只有 1 台机器执行
+    if not rds.set("shopee:lock:daily_push_shops_22h", "1", nx=True, ex=3600):
+        print("[scheduler] daily_push_shops -> skipped_by_cluster_lock")
+        return
+    res = start_task_process("daily_push_shops")
+    print(f"[scheduler] daily_push_shops trigger -> {res}")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    _load_state()
     # 定时执行示例：每天 02:00（吉隆坡时间）自动跑一次 rcmd_id；如需关闭可设置 ENABLE_RCMD_CRON=0
     if os.getenv("ENABLE_RCMD_CRON", "0") == "1":
         scheduler.add_job(
@@ -169,6 +247,15 @@ async def lifespan(app: FastAPI):
             "cron",
             minute=0,
             id="mail_s3_hourly",
+            replace_existing=True,
+        )
+    if os.getenv("ENABLE_DAILY_PUSH_CRON", "1") == "1":
+        scheduler.add_job(
+            scheduled_daily_push_shops,
+            "cron",
+            hour=int(os.getenv("DAILY_PUSH_HOUR", "22")),
+            minute=int(os.getenv("DAILY_PUSH_MINUTE", "0")),
+            id="daily_push_shops_22h",
             replace_existing=True,
         )
     scheduler.start()

@@ -13,6 +13,7 @@ latest.txt
 .vscode/
 /captcha/models/
 deploy/aws-s3-runtime.env
+.running_tasks.json
 *.log
 cookies.txt
 a0_last.hex

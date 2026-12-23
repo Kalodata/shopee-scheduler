@@ -11,6 +11,7 @@ EnvironmentFile=/var/app/.env
 Environment="PATH=/var/app/venv/bin:/usr/local/bin:/usr/bin:/bin"
 Environment="PYTHONUNBUFFERED=1"
 ExecStart=/var/app/current/deploy/app_start.sh /var/app/current
+KillMode=process
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=60
