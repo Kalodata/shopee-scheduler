@@ -57,6 +57,10 @@ if [[ -f "$PROJECT_DIR/deploy/type11.pt" ]]; then
     mkdir -p "$MODEL_DIR/type11"
     cp -f "$PROJECT_DIR/deploy/type11.pt" "$MODEL_DIR/type11/type11.pt"
 fi
+if [[ -f "$PROJECT_DIR/deploy/question_bank_new.pkl" ]]; then
+    mkdir -p "$MODEL_DIR/type10"
+    cp -f "$PROJECT_DIR/deploy/question_bank_new.pkl" "$MODEL_DIR/type10/question_bank_new.pkl"
+fi
 
 if [[ -e captcha/models && ! -L captcha/models ]]; then
     rm -rf captcha/models
