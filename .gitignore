@@ -12,6 +12,7 @@ latest.txt
 .idea/
 .vscode/
 /captcha/models/
+deploy/aws-s3-runtime.env
 *.log
 cookies.txt
 a0_last.hex

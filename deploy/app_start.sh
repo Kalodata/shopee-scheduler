@@ -7,6 +7,12 @@ cd "$PROJECT_DIR"
 
 export PYTHONUNBUFFERED=1
 
+if [[ -f "$PROJECT_DIR/deploy/aws-s3-runtime.env" ]]; then
+    set -a
+    source "$PROJECT_DIR/deploy/aws-s3-runtime.env"
+    set +a
+fi
+
 if [[ ! -x "$VENV_DIR/bin/python" ]]; then
     echo "缺少虚拟环境：请先运行 deploy/install_dependencies.sh" >&2
     exit 1
