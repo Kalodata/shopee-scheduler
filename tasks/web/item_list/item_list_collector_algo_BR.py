@@ -703,5 +703,6 @@ class Collector:
 
 
 if __name__ == "__main__":
-    Collector(concurrent=10).run()
+    _conc = os.environ.get("ITEM_LIST_CONCURRENT", "").strip()
+    Collector(concurrent=int(_conc) if _conc else 10).run()
 
