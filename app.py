@@ -20,6 +20,10 @@ TASK_SCRIPTS = {
     "rcmd_th": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_TH.py",
     "rcmd_vn": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_VN.py",
     "rcmd_id_direct": ROOT_DIR / "tasks" / "web" / "rcmd" / "rcmd_items_collector_algo_ID_online_cap.py",
+    "item_list_id": ROOT_DIR / "tasks" / "web" / "item_list" / "item_list_collector_algo_ID.py",
+    "item_list_th": ROOT_DIR / "tasks" / "web" / "item_list" / "item_list_collector_algo_TH.py",
+    "item_list_vn": ROOT_DIR / "tasks" / "web" / "item_list" / "item_list_collector_algo_VN.py",
+    "item_list_br": ROOT_DIR / "tasks" / "web" / "item_list" / "item_list_collector_algo_BR.py",
     "mail_s3": ROOT_DIR / "tasks" / "mail_s3_sync.py",
 }
 
