@@ -1,0 +1,20 @@
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from service.models.app.account.RegistrationContextModel import RegistrationContext
+
+
+class RegistrationJob(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: str = Field(min_length=1)
+    mail_code: str = Field(min_length=1, repr=False)
+    password: str = Field(min_length=1, repr=False)
+    region_code: Literal["vn", "id", "br", "th", "tw"] = "vn"
+
+
+class RegistrationBatchResult(BaseModel):
+    email: str
+    context: RegistrationContext | None = Field(default=None, repr=False)
+    error: str = ""

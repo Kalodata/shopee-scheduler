@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+*.key
+*.pem
+*.bundle
+导入报告*.json
+logs/
+backups/

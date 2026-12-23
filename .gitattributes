@@ -1,0 +1,2 @@
+captcha/models/type5/model.pt filter=lfs diff=lfs merge=lfs -text
+captcha/models/type10/model.pth filter=lfs diff=lfs merge=lfs -text

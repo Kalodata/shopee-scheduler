@@ -1,0 +1,51 @@
+{
+  "page": {
+    "scripts": [
+      "https://id.xiapibuy.com"
+    ]
+  },
+  "entropy": {
+    "seed": 42
+  },
+  "surface": {
+    "window": {
+      "location": {
+        "href": "https://id.xiapibuy.com/",
+        "origin": "https://id.xiapibuy.com"
+      },
+      "devicePixelRatio": 2,
+      "innerWidth": 1728,
+      "innerHeight": 1007,
+      "outerWidth": 1728,
+      "outerHeight": 1007,
+      "navigator": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+        "platform": "MacIntel",
+        "vendor": "Google Inc.",
+        "language": "zh-CN",
+        "languages": [
+          "zh-CN",
+          "zh"
+        ],
+        "hardwareConcurrency": 10,
+        "deviceMemory": 32,
+        "maxTouchPoints": 0,
+        "webdriver": false,
+        "cookieEnabled": true,
+        "onLine": true
+      },
+      "screen": {
+        "width": 1728,
+        "height": 1117,
+        "availWidth": 1728,
+        "availHeight": 1007,
+        "colorDepth": 30,
+        "pixelDepth": 30
+      },
+      "document": {
+        "hidden": false,
+        "visibilityState": "visible"
+      }
+    }
+  }
+}

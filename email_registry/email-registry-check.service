@@ -1,0 +1,12 @@
+[Unit]
+Description=Check email authorization and refresh mailbox status
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecCondition=/bin/sh -c 'test "$(TZ=Asia/Shanghai date +%%H:%%M)" = "06:00"'
+ExecStart=/usr/bin/flock -n /run/email-registry-check.lock /usr/bin/docker exec email-registry python -u check_all.py
+TimeoutStartSec=0
+StandardOutput=journal
+StandardError=journal

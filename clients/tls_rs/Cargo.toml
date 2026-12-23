@@ -1,0 +1,27 @@
+[package]
+name = "shopee-tls-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Rust BoringSSL TLS + HTTP/2 transport matching Android OkHttp 3.12.4 / Cronet 102 wire parameters"
+
+[lib]
+name = "shopee_tls_rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "shopee_tls"
+path = "src/main.rs"
+
+[features]
+default = []
+python = ["dep:pyo3"]
+
+[dependencies]
+bytes = "1.11.1"
+http = "1.4.0"
+pyo3 = { version = "0.29.2", optional = true, features = ["extension-module"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "net", "io-util"] }
+wreq = { version = "6.0.0-rc.31", features = ["gzip", "deflate", "brotli", "zstd", "cookies", "socks", "json"] }
+wreq-util = { version = "3.0.0-rc.14", features = ["emulation"] }

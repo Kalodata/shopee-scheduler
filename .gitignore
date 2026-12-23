@@ -1,0 +1,31 @@
+# Python & 虚拟环境
+__pycache__/
+*.py[oc]
+*.egg-info/
+.venv/
+.uvcache/
+build/
+dist/
+
+# 系统与 IDE
+.DS_Store
+.idea/
+.claude/
+
+# 密钥、邮箱资产与运行日志（部署时单独配置）
+.env
+.env.*
+!.env.example
+data/
+logs/*.log
+logs/*.json
+logs/pids/
+logs/registered/
+account/registered/
+device/ac_*.json
+
+# 本地编译产物（Linux 服务器部署时按 docs/ 编译）
+clients/tls_rs/target/
+clients/tls/shopee_tls_rs.so
+**/*.macos-*.so
+captcha/models/type5/model.pt

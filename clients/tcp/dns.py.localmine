@@ -1,0 +1,10 @@
+"""DoH HTTP请求；显式选择代理，返回已读取的原始requests响应。"""
+import requests
+
+
+def send_doh_request(url: str, *, proxy: str = '', timeout: float = 8) -> requests.Response:
+    proxies = {'http': proxy, 'https': proxy} if proxy else {}
+    with requests.Session() as client:
+        client.trust_env = False
+        return client.get(url, timeout=timeout, proxies=proxies,
+                          headers={'accept': 'application/dns-json'})
