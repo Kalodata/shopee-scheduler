@@ -411,14 +411,14 @@ def _collect(shop_id, acc, cc, stop):
     cap_rounds = 0   # 同一账号连续验证码失败轮数
     risk_hits = 0    # 单账号单轮采集触发风控累计次数（短周期熔断用）
 
-    def _swap_account(reason_status: str, acc_obj=None):
+    def _swap_account(reason_status: str, acc_obj=None, ip="", sign_ver="", reason=""):
         nonlocal acc, phone, cookies, saved_cookies, risk_hits, cap_rounds, sign_fails
         old_phone = phone
         if old_phone:
-            if reason_status != "banned" and not (reason_status == "captcha" and acc_obj is not None):
+            if reason_status not in ("banned", "sign_fail") and not (reason_status == "captcha" and acc_obj is not None):
                 if cookies != saved_cookies:
                     _persist_account(pool, old_phone, acc)
-            pool.put_cookie(old_phone, reason_status, acc_obj)
+            pool.put_cookie(old_phone, reason_status, acc_obj or acc, ip=ip, sign_ver=sign_ver, reason=reason)
             _untrack_lock(cc, old_phone)
             phone = ""
         for _ in range(5):
@@ -470,8 +470,9 @@ def _collect(shop_id, acc, cc, stop):
             if res.get("6"):
                 risk_hits += 1
                 if risk_hits >= RISK_CIRCUIT_MAX:
-                    logger.warning(f"账号 {phone} 店铺 {shop_id} 短周期触发风控 {risk_hits} 次，熔断休眠并换号")
-                    if not _swap_account("sign_fail"):
+                    used_ip = proxy_tag.replace(" ip=", "").strip()
+                    logger.warning(f"账号 {phone} 店铺 {shop_id} 短周期触发风控 {risk_hits} 次，踢出账号池并换号")
+                    if not _swap_account("sign_fail", acc, ip=used_ip, reason=f"risk_hits={risk_hits}"):
                         logger.warning(f"无可用 {cc} 账号，店铺 {shop_id} 稍后重采")
                         return "retry"
                     continue
@@ -593,8 +594,9 @@ def _collect(shop_id, acc, cc, stop):
                     f"action={res.get('0')} err_page={res.get('9')}{proxy_tag}"
                 )
                 if sign_fails >= SIGN_FAIL_MAX or risk_hits >= RISK_CIRCUIT_MAX:
-                    logger.warning(f"账号 {phone} 签名/风控异常（sign_fails={sign_fails}, risk_hits={risk_hits}），休眠并换号")
-                    if not _swap_account("sign_fail"):
+                    used_ip = proxy_tag.replace(" ip=", "").strip()
+                    logger.warning(f"账号 {phone} 签名/风控异常（sign_fails={sign_fails}, risk_hits={risk_hits}），踢出账号池并换号")
+                    if not _swap_account("sign_fail", acc, ip=used_ip, reason=f"90309999(sign_fails={sign_fails},risk_hits={risk_hits})"):
                         logger.warning(f"无可用 {cc} 账号，店铺 {shop_id} 稍后重采")
                         return "retry"
                 continue

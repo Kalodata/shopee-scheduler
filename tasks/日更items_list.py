@@ -307,9 +307,10 @@ _no_account_notified = {}
 _no_account_lock = threading.Lock()
 
 
-def acquire_cookie_wait(country_code):
+def acquire_cookie_wait(country_code, stop_event=None):
     cc = country_code.upper()
-    while True:
+    ev = stop_event or _stop_event
+    while not ev.is_set() and not _stop_event.is_set():
         obj = get_available_cookie(cc)
         if obj:
             with _no_account_lock:
@@ -319,13 +320,17 @@ def acquire_cookie_wait(country_code):
                 f"(domain={obj.get('domain')} ip={obj.get('register_ip') or obj.get('proxy_member') or '自定义'})"
             )
             return obj
+        if EXIT_ON_EMPTY and server_redis.llen(queue_key(cc)) == 0 and server_redis.llen(processing_key(cc)) == 0:
+            logger.info(f"[{cc}] 队列与处理中均为空且无可用账号，结束等待并准备退出")
+            return None
         logger.warning(f"[{threading.current_thread().name}] 无可用账号(国家={cc})，等待10秒...")
         with _no_account_lock:
             last = _no_account_notified.get(cc, 0)
             if time.time() - last > 7200:
                 _no_account_notified[cc] = time.time()
                 notify_feishu(f"[日更店铺][{cc}] 无可用账号，采集已暂停等待中，请检查账号池 {account_key(cc)}！")
-        time.sleep(10)
+        ev.wait(10)
+    return None
 
 
 # ====== 可靠队列操作 ======
@@ -336,9 +341,10 @@ def ack_task(cc, shop_id):
 
 
 def nack_task(cc, shop_id):
-    server_redis.lrem(processing_key(cc), 1, shop_id)
+    removed = server_redis.lrem(processing_key(cc), 1, shop_id)
     server_redis.hdel(timeout_key(cc), shop_id)
-    server_redis.rpush(queue_key(cc), shop_id)
+    if removed:
+        server_redis.rpush(queue_key(cc), shop_id)
 
 
 def recover_timeout_tasks(cc):
@@ -509,7 +515,9 @@ class ItemListRunner:
 
     def _process_one(self, shop_id):
         cc = self.countryCode.upper()
-        account_obj = acquire_cookie_wait(cc)
+        account_obj = acquire_cookie_wait(cc, self._stop_event)
+        if not account_obj:
+            return 'retry'
         current_cookie = account_obj["cookies"]
         phone = account_obj.get("phone", "")
         req_proxy_url = _resolve_acc_proxy_url(account_obj)
@@ -535,7 +543,10 @@ class ItemListRunner:
                 if cur_cnt >= ACCOUNT_LIMIT:
                     logger.info(f"[{cc}] 账号 {phone} 已达上限 cnt={cur_cnt}/{ACCOUNT_LIMIT}，冷却并换号")
                     cooldown_cookie(phone, cc)
-                    account_obj = acquire_cookie_wait(cc)
+                    phone = ""
+                    account_obj = acquire_cookie_wait(cc, self._stop_event)
+                    if not account_obj:
+                        return 'retry'
                     current_cookie = account_obj["cookies"]
                     phone = account_obj.get("phone", "")
                     req_proxy_url = _resolve_acc_proxy_url(account_obj)
@@ -570,7 +581,10 @@ class ItemListRunner:
                             err_swaps += 1
                             logger.warning(f"[{cc}] 账号 {phone} 连续{consecutive_errors}次异常，释放并换号继续")
                             release_cookie(phone, cc)
-                            account_obj = acquire_cookie_wait(cc)
+                            phone = ""
+                            account_obj = acquire_cookie_wait(cc, self._stop_event)
+                            if not account_obj:
+                                return 'retry'
                             current_cookie = account_obj["cookies"]
                             phone = account_obj.get("phone", "")
                             req_proxy_url = _resolve_acc_proxy_url(account_obj)
@@ -592,7 +606,10 @@ class ItemListRunner:
                             err_swaps += 1
                             logger.warning(f"[{cc}] 账号 {phone} 连续{empty_errors}次返回空/非dict，释放并换号继续")
                             release_cookie(phone, cc)
-                            account_obj = acquire_cookie_wait(cc)
+                            phone = ""
+                            account_obj = acquire_cookie_wait(cc, self._stop_event)
+                            if not account_obj:
+                                return 'retry'
                             current_cookie = account_obj["cookies"]
                             phone = account_obj.get("phone", "")
                             req_proxy_url = _resolve_acc_proxy_url(account_obj)
@@ -656,7 +673,10 @@ class ItemListRunner:
 
                     mark_captcha(phone, account_obj, cc)
                     logger.warning(f"[{cc}] 账号 {phone} 验证码 {CAPTCHA_RETRY} 次都未通过 cnt={get_cookie_count(phone, cc)}/{ACCOUNT_LIMIT}，换号")
-                    account_obj = acquire_cookie_wait(cc)
+                    phone = ""
+                    account_obj = acquire_cookie_wait(cc, self._stop_event)
+                    if not account_obj:
+                        return 'retry'
                     current_cookie = account_obj["cookies"]
                     phone = account_obj.get("phone", "")
                     req_proxy_url = _resolve_acc_proxy_url(account_obj)
@@ -666,7 +686,10 @@ class ItemListRunner:
                 if is_banned:
                     logger.error(f"[{cc}] 账号 {phone} 被封! {rate_tag} decoded={decoded1} {brief_resp(res_items)}")
                     ban_cookie(phone, account_obj, cc)
-                    account_obj = acquire_cookie_wait(cc)
+                    phone = ""
+                    account_obj = acquire_cookie_wait(cc, self._stop_event)
+                    if not account_obj:
+                        return 'retry'
                     current_cookie = account_obj["cookies"]
                     phone = account_obj.get("phone", "")
                     req_proxy_url = _resolve_acc_proxy_url(account_obj)
@@ -680,7 +703,10 @@ class ItemListRunner:
                         self._error_times.append(time.time())
                     if sign_fail_count >= 5:
                         sleep_cookie(phone, cc)
-                        account_obj = acquire_cookie_wait(cc)
+                        phone = ""
+                        account_obj = acquire_cookie_wait(cc, self._stop_event)
+                        if not account_obj:
+                            return 'retry'
                         current_cookie = account_obj["cookies"]
                         phone = account_obj.get("phone", "")
                         req_proxy_url = _resolve_acc_proxy_url(account_obj)
@@ -761,8 +787,9 @@ class ItemListRunner:
                     time.sleep(random.uniform(0.3, 0.8))
 
         finally:
-            release_cookie(phone, cc)
-            logger.debug(f"[{cc}][释放账号] {shop_id} {phone} cnt={get_cookie_count(phone, cc)}/{ACCOUNT_LIMIT} pages={page_count} collected={total_collected}")
+            if phone:
+                release_cookie(phone, cc)
+                logger.debug(f"[{cc}][释放账号] {shop_id} {phone} cnt={get_cookie_count(phone, cc)}/{ACCOUNT_LIMIT} pages={page_count} collected={total_collected}")
 
         if upload_failed:
             logger.warning(f"店铺 {shop_id} S3上传失败，放回队列重试")

@@ -265,7 +265,7 @@ class AccountPool:
             )
         return obj
 
-    def put_cookie(self, phone, status, account_obj=None):
+    def put_cookie(self, phone, status, account_obj=None, ip="", sign_ver="", reason="", collected_cnt=None):
         """
         归还账号并报告状态。
         status: "ok" / "captcha" / "banned" / "sign_fail" / "limit"
@@ -290,9 +290,32 @@ class AccountPool:
             logger.error(f"{self._tag} 账号 {phone} 已被封禁")
 
         elif status == "sign_fail":
-            rds.set(f"{self.sleep_prefix}{phone}", 1, ex=SLEEP_SEC)
-            rds.srem(self.lock_key, phone)
-            logger.warning(f"{self._tag} 账号 {phone} 签名失败，休眠 {SLEEP_SEC // 3600} 小时")
+            cnt = collected_cnt if collected_cnt is not None else self.get_count(phone)
+            used_ip = (
+                (ip or "").strip()
+                or (account_obj or {}).get("proxy_member")
+                or (account_obj or {}).get("register_ip")
+                or (account_obj or {}).get("proxy_url")
+                or "-"
+            )
+            ver = (
+                (sign_ver or "").strip()
+                or (account_obj or {}).get("sign_version")
+                or (account_obj or {}).get("sap_version")
+                or "apihub-remote"
+            )
+            if self.pool_name.startswith("rcmd"):
+                rds.hdel(self.account_key, phone)
+                rds.delete(f"{self.sleep_prefix}{phone}")
+                rds.srem(self.lock_key, phone)
+                logger.warning(
+                    f"{self._tag} 账号 {phone} 已从账号池踢出 | 原因={reason or 'sign_fail'} | "
+                    f"ip={used_ip} | 签名版本={ver} | 采集次数={cnt}/{self.LIMIT}"
+                )
+            else:
+                rds.set(f"{self.sleep_prefix}{phone}", 1, ex=SLEEP_SEC)
+                rds.srem(self.lock_key, phone)
+                logger.warning(f"{self._tag} 账号 {phone} 签名失败，休眠 {SLEEP_SEC // 3600} 小时")
 
         elif status == "limit":
             rds.srem(self.lock_key, phone)
@@ -323,8 +346,8 @@ def get_cookie(country_code=None):
 def try_get_cookie(country_code=None):
     return _default.try_get_cookie(country_code)
 
-def put_cookie(phone, status, account_obj=None):
-    return _default.put_cookie(phone, status, account_obj)
+def put_cookie(phone, status, account_obj=None, ip="", sign_ver="", reason="", collected_cnt=None):
+    return _default.put_cookie(phone, status, account_obj, ip=ip, sign_ver=sign_ver, reason=reason, collected_cnt=collected_cnt)
 
 def incr_count(phone):
     return _default.incr_count(phone)
