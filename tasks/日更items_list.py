@@ -17,12 +17,12 @@ from requests.adapters import HTTPAdapter
 from retry import retry
 import redis
 
-_VERIFY_ROOT = Path(__file__).resolve().parents[3]
+_VERIFY_ROOT = Path(__file__).resolve().parents[1]
 if str(_VERIFY_ROOT) not in sys.path:
     sys.path.insert(0, str(_VERIFY_ROOT))
 from main import solve_captcha
 
-_CUR_DIR = str(Path(__file__).resolve().parent)
+_CUR_DIR = str(Path(__file__).resolve().parent / "web" / "item_list")
 if _CUR_DIR not in sys.path:
     sys.path.insert(0, _CUR_DIR)
 from _log_helper import (
