@@ -1,10 +1,10 @@
+import atexit
 import base64
 import json
 import os
 import random
 import signal
 import sys
-import atexit
 import threading
 import time
 import traceback
@@ -13,12 +13,28 @@ from pathlib import Path
 import httpx
 import requests
 from loguru import logger
+from requests.adapters import HTTPAdapter
 from retry import retry
 import redis
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+_VERIFY_ROOT = Path(__file__).resolve().parents[3]
+if str(_VERIFY_ROOT) not in sys.path:
+    sys.path.insert(0, str(_VERIFY_ROOT))
 from main import solve_captcha
-from captcha.miss_monitor import captcha_miss_scope
+
+_CUR_DIR = str(Path(__file__).resolve().parent)
+if _CUR_DIR not in sys.path:
+    sys.path.insert(0, _CUR_DIR)
+from _log_helper import (
+    AcctRateTracker,
+    brief_resp,
+    decode_field1_reason,
+    format_rate_tag,
+    init_file_logger,
+)
+
+init_file_logger("KALOCLIP", Path(__file__).resolve().parent)
+_RATE_TRACKER = AcctRateTracker()
 
 # ====== 国家-域名映射 ======
 DOMAIN_TO_COUNTRY = {
@@ -42,16 +58,22 @@ REMOTE_PASSWORD = "r-bp16m1jqrpnx9i4rl9:r)7iqj0XuM)3&FaXv3t^"
 server_redis = redis.Redis(host=REMOTE_HOST, port=REMOTE_PORT, db=REMOTE_DB, password=REMOTE_PASSWORD,
                            decode_responses=True)
 
-# ====== 账号池 ======
-ACCOUNT_KEY = "shopee:available_cookies_items_list"
+# ====== 账号池（按国家分池 + 一号一绑定IP模式）======
+# 注册落库写入：shopee:daily_cookies:{CC}（与 shopee:proxy:userid_bind:{CC} 联动）
+def account_key(cc): return f"shopee:daily_cookies:{cc.upper()}"
+def lock_key(cc): return f"shopee:daily_lock:{cc.upper()}"
+def count_key(cc, phone): return f"shopee:daily_count:{cc.upper()}:{phone}"
+def sleep_key(cc, phone): return f"shopee:daily_sleep:{cc.upper()}:{phone}"
+def banned_key(cc): return f"shopee:daily_banned:{cc.upper()}"
+def bind_hash_key(cc): return f"shopee:proxy:userid_bind:{cc.upper()}"
+
+
 BAND_ACCOUNT_KEY = "shopee:available_cookies_band"
-ACCOUNT_LOCK_KEY = "shopee:available_cookies_locked"
-ACCOUNT_COUNT_PREFIX = "shopee:cookie_count:"
-ACCOUNT_SLEEP_PREFIX = "shopee:cookie_sleep:"
-ACCOUNT_BANNED_KEY = "shopee:banned_list"
-ACCOUNT_LIMIT = 200
+ACCOUNT_LIMIT = 800
 ACCOUNT_COOL_SECONDS = 3600
 ACCOUNT_SLEEP_SECONDS = 5 * 3600
+USE_PROXY = os.environ.get("USE_PROXY", "1") == "1"  # True=服务端使用账号注册/绑定IP代理（use_proxy=true）
+ONLY_BOUND_IP_ACCOUNTS = os.environ.get("ONLY_BOUND_IP", "1") == "1"  # True=仅启动使用已绑定IP的账号
 
 # ====== 验证码 ======
 CAPTCHA_RETRY = 3
@@ -114,10 +136,93 @@ def record_s3_failure():
             notify_feishu(f"[日更店铺] S3上传异常：{S3_FAIL_WINDOW}秒内失败达到{S3_FAIL_THRESHOLD}次，请检查！")
 
 
-# ====== 账号池操作 ======
+# ====== 账号池操作（绑定 IP 校验与按国家隔离） ======
 
-def get_available_cookie(country_code=None):
-    data = server_redis.hgetall(ACCOUNT_KEY)
+_thread_local = threading.local()
+
+
+def _get_session() -> requests.Session:
+    """每线程复用 HTTP Keep-Alive 连接池，关闭 trust_env 绕开本地代理直连线上 ALB。"""
+    sess = getattr(_thread_local, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.trust_env = False
+        adapter = HTTPAdapter(pool_connections=16, pool_maxsize=16)
+        sess.mount("http://", adapter)
+        sess.mount("https://", adapter)
+        _thread_local.session = sess
+    return sess
+
+
+def _is_account_bound(acc: dict, cc: str, bind_map: dict[str, str] | None = None) -> tuple[bool, str]:
+    """检查账号是否已绑定注册/固定 IP，返回 (is_bound, bound_desc)。"""
+    cookies = acc.get("cookies") or {}
+    uid = str(cookies.get("userid") or cookies.get("SPC_U") or acc.get("phone") or "").strip()
+    member = (acc.get("proxy_member") or "").strip()
+    if not member and uid:
+        member = (
+            bind_map.get(uid, "") if bind_map is not None
+            else (server_redis.hget(bind_hash_key(cc), uid) or "")
+        ).strip()
+    if member:
+        return True, member
+    proxy_url = (acc.get("proxy_url") or "").strip()
+    if proxy_url:
+        return True, proxy_url.split("@")[-1]
+    return False, ""
+
+
+def _resolve_acc_proxy_url(acc: dict) -> str:
+    """若账号仅含自定义代理且未绑定池成员，透传 proxy_url；已绑池成员则交由服务端读取 userid_bind。"""
+    if (acc.get("proxy_member") or "").strip():
+        return ""
+    return (acc.get("proxy_url") or "").strip()
+
+
+def _proxy_with_session(acc: dict | None = None) -> str:
+    """过验证码时优先复用账号绑定同出口 proxy_url，未配置则走直连。"""
+    return ((acc or {}).get("proxy_url") or "").strip()
+
+
+def prepare_bound_accounts(cc: str) -> None:
+    """启动时检查账号池：开启 ONLY_BOUND_IP_ACCOUNTS 时屏蔽未绑定 IP 账号，确保仅以绑定 IP 账号启动。"""
+    cc = cc.upper()
+    raw_map = server_redis.hgetall(account_key(cc))
+    bind_map = server_redis.hgetall(bind_hash_key(cc))
+    bound_cnt = 0
+    unbound_phones = []
+    unverified_phones = []
+    for phone, val in raw_map.items():
+        try:
+            obj = json.loads(val)
+        except Exception:
+            continue
+        obj.setdefault("phone", phone)
+        ok, _ = _is_account_bound(obj, cc, bind_map)
+        if ok:
+            if obj.get("verifyed", True) is False:
+                unverified_phones.append(phone)
+            else:
+                bound_cnt += 1
+        else:
+            unbound_phones.append(phone)
+            if ONLY_BOUND_IP_ACCOUNTS:
+                server_redis.set(sleep_key(cc, phone), 1, ex=3600)
+    extra = []
+    if unbound_phones:
+        extra.append(f"已屏蔽未绑定 {len(unbound_phones)} 个: {unbound_phones[:5]}")
+    if unverified_phones:
+        extra.append(f"待过码(verifyed=False) {len(unverified_phones)} 个: {unverified_phones[:5]}")
+    logger.info(
+        f"[{cc}] 日更绑定IP账号就绪({account_key(cc)}): {bound_cnt}/{len(raw_map)} 个"
+        + (f"（{'；'.join(extra)}）" if extra else "")
+    )
+
+
+def get_available_cookie(country_code):
+    cc = country_code.upper()
+    data = server_redis.hgetall(account_key(cc))
+    bind_map = server_redis.hgetall(bind_hash_key(cc)) if ONLY_BOUND_IP_ACCOUNTS else None
     candidates = []
     for hash_key, value in data.items():
         try:
@@ -129,14 +234,15 @@ def get_available_cookie(country_code=None):
         phone = obj["phone"]
         if not obj.get("cookies") or obj.get("verifyed", True) is False:
             continue
-        if country_code and DOMAIN_TO_COUNTRY.get(obj.get("domain", "")) != country_code:
+        domain = obj.get("domain", "")
+        if domain and DOMAIN_TO_COUNTRY.get(domain) not in (None, cc):
             continue
-        count_key = f"{ACCOUNT_COUNT_PREFIX}{phone}"
-        count = server_redis.get(count_key)
-        if count and int(count) >= ACCOUNT_LIMIT:
+        if ONLY_BOUND_IP_ACCOUNTS and not _is_account_bound(obj, cc, bind_map)[0]:
             continue
-        sleep_key = f"{ACCOUNT_SLEEP_PREFIX}{phone}"
-        if server_redis.exists(sleep_key):
+        cnt = server_redis.get(count_key(cc, phone))
+        if cnt and int(cnt) >= ACCOUNT_LIMIT:
+            continue
+        if server_redis.exists(sleep_key(cc, phone)):
             continue
         candidates.append(obj)
 
@@ -144,78 +250,81 @@ def get_available_cookie(country_code=None):
         return None
 
     random.shuffle(candidates)
+    lk = lock_key(cc)
     for obj in candidates:
         phone = obj["phone"]
-        added = server_redis.sadd(ACCOUNT_LOCK_KEY, phone)
-        if added:
+        if server_redis.sadd(lk, phone):
             return obj
 
     return None
 
 
-def release_cookie(phone):
-    server_redis.srem(ACCOUNT_LOCK_KEY, phone)
+def release_cookie(phone, cc):
+    server_redis.srem(lock_key(cc), phone)
 
 
-def cooldown_cookie(phone):
-    server_redis.srem(ACCOUNT_LOCK_KEY, phone)
-    ttl = server_redis.ttl(f"{ACCOUNT_COUNT_PREFIX}{phone}")
-    logger.warning(f"账号 {phone} 达到{ACCOUNT_LIMIT}次上限，剩余冷却 {ttl} 秒")
+def cooldown_cookie(phone, cc):
+    server_redis.srem(lock_key(cc), phone)
+    ttl = server_redis.ttl(count_key(cc, phone))
+    logger.warning(f"[{cc}] 账号 {phone} 达到{ACCOUNT_LIMIT}次上限，剩余冷却 {ttl} 秒")
 
 
-def sleep_cookie(phone):
-    sleep_key = f"{ACCOUNT_SLEEP_PREFIX}{phone}"
-    server_redis.set(sleep_key, 1, ex=ACCOUNT_SLEEP_SECONDS)
-    server_redis.srem(ACCOUNT_LOCK_KEY, phone)
-    logger.warning(f"账号 {phone} 连续签名失败，休眠 {ACCOUNT_SLEEP_SECONDS // 3600} 小时")
+def sleep_cookie(phone, cc):
+    server_redis.set(sleep_key(cc, phone), 1, ex=ACCOUNT_SLEEP_SECONDS)
+    server_redis.srem(lock_key(cc), phone)
+    logger.warning(f"[{cc}] 账号 {phone} 连续签名失败，休眠 {ACCOUNT_SLEEP_SECONDS // 3600} 小时")
 
 
-def incr_cookie_count(phone):
-    count_key = f"{ACCOUNT_COUNT_PREFIX}{phone}"
-    count = server_redis.incr(count_key)
+def incr_cookie_count(phone, cc):
+    ck = count_key(cc, phone)
+    count = server_redis.incr(ck)
     if count == 1:
-        server_redis.expire(count_key, ACCOUNT_COOL_SECONDS)
+        server_redis.expire(ck, ACCOUNT_COOL_SECONDS)
     return count
 
 
-def get_cookie_count(phone):
-    val = server_redis.get(f"{ACCOUNT_COUNT_PREFIX}{phone}")
+def get_cookie_count(phone, cc):
+    val = server_redis.get(count_key(cc, phone))
     return int(val) if val else 0
 
 
-def ban_cookie(phone, account_obj):
-    server_redis.sadd(ACCOUNT_BANNED_KEY, phone)
-    server_redis.hdel(ACCOUNT_KEY, phone)
+def ban_cookie(phone, account_obj, cc):
+    server_redis.sadd(banned_key(cc), phone)
+    server_redis.hdel(account_key(cc), phone)
     server_redis.hset(BAND_ACCOUNT_KEY, phone, json.dumps(account_obj, ensure_ascii=False))
-    server_redis.srem(ACCOUNT_LOCK_KEY, phone)
-    logger.error(f"账号 {phone} 已被封禁，移入封号列表")
+    server_redis.srem(lock_key(cc), phone)
+    logger.error(f"[{cc}] 账号 {phone} 已被封禁，移入封号列表")
 
 
-def mark_captcha(phone, account_obj):
+def mark_captcha(phone, account_obj, cc):
     account_obj['verifyed'] = False
-    server_redis.hset(ACCOUNT_KEY, phone, json.dumps(account_obj, ensure_ascii=False))
-    server_redis.srem(ACCOUNT_LOCK_KEY, phone)
-    logger.warning(f"账号 {phone} 触发验证码，标记verifyed=False")
+    server_redis.hset(account_key(cc), phone, json.dumps(account_obj, ensure_ascii=False))
+    server_redis.srem(lock_key(cc), phone)
+    logger.warning(f"[{cc}] 账号 {phone} 触发验证码，标记verifyed=False")
 
 
 _no_account_notified = {}
 _no_account_lock = threading.Lock()
 
 
-def acquire_cookie_wait(country_code=None):
+def acquire_cookie_wait(country_code):
+    cc = country_code.upper()
     while True:
-        obj = get_available_cookie(country_code)
+        obj = get_available_cookie(cc)
         if obj:
             with _no_account_lock:
-                _no_account_notified.pop(country_code, None)
-            logger.info(f"[{threading.current_thread().name}] 获取到账号: {obj.get('phone')} (domain: {obj.get('domain')})")
+                _no_account_notified.pop(cc, None)
+            logger.info(
+                f"[{threading.current_thread().name}] 获取到账号: {obj.get('phone')} "
+                f"(domain={obj.get('domain')} ip={obj.get('register_ip') or obj.get('proxy_member') or '自定义'})"
+            )
             return obj
-        logger.warning(f"[{threading.current_thread().name}] 无可用账号(国家={country_code})，等待10秒...")
+        logger.warning(f"[{threading.current_thread().name}] 无可用账号(国家={cc})，等待10秒...")
         with _no_account_lock:
-            last = _no_account_notified.get(country_code, 0)
+            last = _no_account_notified.get(cc, 0)
             if time.time() - last > 7200:
-                _no_account_notified[country_code] = time.time()
-                notify_feishu(f"[日更店铺][{country_code or '全部'}] 无可用账号，采集已暂停等待中，请检查账号池！")
+                _no_account_notified[cc] = time.time()
+                notify_feishu(f"[日更店铺][{cc}] 无可用账号，采集已暂停等待中，请检查账号池 {account_key(cc)}！")
         time.sleep(10)
 
 
@@ -286,7 +395,7 @@ def get_shop_info(country,shop_id):
         "country": country.upper(),
         "shop_id": shop_id
     }
-    response = requests.get(url, headers=headers, params=params)
+    response = _get_session().get(url, headers=headers, params=params, timeout=15)
     if response.status_code == 200:
         return response.json()
 
@@ -307,7 +416,7 @@ def post_2_s3(countryCode, payload,source):
         "country": countryCode,
         "source": source
     }
-    response = requests.post(url, headers=headers, params=params, json=payload, timeout=10)
+    response = _get_session().post(url, headers=headers, params=params, json=payload, timeout=10)
     response.raise_for_status()
     return True
 
@@ -346,12 +455,21 @@ def get_env_config():
 # ====== 请求 items/list（线上接口签名） ======
 
 @retry(tries=2, delay=1)
-def fetch_items_list(countryCode, shop_id, offset, cookies):
-    """调用线上 items_list 接口（服务端签名），返回上游 Shopee 原始响应。"""
+def fetch_items_list(countryCode, shop_id, offset, cookies, proxy_url=""):
+    """调用线上 items_list 接口（服务端签名 + 注册/绑定IP代理），返回上游 Shopee 原始响应。"""
     API_BASE = "http://alb-bmwkygzx5ev2q4763j.ap-southeast-3.alb.aliyuncsslbintl.com/api/v1/shopee/web/seller"
-    resp = requests.post(
+    params = {
+        "shop_id": shop_id,
+        "offset": offset,
+        "country": countryCode,
+        "upload_s3": False,
+        "use_proxy": "true" if USE_PROXY else "false",
+    }
+    if USE_PROXY and proxy_url:
+        params["proxy_url"] = proxy_url
+    resp = _get_session().post(
         f"{API_BASE}/items_list",
-        params={"shop_id": shop_id, "offset": offset, "country": countryCode, "upload_s3": False},
+        params=params,
         headers={"Authorization": "Bearer shopee&10086", "Content-Type": "application/json"},
         json=cookies,
         timeout=45,
@@ -360,7 +478,11 @@ def fetch_items_list(countryCode, shop_id, offset, cookies):
     body = resp.json()
     if body.get("code") != 200:
         raise RuntimeError(f"接口业务失败 code={body.get('code')}: {body.get('message')}")
-    return (body.get("data") or {}).get("response", {})
+    data = body.get("data") or {}
+    updated_cookies = data.get("updated_cookies") or {}
+    if updated_cookies and isinstance(cookies, dict):
+        cookies.update(updated_cookies)
+    return data.get("response", {})
 
 
 # ====== 业务主类 ======
@@ -386,12 +508,15 @@ class ItemListRunner:
         return item
 
     def _process_one(self, shop_id):
-        account_obj = acquire_cookie_wait(self.countryCode)
+        cc = self.countryCode.upper()
+        account_obj = acquire_cookie_wait(cc)
         current_cookie = account_obj["cookies"]
         phone = account_obj.get("phone", "")
+        req_proxy_url = _resolve_acc_proxy_url(account_obj)
 
         consecutive_errors = 0
         empty_errors = 0
+        err_swaps = 0
         sign_fail_count = 0
         offset = 0
         total_collected = 0
@@ -400,16 +525,20 @@ class ItemListRunner:
         max_offset_reached = False
         page_count = 0
         max_pages = 50000
+        stalled_pages = 0
         upload_failed = False
+        rate_tag = ""
 
         try:
             while not max_offset_reached and page_count < max_pages and not self._stop_event.is_set():
-                if get_cookie_count(phone) >= ACCOUNT_LIMIT:
-                    logger.info(f"账号 {phone} 已达{ACCOUNT_LIMIT}次，冷却并换号")
-                    cooldown_cookie(phone)
-                    account_obj = acquire_cookie_wait(self.countryCode)
+                cur_cnt = get_cookie_count(phone, cc)
+                if cur_cnt >= ACCOUNT_LIMIT:
+                    logger.info(f"[{cc}] 账号 {phone} 已达上限 cnt={cur_cnt}/{ACCOUNT_LIMIT}，冷却并换号")
+                    cooldown_cookie(phone, cc)
+                    account_obj = acquire_cookie_wait(cc)
                     current_cookie = account_obj["cookies"]
                     phone = account_obj.get("phone", "")
+                    req_proxy_url = _resolve_acc_proxy_url(account_obj)
                     continue
 
                 with self._error_lock:
@@ -422,89 +551,102 @@ class ItemListRunner:
                         break
 
                 try:
-                    incr_cookie_count(phone)
-                    res_items = fetch_items_list(self.countryCode, shop_id, offset, current_cookie)
+                    gap_s = _RATE_TRACKER.tick(cc, phone)
+                    used_cnt = incr_cookie_count(phone, cc)
+                    t_req = time.monotonic()
+                    res_items = fetch_items_list(cc, shop_id, offset, current_cookie, proxy_url=req_proxy_url)
+                    cost_ms = int((time.monotonic() - t_req) * 1000)
+                    rate_tag = format_rate_tag(used_cnt, ACCOUNT_LIMIT, gap_s, cost_ms)
                     consecutive_errors = 0
                 except Exception as e:
-                    logger.error(f"请求异常: {traceback.format_exc()}")
+                    err_text = str(e)
+                    logger.error(f"[{cc}] 账号 {phone} 请求异常 cnt={get_cookie_count(phone, cc)}/{ACCOUNT_LIMIT}: {err_text}")
+                    if "timed out" in err_text.lower():
+                        logger.warning(f"[{cc}] 店铺 {shop_id} 请求超时，释放账号 {phone} 并将店铺放回队列")
+                        return 'retry'
                     consecutive_errors += 1
-                    if consecutive_errors >= 5:
-                        logger.error(f"连续{consecutive_errors}次异常，放回队列")
-                        notify_feishu(f"[日更店铺] 纯算items/list连续异常{consecutive_errors}次，请检查！")
+                    if consecutive_errors >= 3:
+                        if err_swaps < 1:
+                            err_swaps += 1
+                            logger.warning(f"[{cc}] 账号 {phone} 连续{consecutive_errors}次异常，释放并换号继续")
+                            release_cookie(phone, cc)
+                            account_obj = acquire_cookie_wait(cc)
+                            current_cookie = account_obj["cookies"]
+                            phone = account_obj.get("phone", "")
+                            req_proxy_url = _resolve_acc_proxy_url(account_obj)
+                            consecutive_errors = 0
+                            empty_errors = 0
+                            sign_fail_count = 0
+                            continue
+                        logger.error(f"连续{consecutive_errors}次异常且已换号，放回队列")
+                        # notify_feishu(f"[日更店铺] 纯算items/list连续异常{consecutive_errors}次，请检查！")
                         return 'retry'
                     time.sleep(2)
                     continue
 
                 if not res_items or not isinstance(res_items, dict):
                     empty_errors += 1
-                    logger.warning(f"返回数据格式异常 [{empty_errors}/3]: {res_items}")
+                    logger.warning(f"[{cc}] 账号 {phone} 返回数据格式异常 [{empty_errors}/3] {rate_tag}: {str(res_items)[:200]}")
                     if empty_errors >= 3:
+                        if err_swaps < 1:
+                            err_swaps += 1
+                            logger.warning(f"[{cc}] 账号 {phone} 连续{empty_errors}次返回空/非dict，释放并换号继续")
+                            release_cookie(phone, cc)
+                            account_obj = acquire_cookie_wait(cc)
+                            current_cookie = account_obj["cookies"]
+                            phone = account_obj.get("phone", "")
+                            req_proxy_url = _resolve_acc_proxy_url(account_obj)
+                            consecutive_errors = 0
+                            empty_errors = 0
+                            sign_fail_count = 0
+                            continue
                         return 'retry'
                     time.sleep(2)
                     continue
                 empty_errors = 0
 
                 if res_items.get('6'):
-                    new_ac_cert_d = res_items.get('6').get('0', '')
-                    if new_ac_cert_d:
-                        account_obj['cookies']['AC_CERT_D'] = new_ac_cert_d
-                        current_cookie = account_obj['cookies']
-
-                    captcha_domain = CAPTCHA_DOMAIN.get(self.countryCode, "shopee.co.id")
+                    # res_items['6']['0'] 是 anti_bot_tracking_id，仅用于拼验证码 URL，不能覆盖 cookies['AC_CERT_D']
+                    tracking_id = (res_items.get('6') or {}).get('0', '')
+                    captcha_domain = CAPTCHA_DOMAIN.get(cc, "shopee.co.id")
                     solved = False
 
                     for cap_i in range(CAPTCHA_RETRY):
-                        ac_d = account_obj['cookies'].get('AC_CERT_D', '')
-                        if not ac_d:
+                        if not tracking_id:
                             break
-                        cap_url = _build_captcha_url(ac_d, captcha_domain)
-                        logger.info(f"账号 {phone} 触发验证码，尝试解题 [{cap_i+1}/{CAPTCHA_RETRY}]")
-                        with captcha_miss_scope(
-                            self.countryCode,
-                            phone=phone,
-                            target=f"shop={shop_id}",
-                            source=Path(__file__).name,
-                            notify_fn=notify_feishu,
-                        ):
-                            cap_result = solve_captcha(cap_url, proxy="", cookies=current_cookie, max_retry=5)
+                        cap_url = _build_captcha_url(tracking_id, captcha_domain)
+                        cap_proxy = _proxy_with_session(account_obj)
+                        cap_tag = cap_proxy.split("@")[-1] if "@" in cap_proxy else (cap_proxy or "direct")
+                        logger.info(f"[{cc}] 账号 {phone} 触发验证码（代理={cap_tag} {rate_tag} {brief_resp(res_items)}），尝试解题 [{cap_i+1}/{CAPTCHA_RETRY}]")
+                        try:
+                            cap_result = solve_captcha(cap_url, proxy=cap_proxy, cookies=current_cookie, max_retry=5)
+                        except Exception as e:
+                            logger.warning(f"[{cc}] 账号 {phone} 验证码解题异常 [{cap_i+1}/{CAPTCHA_RETRY}]: {e}")
+                            cap_result = None
 
                         if isinstance(cap_result, str):
                             account_obj['cookies']['AC_CERT_D'] = cap_result
                             current_cookie = account_obj['cookies']
-                            server_redis.hset(ACCOUNT_KEY, phone, json.dumps(account_obj, ensure_ascii=False))
-                            logger.success(f"账号 {phone} 验证码通过，AC_CERT_D已更新，继续采集")
+                            server_redis.hset(account_key(cc), phone, json.dumps(account_obj, ensure_ascii=False))
+                            logger.success(f"[{cc}] 账号 {phone} 验证码通过，AC_CERT_D已更新，继续采集")
                             solved = True
                             break
 
                         if isinstance(cap_result, int):
-                            logger.warning(f"账号 {phone} 验证码类型 type={cap_result}，非type5/10，重新请求刷新 [{cap_i+1}/{CAPTCHA_RETRY}]")
-                            try:
-                                incr_cookie_count(phone)
-                                res2 = fetch_items_list(self.countryCode, shop_id, offset, current_cookie)
-                            except Exception:
-                                continue
-                            if isinstance(res2, dict) and res2.get('6'):
-                                new_ac2 = res2['6'].get('0', '')
-                                if new_ac2:
-                                    account_obj['cookies']['AC_CERT_D'] = new_ac2
-                                    current_cookie = account_obj['cookies']
-                            else:
-                                solved = True
-                                break
-                            continue
+                            logger.warning(f"[{cc}] 账号 {phone} 验证码类型 type={cap_result}，非type5/10，重新请求刷新 [{cap_i+1}/{CAPTCHA_RETRY}]")
+                        else:
+                            logger.warning(f"[{cc}] 账号 {phone} 验证码解题失败，重新请求刷新 [{cap_i+1}/{CAPTCHA_RETRY}]")
 
-                        logger.warning(f"账号 {phone} 验证码解题失败，重新请求刷新 [{cap_i+1}/{CAPTCHA_RETRY}]")
                         try:
-                            incr_cookie_count(phone)
-                            res2 = fetch_items_list(self.countryCode, shop_id, offset, current_cookie)
+                            incr_cookie_count(phone, cc)
+                            res2 = fetch_items_list(cc, shop_id, offset, current_cookie, proxy_url=req_proxy_url)
                         except Exception:
                             continue
                         if isinstance(res2, dict) and res2.get('6'):
-                            new_ac2 = res2['6'].get('0', '')
-                            if new_ac2:
-                                account_obj['cookies']['AC_CERT_D'] = new_ac2
-                                current_cookie = account_obj['cookies']
-                        else:
+                            new_tid = (res2.get('6') or {}).get('0', '')
+                            if new_tid:
+                                tracking_id = new_tid
+                        elif isinstance(res2, dict) and res2:
                             solved = True
                             break
                         continue
@@ -512,62 +654,42 @@ class ItemListRunner:
                     if solved:
                         continue
 
-                    mark_captcha(phone, account_obj)
-                    logger.warning(f"账号 {phone} 验证码 {CAPTCHA_RETRY} 次都未通过，换号")
-                    account_obj = acquire_cookie_wait(self.countryCode)
+                    mark_captcha(phone, account_obj, cc)
+                    logger.warning(f"[{cc}] 账号 {phone} 验证码 {CAPTCHA_RETRY} 次都未通过 cnt={get_cookie_count(phone, cc)}/{ACCOUNT_LIMIT}，换号")
+                    account_obj = acquire_cookie_wait(cc)
                     current_cookie = account_obj["cookies"]
                     phone = account_obj.get("phone", "")
+                    req_proxy_url = _resolve_acc_proxy_url(account_obj)
                     continue
 
-                encoded_data = res_items.get('1')
-                if encoded_data:
-                    decoded = None
-                    try:
-                        decoded = base64.b64decode(encoded_data).decode('utf-8')
-                    except base64.binascii.Error:
-                        try:
-                            padding_needed = len(encoded_data) % 4
-                            if padding_needed:
-                                encoded_data_padded = encoded_data + '=' * (4 - padding_needed)
-                            else:
-                                encoded_data_padded = encoded_data
-                            decoded = base64.b64decode(encoded_data_padded).decode('utf-8')
-                        except Exception as e:
-                            logger.debug(f"base64解码失败: {e}")
-                    except Exception as e:
-                        logger.debug(f"base64解码异常: {e}")
-
-                    if decoded:
-                        try:
-                            decoded_json = json.loads(decoded)
-                            if decoded_json.get('7') == 'msg_ac_error_unknown_issue_1':
-                                logger.error(f"账号 {phone} 被封!-->{res_items}")
-                                ban_cookie(phone, account_obj)
-                                account_obj = acquire_cookie_wait(self.countryCode)
-                                current_cookie = account_obj["cookies"]
-                                phone = account_obj.get("phone", "")
-                                continue
-                        except json.JSONDecodeError:
-                            pass
-                        except Exception:
-                            pass
+                is_banned, decoded1 = decode_field1_reason(res_items)
+                if is_banned:
+                    logger.error(f"[{cc}] 账号 {phone} 被封! {rate_tag} decoded={decoded1} {brief_resp(res_items)}")
+                    ban_cookie(phone, account_obj, cc)
+                    account_obj = acquire_cookie_wait(cc)
+                    current_cookie = account_obj["cookies"]
+                    phone = account_obj.get("phone", "")
+                    req_proxy_url = _resolve_acc_proxy_url(account_obj)
+                    continue
 
                 if "90309999" in str(res_items):
                     sign_fail_count += 1
-                    logger.warning(f"账号 {phone} 签名被拒(90309999) [{sign_fail_count}/5]: {str(res_items)[:200]}")
+                    extra1 = f" decoded1={decoded1}" if decoded1 else ""
+                    logger.warning(f"[{cc}] 账号 {phone} 签名/风控被拒(90309999) [{sign_fail_count}/5] {rate_tag} {brief_resp(res_items)}{extra1}")
                     with self._error_lock:
                         self._error_times.append(time.time())
                     if sign_fail_count >= 5:
-                        sleep_cookie(phone)
-                        account_obj = acquire_cookie_wait(self.countryCode)
+                        sleep_cookie(phone, cc)
+                        account_obj = acquire_cookie_wait(cc)
                         current_cookie = account_obj["cookies"]
                         phone = account_obj.get("phone", "")
+                        req_proxy_url = _resolve_acc_proxy_url(account_obj)
                         sign_fail_count = 0
                     continue
 
                 if res_items.get('error_code'):
                     if res_items.get('error_code') == "user_is_unauthorizedUser is unauthorized.":
-                        logger.error(f"账号参数过期(user_is_unauthorizedUser)，终止整个程序")
+                        logger.error(f"[{cc}] 账号 {phone} 参数过期(user_is_unauthorizedUser) {rate_tag} {brief_resp(res_items)}")
                         notify_feishu(f"[日更店铺] 账号参数过期，任务终止！error_code=user_is_unauthorizedUser")
                         self._stop_event.set()
                         return 'fatal'
@@ -575,11 +697,12 @@ class ItemListRunner:
                 if res_items.get('error'):
                     error_code = res_items.get('error')
                     error_msg = res_items.get('error_msg', '')
+                    extra1 = f" decoded1={decoded1}" if decoded1 else ""
                     if error_code == 10005 or '401' in str(error_msg):
-                        logger.warning(f"未授权: {res_items}")
+                        logger.warning(f"[{cc}] 账号 {phone} 未授权 {rate_tag} {brief_resp(res_items)}{extra1}")
                         return 'retry'
 
-                    logger.warning(f"请求错误: {res_items}")
+                    logger.warning(f"[{cc}] 账号 {phone} 请求错误 {rate_tag} {brief_resp(res_items)}{extra1}")
                     time.sleep(2)
                     continue
 
@@ -591,9 +714,8 @@ class ItemListRunner:
                 page_count += 1
                 sign_fail_count = 0
 
-                logger.info(f"店铺 {shop_id} - 第{page_count}页, offset: {offset}, "
-                            f"获取 {current_count} 条, 累计 {total_collected} 条, "
-                            f"total: {total}, next_offset: {next_offset}")
+                logger.info(f"[{cc}] 店铺 {shop_id} 账号 {phone} 第{page_count}页 offset={offset} "
+                            f"获取{current_count}条 累计{total_collected}/{total} next={next_offset} {rate_tag}")
 
                 if current_items:
                     post_data = {
@@ -627,12 +749,20 @@ class ItemListRunner:
                     max_offset_reached = True
                     logger.info(f"店铺 {shop_id} 数据已完整采集，共 {total_collected} 条数据")
                     break
+                elif not current_items and next_offset <= offset:
+                    stalled_pages += 1
+                    logger.warning(f"店铺 {shop_id} 返回空页且offset未推进({offset}->{next_offset}) [{stalled_pages}/3]")
+                    if stalled_pages >= 3:
+                        break
+                    time.sleep(1)
                 else:
+                    stalled_pages = 0
                     offset = next_offset
                     time.sleep(random.uniform(0.3, 0.8))
 
         finally:
-            release_cookie(phone)
+            release_cookie(phone, cc)
+            logger.debug(f"[{cc}][释放账号] {shop_id} {phone} cnt={get_cookie_count(phone, cc)}/{ACCOUNT_LIMIT} pages={page_count} collected={total_collected}")
 
         if upload_failed:
             logger.warning(f"店铺 {shop_id} S3上传失败，放回队列重试")
@@ -650,10 +780,16 @@ class ItemListRunner:
         return 'retry'
 
     def run(self):
-        cc = self.countryCode
-        server_redis.delete(ACCOUNT_LOCK_KEY)
-        logger.info(f"[{cc}] 日更店铺采集启动，并发: {self.concurrent}")
+        cc = self.countryCode.upper()
+        if os.getenv("CLEAR_LOCKS", "0") == "1":
+            server_redis.delete(lock_key(cc))
+        logger.info(
+            f"[{cc}] 日更店铺采集启动，并发: {self.concurrent}，"
+            f"USE_PROXY={USE_PROXY}，ONLY_BOUND_IP_ACCOUNTS={ONLY_BOUND_IP_ACCOUNTS}"
+        )
+        logger.info(f"[{cc}]   account_pool: {account_key(cc)} | bind_key: {bind_hash_key(cc)}")
         logger.info(f"[{cc}]   queue: {queue_key(cc)} | processing: {processing_key(cc)}")
+        prepare_bound_accounts(cc)
 
         while not self._stop_event.is_set():
             try:
@@ -766,8 +902,8 @@ def _graceful_shutdown(signum, frame):
     for runner in _all_runners:
         runner._stop_event.set()
         return_all_processing(runner.countryCode)
-    if os.getenv("CLEAR_LOCKS", "0") == "1":
-        server_redis.delete(ACCOUNT_LOCK_KEY)
+        if os.getenv("CLEAR_LOCKS", "0") == "1":
+            server_redis.delete(lock_key(runner.countryCode))
     logger.info("安全退出完成")
 
 
@@ -777,10 +913,9 @@ if __name__ == '__main__':
     signal.signal(signal.SIGINT, _graceful_shutdown)
     signal.signal(signal.SIGTERM, _graceful_shutdown)
     if os.getenv("CLEAR_LOCKS", "0") == "1":
-        atexit.register(lambda: server_redis.delete(ACCOUNT_LOCK_KEY))
+        atexit.register(lambda: [server_redis.delete(lock_key(c)) for c in COUNTRIES])
 
     _conc = int(os.getenv("DAILY_CONCURRENT", "1"))
-
     _done_countries = set()
     _done_lock = threading.Lock()
 
