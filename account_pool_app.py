@@ -107,6 +107,8 @@ class AccountPool:
         self.count_prefix = f"shopee:{pool_name}_count:"
         self.sleep_prefix = f"shopee:{pool_name}_sleep:"
         self.captcha_ts_prefix = f"shopee:{pool_name}_captcha_time:"
+        self.total_count_key = f"shopee:{pool_name}_total_count"
+        self.fail_count_key = f"shopee:{pool_name}_fail_count"
 
         self._tag = f"[{pool_name}]"
 
@@ -224,7 +226,10 @@ class AccountPool:
 
     def _incr(self, phone):
         key = f"{self.count_prefix}{phone}"
-        c = rds.incr(key)
+        pipe = rds.pipeline(transaction=False)
+        pipe.incr(key)
+        pipe.hincrby(self.total_count_key, phone, 1)
+        c, _ = pipe.execute()
         if c == 1:
             rds.expire(key, COOL_SEC)
         return c
@@ -291,6 +296,8 @@ class AccountPool:
 
         elif status == "sign_fail":
             cnt = collected_cnt if collected_cnt is not None else self.get_count(phone)
+            total_cnt = int(rds.hget(self.total_count_key, phone) or 0)
+            fail_cnt = int(rds.hincrby(self.fail_count_key, phone, 1) or 0)
             used_ip = (
                 (ip or "").strip()
                 or (account_obj or {}).get("proxy_member")
@@ -310,12 +317,12 @@ class AccountPool:
                 rds.srem(self.lock_key, phone)
                 logger.warning(
                     f"{self._tag} 账号 {phone} 已从账号池踢出 | 原因={reason or 'sign_fail'} | "
-                    f"ip={used_ip} | 签名版本={ver} | 采集次数={cnt}/{self.LIMIT}"
+                    f"ip={used_ip} | 签名版本={ver} | 本小时={cnt}/{self.LIMIT} | 累计={total_cnt} | 异常={fail_cnt}"
                 )
             else:
                 rds.set(f"{self.sleep_prefix}{phone}", 1, ex=SLEEP_SEC)
                 rds.srem(self.lock_key, phone)
-                logger.warning(f"{self._tag} 账号 {phone} 签名失败，休眠 {SLEEP_SEC // 3600} 小时")
+                logger.warning(f"{self._tag} 账号 {phone} 签名失败，休眠 {SLEEP_SEC // 3600} 小时 (累计={total_cnt}, 异常={fail_cnt})")
 
         elif status == "limit":
             rds.srem(self.lock_key, phone)
