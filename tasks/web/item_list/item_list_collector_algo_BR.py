@@ -345,13 +345,13 @@ def _collect(shop_id, acc, cc, stop):
     pages = 0
     holding_account = True
 
-    def _swap_account(reason_status: str, acc_obj=None) -> bool:
+    def _swap_account(reason_status: str, acc_obj=None, ip="", sign_ver="", reason="") -> bool:
         nonlocal acc, phone, cookies, req_proxy_url, sign_fails, req_fails, empty_fails, holding_account
         old_phone = phone
         if old_phone and holding_account:
-            if reason_status not in ("banned", "captcha"):
+            if reason_status not in ("banned", "captcha", "sign_fail"):
                 rds.hset(pool.account_key, old_phone, json.dumps(acc, ensure_ascii=False))
-            pool.put_cookie(old_phone, reason_status, acc_obj)
+            pool.put_cookie(old_phone, reason_status, acc_obj or acc, ip=ip, sign_ver=sign_ver, reason=reason)
             holding_account = False
         new = pool.try_get_cookie()
         if not new:
@@ -535,8 +535,9 @@ def _collect(shop_id, acc, cc, stop):
                 extra1 = f" decoded1={decoded1}" if decoded1 else ""
                 logger.warning(f"账号 {phone} 签名/风控被拒 [{sign_fails}/{SIGN_FAIL_MAX}] {rate_tag}{proxy_tag} {brief_resp(res)}{extra1}")
                 if sign_fails >= SIGN_FAIL_MAX:
-                    logger.warning(f"账号 {phone} 签名/风控异常 {sign_fails} 次 cnt={pool.get_count(phone)}/{pool.LIMIT}，休眠并换号")
-                    if not _swap_account("sign_fail"):
+                    used_ip = proxy_tag.replace(" ip=", "").strip()
+                    logger.error(f"账号 {phone} 连续90309999 {sign_fails} 次 cnt={pool.get_count(phone)}/{pool.LIMIT}，视为封号踢出并换号")
+                    if not _swap_account("sign_fail", acc, ip=used_ip, sign_ver="2.35.1", reason=f"90309999(sign_fails={sign_fails})"):
                         return "retry"
                 continue
 

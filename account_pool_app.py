@@ -319,6 +319,17 @@ class AccountPool:
                     f"{self._tag} 账号 {phone} 已从账号池踢出 | 原因={reason or 'sign_fail'} | "
                     f"ip={used_ip} | 签名版本={ver} | 本小时={cnt}/{self.LIMIT} | 累计={total_cnt} | 异常={fail_cnt}"
                 )
+            elif self.pool_name.startswith("il_"):
+                rds.sadd(BANNED_KEY, phone)
+                rds.hdel(self.account_key, phone)
+                if account_obj:
+                    rds.hset(BAND_KEY, phone, json.dumps(account_obj, ensure_ascii=False))
+                rds.delete(f"{self.sleep_prefix}{phone}")
+                rds.srem(self.lock_key, phone)
+                logger.error(
+                    f"{self._tag} 账号 {phone} 连续90309999视为封号踢出 | 原因={reason or 'sign_fail'} | "
+                    f"ip={used_ip} | 签名版本={ver} | 本小时={cnt}/{self.LIMIT} | 累计={total_cnt} | 异常={fail_cnt}"
+                )
             else:
                 rds.set(f"{self.sleep_prefix}{phone}", 1, ex=SLEEP_SEC)
                 rds.srem(self.lock_key, phone)
