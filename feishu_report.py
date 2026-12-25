@@ -21,6 +21,8 @@ ITEM_LIST_CONFIG = (
 )
 IL_LOCK_KEY = "shopee:lock:feishu_il_stats_10m"
 IL_PREV_QUEUE_PREFIX = "shopee:stats:il_prev_queue:"
+ITEM_CARD_LOCK_KEY = "shopee:lock:feishu_item_card_stats_10m"
+ITEM_CARD_PREV_ITEMS_PREFIX = "shopee:stats:item_card_prev_items:"
 TZ_MY = timezone(timedelta(hours=8))
 
 
@@ -273,6 +275,165 @@ def send_item_list_10m_report(use_cluster_lock: bool = True) -> dict:
 
     rows = collect_item_list_10m_stats(update_baseline=True)
     payload = build_item_list_feishu_card(rows, window_minutes=10)
+    resp = requests.post(FEISHU_STATS_WEBHOOK, json=payload, timeout=10)
+    resp.raise_for_status()
+    return {"sent": True, "rows": rows, "feishu_resp": resp.json()}
+
+
+def _infer_item_card_cc(ak: str, raw_val: str) -> str:
+    if ":" in ak:
+        pfx = ak.split(":", 1)[0].strip().upper()
+        if pfx in ("ID", "TH", "VN", "BR", "MY", "PH", "SG", "TW"):
+            return pfx
+    try:
+        import json as _json
+        obj = _json.loads(raw_val)
+        c = str(obj.get("country") or "").strip().upper()
+        if c:
+            return c
+        dom = str(obj.get("host") or obj.get("domain") or "").lower()
+        for cc, suffix in (("ID", "shopee.co.id"), ("TH", "shopee.co.th"), ("VN", "shopee.vn"), ("BR", "shopee.com.br")):
+            if suffix in dom:
+                return cc
+    except Exception:
+        pass
+    return ""
+
+
+def collect_item_card_10m_stats(update_baseline: bool = True) -> list[dict]:
+    all_raw = rds.hgetall("shopee:item_card_cookies")
+    by_cc_accts: dict[str, list[str]] = {c: [] for c in COUNTRIES}
+    for k, v in all_raw.items():
+        ks = _decode(k)
+        c = _infer_item_card_cc(ks, _decode(v))
+        if c in by_cc_accts:
+            by_cc_accts[c].append(ks)
+
+    rows = []
+    for cc in COUNTRIES:
+        cc_l = cc.lower()
+        base = f"shopee:item_card:{cc_l}"
+        total_batches = int(rds.get(f"{base}:total_batches") or 0)
+        done_batches = int(rds.bitcount(f"{base}:done_bmp") or 0)
+        stats = rds.hgetall(f"{base}:stats") or {}
+        ok_items = int(stats.get("ok_items") or 0)
+        dead_items = int(stats.get("dead_items") or 0)
+        done_shops = int(stats.get("done_shops") or 0)
+        total_shops = int(stats.get("total_shops") or 0)
+        pending_shops = max(0, total_shops - done_shops)
+
+        cc_accts = by_cc_accts.get(cc, [])
+        total_accounts = len(cc_accts)
+        if total_accounts > 0:
+            pipe = rds.pipeline(transaction=False)
+            for ak in cc_accts:
+                pipe.exists(f"shopee:item_card:sleep:{cc}:{ak}")
+            sleep_flags = pipe.execute()
+            avail_accounts = sum(1 for fl in sleep_flags if not fl)
+        else:
+            avail_accounts = 0
+
+        prev_key = f"{ITEM_CARD_PREV_ITEMS_PREFIX}{cc}"
+        prev_raw = rds.get(prev_key)
+        delta_10m = 0 if prev_raw is None else max(0, ok_items - int(prev_raw))
+        if update_baseline:
+            rds.set(prev_key, str(ok_items))
+
+        pct = (done_shops * 100.0 / total_shops) if total_shops > 0 else ((done_batches * 100.0 / total_batches) if total_batches > 0 else 0.0)
+        rows.append(
+            {
+                "country": cc,
+                "items_10m": delta_10m,
+                "accounts": f"{avail_accounts}/{total_accounts}",
+                "done_shops": done_shops,
+                "pending_shops": pending_shops,
+                "total_shops": total_shops,
+                "items_total": ok_items,
+                "dead_items": dead_items,
+                "done_batches": done_batches,
+                "total_batches": total_batches,
+                "pct": pct,
+            }
+        )
+    return rows
+
+
+def build_item_card_feishu_card(rows: list[dict], window_minutes: int = 10) -> dict:
+    now_str = datetime.now(TZ_MY).strftime("%Y-%m-%d %H:%M:%S")
+    table_rows = [
+        {
+            "country": r["country"],
+            "items_10m": f"{r['items_10m']:,}",
+            "accounts": r["accounts"],
+            "done_shops": f"{r['done_shops']:,}",
+            "pending_shops": f"{r['pending_shops']:,}",
+            "items_total": f"{r['items_total']:,}",
+            "dead_items": f"{r['dead_items']:,}",
+        }
+        for r in rows
+    ]
+    prog_lines = [
+        f"- **{r['country']}**：店铺 `{r['done_shops']:,} / {r['total_shops']:,}`（**{r['pct']:.1f}%**）｜ 批次 `{r['done_batches']:,} / {r['total_batches']:,}`"
+        for r in rows
+        if r["total_shops"] > 0 or r["total_batches"] > 0
+    ]
+    if prog_lines:
+        footer = "**采集进度**\n" + "\n".join(prog_lines) + f"\n\n统计时间：{now_str} (UTC+8)"
+    else:
+        footer = f"统计时间：{now_str} (UTC+8)"
+    return {
+        "msg_type": "interactive",
+        "card": {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True},
+            "header": {
+                "template": "turquoise",
+                "title": {
+                    "tag": "plain_text",
+                    "content": f"SHOPEE任务统计报告 --- 卡片销量采集（近{window_minutes}分钟）",
+                },
+            },
+            "body": {
+                "elements": [
+                    {
+                        "tag": "table",
+                        "page_size": 10,
+                        "row_height": "low",
+                        "header_style": {
+                            "text_align": "left",
+                            "text_size": "normal",
+                            "background_style": "grey",
+                            "bold": True,
+                        },
+                        "columns": [
+                            {"name": "country", "display_name": "Country", "width": "auto", "data_type": "text"},
+                            {"name": "items_10m", "display_name": "10分钟采集", "width": "auto", "data_type": "text"},
+                            {"name": "accounts", "display_name": "可用账号", "width": "auto", "data_type": "text"},
+                            {"name": "done_shops", "display_name": "累计完成店铺", "width": "auto", "data_type": "text"},
+                            {"name": "pending_shops", "display_name": "待采队列", "width": "auto", "data_type": "text"},
+                            {"name": "items_total", "display_name": "累计商品", "width": "auto", "data_type": "text"},
+                            {"name": "dead_items", "display_name": "失效记录", "width": "auto", "data_type": "text"},
+                        ],
+                        "rows": table_rows,
+                    },
+                    {
+                        "tag": "markdown",
+                        "content": footer,
+                    },
+                ]
+            },
+        },
+    }
+
+
+def send_item_card_10m_report(use_cluster_lock: bool = True) -> dict:
+    if use_cluster_lock:
+        acquired = rds.set(ITEM_CARD_LOCK_KEY, "1", nx=True, ex=540)
+        if not acquired:
+            return {"sent": False, "reason": "skipped_by_cluster_lock"}
+
+    rows = collect_item_card_10m_stats(update_baseline=True)
+    payload = build_item_card_feishu_card(rows, window_minutes=10)
     resp = requests.post(FEISHU_STATS_WEBHOOK, json=payload, timeout=10)
     resp.raise_for_status()
     return {"sent": True, "rows": rows, "feishu_resp": resp.json()}
