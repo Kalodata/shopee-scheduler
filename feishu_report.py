@@ -372,15 +372,62 @@ def build_item_card_feishu_card(rows: list[dict], window_minutes: int = 10) -> d
         }
         for r in rows
     ]
-    prog_lines = [
-        f"- **{r['country']}**：店铺 `{r['done_shops']:,} / {r['total_shops']:,}`（**{r['pct']:.1f}%**）｜ 批次 `{r['done_batches']:,} / {r['total_batches']:,}`"
+    progress_rows = [
+        {
+            "country": r["country"],
+            "pct": f"{r['pct']:.1f}%",
+            "shop_prog": f"{r['done_shops']:,} / {r['total_shops']:,}",
+            "batch_prog": f"{r['done_batches']:,} / {r['total_batches']:,}",
+        }
         for r in rows
         if r["total_shops"] > 0 or r["total_batches"] > 0
     ]
-    if prog_lines:
-        footer = "**采集进度**\n" + "\n".join(prog_lines) + f"\n\n统计时间：{now_str} (UTC+8)"
-    else:
-        footer = f"统计时间：{now_str} (UTC+8)"
+    elements = [
+        {
+            "tag": "table",
+            "page_size": 10,
+            "row_height": "low",
+            "header_style": {
+                "text_align": "left",
+                "text_size": "normal",
+                "background_style": "grey",
+                "bold": True,
+            },
+            "columns": [
+                {"name": "country", "display_name": "Country", "width": "auto", "data_type": "text"},
+                {"name": "items_10m", "display_name": "10分钟采集", "width": "auto", "data_type": "text"},
+                {"name": "accounts", "display_name": "可用账号", "width": "auto", "data_type": "text"},
+                {"name": "done_shops", "display_name": "累计完成店铺", "width": "auto", "data_type": "text"},
+                {"name": "pending_shops", "display_name": "待采队列", "width": "auto", "data_type": "text"},
+                {"name": "items_total", "display_name": "累计商品", "width": "auto", "data_type": "text"},
+                {"name": "dead_items", "display_name": "失效记录", "width": "auto", "data_type": "text"},
+            ],
+            "rows": table_rows,
+        }
+    ]
+    if progress_rows:
+        elements.append({"tag": "markdown", "content": "**采集进度**"})
+        elements.append(
+            {
+                "tag": "table",
+                "page_size": 10,
+                "row_height": "low",
+                "header_style": {
+                    "text_align": "left",
+                    "text_size": "normal",
+                    "background_style": "grey",
+                    "bold": True,
+                },
+                "columns": [
+                    {"name": "country", "display_name": "Country", "width": "auto", "data_type": "text"},
+                    {"name": "pct", "display_name": "完成度", "width": "auto", "data_type": "text"},
+                    {"name": "shop_prog", "display_name": "店铺进度", "width": "auto", "data_type": "text"},
+                    {"name": "batch_prog", "display_name": "批次进度", "width": "auto", "data_type": "text"},
+                ],
+                "rows": progress_rows,
+            }
+        )
+    elements.append({"tag": "markdown", "content": f"统计时间：{now_str} (UTC+8)"})
     return {
         "msg_type": "interactive",
         "card": {
@@ -394,33 +441,7 @@ def build_item_card_feishu_card(rows: list[dict], window_minutes: int = 10) -> d
                 },
             },
             "body": {
-                "elements": [
-                    {
-                        "tag": "table",
-                        "page_size": 10,
-                        "row_height": "low",
-                        "header_style": {
-                            "text_align": "left",
-                            "text_size": "normal",
-                            "background_style": "grey",
-                            "bold": True,
-                        },
-                        "columns": [
-                            {"name": "country", "display_name": "Country", "width": "auto", "data_type": "text"},
-                            {"name": "items_10m", "display_name": "10分钟采集", "width": "auto", "data_type": "text"},
-                            {"name": "accounts", "display_name": "可用账号", "width": "auto", "data_type": "text"},
-                            {"name": "done_shops", "display_name": "累计完成店铺", "width": "auto", "data_type": "text"},
-                            {"name": "pending_shops", "display_name": "待采队列", "width": "auto", "data_type": "text"},
-                            {"name": "items_total", "display_name": "累计商品", "width": "auto", "data_type": "text"},
-                            {"name": "dead_items", "display_name": "失效记录", "width": "auto", "data_type": "text"},
-                        ],
-                        "rows": table_rows,
-                    },
-                    {
-                        "tag": "markdown",
-                        "content": footer,
-                    },
-                ]
+                "elements": elements
             },
         },
     }
