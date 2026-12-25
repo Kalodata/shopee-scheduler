@@ -21,7 +21,8 @@ ITEM_LIST_CONFIG = (
 )
 IL_LOCK_KEY = "shopee:lock:feishu_il_stats_10m"
 IL_PREV_QUEUE_PREFIX = "shopee:stats:il_prev_queue:"
-ITEM_CARD_LOCK_KEY = "shopee:lock:feishu_item_card_stats_10m"
+ITEM_CARD_LEGACY_LOCK_KEY = "shopee:lock:feishu_item_card_stats_10m"
+ITEM_CARD_LOCK_KEY = "shopee:lock:feishu_item_card_stats_10m_v2"
 ITEM_CARD_PREV_ITEMS_PREFIX = "shopee:stats:item_card_prev_items:"
 TZ_MY = timezone(timedelta(hours=8))
 
@@ -449,6 +450,7 @@ def build_item_card_feishu_card(rows: list[dict], window_minutes: int = 10) -> d
 
 def send_item_card_10m_report(use_cluster_lock: bool = True) -> dict:
     if use_cluster_lock:
+        rds.set(ITEM_CARD_LEGACY_LOCK_KEY, "v2_muted", ex=660)
         acquired = rds.set(ITEM_CARD_LOCK_KEY, "1", nx=True, ex=540)
         if not acquired:
             return {"sent": False, "reason": "skipped_by_cluster_lock"}
